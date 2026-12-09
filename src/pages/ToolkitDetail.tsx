@@ -4,6 +4,7 @@ import { ResourceFeedbackDialog, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
 import { memberById, useDemo } from '../store/demo';
+import { sceneFor, sceneUrl } from '../data/illustrations';
 
 type Tab = 'overview' | 'making' | 'adapt' | 'history';
 const views = ['Side view', 'In use', 'Parts'] as const;
@@ -47,7 +48,7 @@ export default function ToolkitDetail() {
         <section className="grid-2" style={{ marginTop: 'var(--s4)', alignItems: 'start' }}>
           <div>
             <div className="carousel">
-              <Placeholder label={`${res.title}: ${views[view].toLowerCase()}`} tone={(['sea', 'meadow', 'sand'] as const)[view]} icon="tool" />
+              <Placeholder label={`${res.title}: ${views[view].toLowerCase()}`} tone={(['sea', 'meadow', 'sand'] as const)[view]} icon="tool" src={res.id === 'r-1' ? sceneUrl((['grip', 'gripAlt', 'sketch'] as const)[view]) : view === 0 ? sceneFor(res.title) : undefined} />
               <button className="icon-btn nav prev" aria-label="Previous image" onClick={() => setView((v) => (v + 2) % 3)}><Icon name="back" /></button>
               <button className="icon-btn nav next" aria-label="Next image" onClick={() => setView((v) => (v + 1) % 3)}><Icon name="arrow" /></button>
             </div>
@@ -172,7 +173,7 @@ export default function ToolkitDetail() {
             <div className="grid-3">
               {related.map((r, i) => r && (
                 <Link key={r.id} to={`/toolkit/${r.id}`} className="tile">
-                  <Placeholder label={r.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} />
+                  <Placeholder label={r.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} src={sceneFor(r.title, i % 2 === 1)} />
                   <span className="kicker">{r.type === 'template' ? 'Editable resource' : `${activityLabel[r.activity]} · ${toolkitReview[r.public!.review]}`}</span>
                   <h3>{r.title}</h3>
                   <p>{r.public!.summary.split('.')[0]}.</p>

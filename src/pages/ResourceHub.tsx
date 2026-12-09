@@ -4,6 +4,7 @@ import { Icon, Notice, Placeholder, ProtoTag } from '../components/ui';
 import { hubTypeLabel } from '../data/labels';
 import { hub } from '../data/seed';
 import type { HubType } from '../data/types';
+import { sceneUrl, type Scene } from '../data/illustrations';
 
 const types: (HubType | 'all')[] = ['all', 'maker', 'organisation', 'supplier', 'professional'];
 const singular: Record<HubType, string> = { maker: 'Local maker', organisation: 'EB organisation', supplier: 'Material supplier', professional: 'Professional support' };
@@ -45,7 +46,7 @@ export default function ResourceHub() {
         <div className="stack">
           {list.map((h, i) => (
             <article key={h.id} className={`card flat listing ${sel?.id === h.id ? 'selected' : ''}`}>
-              <Placeholder label={h.name} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} />
+              <Placeholder label={h.name} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(({ maker: i % 2 ? 'rampAlt' : 'ramp', organisation: 'sofaChat', supplier: 'kit', professional: 'videoCall' } as Record<string, Scene>)[h.type] ?? 'ramp')} />
               <div>
                 <span className="kicker">{singular[h.type]} · Example listing</span>
                 <h3 style={{ margin: '4px 0' }}>{h.name}</h3>
@@ -59,7 +60,7 @@ export default function ResourceHub() {
         </div>
         {sel && (
           <aside className="panel sticky stack" aria-label="Listing details">
-            <Placeholder label={`Location and access preview for ${sel.name}`} tone="sea" icon="map" ratio="16 / 9" />
+            <Placeholder label={`Step-free access preview for ${sel.name}`} src={sceneUrl('rampAlt')} ratio="16 / 9" />
             <div><h3 style={{ margin: 0 }}>{sel.name}</h3><p className="xs muted">{singular[sel.type]} · Example listing</p></div>
             <dl className="kv"><dt>Skills</dt><dd>{sel.skills.join(', ')}</dd><dt>Area</dt><dd>{sel.region}, {sel.country}</dd><dt>Contact</dt><dd>{sel.contact}</dd><dt>Access</dt><dd>{sel.access.join(' · ')}</dd></dl>
             <Notice kind="proto">Fictional listing. Contact details are placeholders and do not reach anyone.</Notice>

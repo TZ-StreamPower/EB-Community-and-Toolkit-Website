@@ -5,6 +5,7 @@ import { Icon, Notice, Placeholder } from '../components/ui';
 import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
 import type { Resource, ResourceType } from '../data/types';
 import { useDemo } from '../store/demo';
+import { sceneFor } from '../data/illustrations';
 
 const typeChips: (ResourceType | 'all')[] = ['all', 'solution', 'guide', 'design-file', 'template'];
 const activities = ['Daily living', 'Education', 'Art & hobbies', 'Care organisation'];
@@ -94,7 +95,7 @@ export default function ToolkitLibrary() {
                 <article key={r.id} className={`card flat ${isSel ? 'selected' : ''}`}>
                   <span className="kicker">{resourceKicker[r.type]}</span>
                   <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
-                    <div className="thumb"><Placeholder label={r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} /></div>
+                    <div className="thumb"><Placeholder label={r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneFor(r.title)} /></div>
                     <div style={{ minWidth: 0 }}>
                       <h3 style={{ margin: '0 0 4px' }}><button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer' }} onClick={() => setSelId(r.id)} aria-pressed={isSel}>{r.title}</button></h3>
                       <p className="small muted" style={{ margin: '0 0 6px' }}>{pub.summary}</p>

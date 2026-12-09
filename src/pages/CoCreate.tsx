@@ -4,6 +4,7 @@ import { Dialog, Icon, Notice, Placeholder, ProtoTag, type Tone } from '../compo
 import { activityLabel, boardStatusLabel } from '../data/labels';
 import type { Need } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
+import { sceneFor } from '../data/illustrations';
 
 const needChips = ['All needs', 'Art & hobbies', 'Daily living', 'Education', 'Care organisation', 'Seeking collaborators'] as const;
 const statusKicker = (n: Need) => n.status === 'open' ? 'Open for ideas' : n.status === 'matching' ? 'Seeking collaborators' : n.status === 'in-project' ? 'In a project' : 'Paused · professional input';
@@ -54,7 +55,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {list.map((n, i) => (
               <article key={n.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={n.title} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} />
+                <Placeholder label={n.title} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} src={sceneFor(n.highRisk ? `${n.title} professional` : n.title)} />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[n.activity]} · {statusKicker(n)}</span>
                 <h3 style={{ margin: '6px 0' }}>{n.title}</h3>
                 <p className="small muted" style={{ flex: 1 }}>{n.summary}</p>
@@ -76,7 +77,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {ideaList.map((i, k) => (
               <article key={i.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={i.title} tone={tones[(k + 1) % 3]} icon="spark" />
+                <Placeholder label={i.title} tone={tones[(k + 1) % 3]} icon="spark" src={sceneFor(i.title, true)} />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[i.activity]} · {i.stage}</span>
                 <h3 style={{ margin: '6px 0' }}>{i.title}</h3>
                 <p className="small muted">{i.summary}</p>

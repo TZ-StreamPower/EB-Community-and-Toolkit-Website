@@ -2,6 +2,17 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useDemo } from '../store/demo';
 import { BrandMark, Dialog, Icon, Toast } from './ui';
+import { backgrounds, botanicals, url } from '../data/illustrations';
+
+/* Scenery sits behind the top of each section, faded, so content stays first. */
+const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] = [
+  [/^\/$/, 'coast', 'vine'],
+  [/^\/community/, 'clouds', 'bird'],
+  [/^\/co-create/, 'meadow', 'tree'],
+  [/^\/toolkit/, 'water'],
+  [/^\/resources/, 'tiles', 'bouquet'],
+  [/^\/showcase/, 'canopy', 'blossom'],
+];
 
 const nav = [
   { to: '/', label: 'Home', end: true },
@@ -67,7 +78,18 @@ export function Layout() {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
+      <main id="main" tabIndex={-1} style={{ outline: 'none' }} className="has-scenery">
+        {(() => {
+          const hit = scenery.find(([re]) => re.test(loc.pathname));
+          if (!hit) return null;
+          const [, bg, plant] = hit;
+          return (
+            <div className={`scenery scenery-${bg}`} aria-hidden="true">
+              <img src={url(backgrounds[bg])} alt="" />
+              {plant && <img className={`botanical botanical-${plant}`} src={url(botanicals[plant])} alt="" />}
+            </div>
+          );
+        })()}
         <Outlet />
       </main>
 

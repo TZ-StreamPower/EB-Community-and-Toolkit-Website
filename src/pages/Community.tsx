@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { sceneFor } from '../data/illustrations';
 import { Link } from 'react-router-dom';
 import { Avatar, Icon, Placeholder, ProtoTag, relDate } from '../components/ui';
 import { categoryLabel, postTypeLabel } from '../data/labels';
@@ -33,7 +34,7 @@ export function PostCard({ post }: { post: Post }) {
       <p style={{ marginTop: 'var(--s3)' }}>{post.body}</p>
       {images > 0 && (
         <div className="post-media">
-          {Array.from({ length: Math.min(images, 3) }).map((_, i) => <Placeholder key={i} label="Shared community image" tone={i % 2 ? 'meadow' : 'sea'} />)}
+          {Array.from({ length: Math.min(images, 3) }).map((_, i) => <Placeholder key={i} label="Shared community image" tone={i % 2 ? 'meadow' : 'sea'} src={i === 0 ? sceneFor(`${post.title} ${post.category}`) : sceneFor(`${post.title} ${post.category}`, true)} />)}
         </div>
       )}
       <div className="row between">
