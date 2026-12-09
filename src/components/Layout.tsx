@@ -36,8 +36,8 @@ export function Layout() {
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
       <div className="prototype-strip">
-        <div className="container">
-          <span><b>Prototype</b> · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.</span>
+        <div className="container wide">
+          <span><b>Prototype</b> · UCL FGTDD student project · mock data, not a live service, not medical advice</span>
           <span className="row" style={{ gap: 8 }}>
             <button onClick={() => setAboutOpen(true)}>About this demo</button>
             <button onClick={() => { resetDemo(); toast('Demo data reset'); }}>Reset demo</button>
@@ -45,7 +45,7 @@ export function Layout() {
         </div>
       </div>
       <header className="site-header">
-        <div className="container">
+        <div className="container wide">
           <Link to="/" className="brand"><BrandMark /> EB Community</Link>
           <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main">
             <ul>
@@ -77,7 +77,11 @@ export function Layout() {
             <div>
               <Link to="/" className="brand" style={{ marginBottom: 12 }}><BrandMark /> EB Community</Link>
               <p>A shared space for everyday life, creativity and practical support.</p>
-              <p className="manifesto">Share globally. Adapt locally. Innovate collectively.</p>
+              <p className="manifesto visually-hidden">Share globally. Adapt locally. Innovate collectively.</p>
+              <svg className="badge-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+                <text><textPath href="#ring">SHARE GLOBALLY · ADAPT LOCALLY · INNOVATE COLLECTIVELY ·</textPath></text>
+              </svg>
             </div>
             <div>
               <h3>Explore</h3>

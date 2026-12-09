@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Icon, Placeholder, type Tone } from '../components/ui';
+import { BlobIcon, Icon, Placeholder } from '../components/ui';
+import { LineArt } from '../components/lineart';
 
-const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string }[] = [
-  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users' },
-  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark' },
-  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool' },
-  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map' },
-  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf' },
-  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart' },
+const sessions: { n: string; kicker: string; title: string; text: string; to: string; icon: string }[] = [
+  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', icon: 'comment' },
+  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', icon: 'spark' },
+  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', icon: 'tool' },
+  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', icon: 'home' },
+  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', icon: 'leaf' },
+  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', icon: 'heart' },
 ];
 
 export default function Home() {
@@ -22,35 +23,47 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="container">
-          <form className="search" role="search" onSubmit={go}>
-            <Icon name="search" />
-            <label className="visually-hidden" htmlFor="home-search">Search</label>
-            <input id="home-search" className="input" placeholder="Search for anything you want to get help with." value={q} onChange={(e) => setQ(e.target.value)} />
-          </form>
-          <div className="hero-grid">
+          <div className="hero-intro">
             <div>
               <span className="eyebrow">Better community, shaped by everyone</span>
               <h1>Welcome to our community</h1>
-              <p className="lede" style={{ fontSize: 'var(--fs-lg)', color: 'var(--ink-soft)', maxWidth: '34ch' }}>Connect through the things you love. Share what would help. Create practical solutions, together.</p>
-              <div className="row" style={{ marginTop: 'var(--s5)' }}>
+            </div>
+            <div>
+              <p className="lede">Connect through the things you love. Share what would help. Create practical solutions, together.</p>
+              <div className="row">
                 <Link to="/resources" className="btn btn-primary">Find support</Link>
                 <Link to="/community/new?type=need" className="btn btn-secondary">Share a need</Link>
               </div>
             </div>
-            <Placeholder label="People from the community drawing, making and talking together" tone="sea" icon="users" />
           </div>
+          <div className="media hero-panel" role="img" aria-label="Everyday objects from community life: a conversation, a pencil holder, a teapot and a plant (sketch placeholder)">
+            <div className="hero-sketches">
+              <LineArt name="chat" className="" />
+              <LineArt name="pencils" className="" />
+              <LineArt name="teapot" className="" />
+              <LineArt name="plant" className="" />
+            </div>
+            <p className="hero-caption">A home for everyday life, creativity and practical support</p>
+            <span className="media-label"><small>Sketch placeholder</small></span>
+          </div>
+          <form className="search hero-search" role="search" onSubmit={go}>
+            <Icon name="search" />
+            <label className="visually-hidden" htmlFor="home-search">Search</label>
+            <input id="home-search" className="input" placeholder="Search for anything you want to get help with" value={q} onChange={(e) => setQ(e.target.value)} />
+          </form>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <h2>Which session do you want to explore first?</h2>
-          <div className="grid-3" style={{ rowGap: 'var(--s6)' }}>
-            {sessions.map((s) => (
+          <div className="section-head"><h2>Which session do you want to explore first?</h2></div>
+          <div className="grid-3 tier-grid">
+            {sessions.map((s, i) => (
               <Link key={s.n} to={s.to} className="tile">
-                <Placeholder label={s.kicker} tone={s.tone} icon={s.icon} />
-                <span className="kicker">{s.n} / {s.kicker}</span>
-                <h3>{s.title}</h3>
+                <BlobIcon name={s.icon} seed={i} />
+                <span className="num">[{s.n}]</span>
+                <h3>{s.kicker}</h3>
+                <p className="tile-title">{s.title}</p>
                 <p>{s.text}</p>
               </Link>
             ))}
@@ -58,9 +71,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container">
-          <h2>Community updates</h2>
+          <div className="section-head"><h2>Community updates</h2></div>
           <div className="grid-2" style={{ alignItems: 'stretch' }}>
             <Placeholder label="Maya's drawing-tool holder, tested at home" tone="meadow" icon="tool" ratio="4 / 3" />
             <div className="stack">

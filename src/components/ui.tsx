@@ -1,46 +1,63 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { memberById, useDemo } from '../store/demo';
 import type { ReviewState } from '../data/types';
+import { Blob, LineArt, pickArt, type Art } from './lineart';
 
-/* ---------- Icons (inline, 24px, stroke) ---------- */
+/* ---------- Icons (iteration 3): thin single-weight line icons, flat ends, a little quirky ---------- */
 const paths: Record<string, ReactNode> = {
-  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  search: <><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5.5 5.5" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
-  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
-  bookmark: <path d="M6 4h12v16l-6-4-6 4z" />,
-  flag: <path d="M5 21V4h11l-2 4 2 4H5" />,
-  comment: <path d="M4 5h16v11H9l-5 4z" />,
-  mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
-  shield: <path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z" />,
-  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
-  alert: <><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17v.5" /></>,
-  check: <path d="m5 12 5 5 9-10" />,
-  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
-  eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
-  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></>,
-  map: <><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" /><path d="M9 4v14M15 6v14" /></>,
-  file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /></>,
-  tool: <path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2z" />,
-  leaf: <path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15M5 19l7-7" />,
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  heart: <path d="M12 19.5S5 15 5 9.8A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 7 1.8C19 15 12 19.5 12 19.5z" />,
+  bookmark: <path d="M7 3v18l5-5 5 5V3" />,
+  flag: <path d="M6 21V4h11l-2.5 4 2.5 4H6" />,
+  comment: <><path d="M4 5h16v11h-8l-4 3.5V16H4z" /><path d="M8 9.5h6" /></>,
+  mic: <><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z" /><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" /></>,
+  shield: <path d="M12 3l7 2.5V12c0 4-3 7.2-7 9-4-1.8-7-5-7-9V5.5z" />,
+  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 10.5V17M12 7v1.5" /></>,
+  alert: <><path d="M12 4 3 20h18z" /><path d="M12 10v5M12 16.5V18" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7" />,
+  lock: <><path d="M8 11V7.5a4 4 0 0 1 8 0" /><path d="M6 11h12v9H6zM12 14v3" /></>,
+  eye: <><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6S18 18 12 18 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.5" /></>,
+  users: <><path d="M9 4v5M3.5 19a5.5 5.5 0 0 1 11 0" /><path d="M16.5 6.5v4M16 13.5a4.5 4.5 0 0 1 4.5 4.5" /></>,
+  profile: <><path d="M12 3v6" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
+  home: <><path d="M4 20v-9.5L12 4l8 6.5V20" /><path d="M10 20v-5h4" /></>,
+  map: <><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" /><path d="M9 4.5v13M15 6.5v13" /></>,
+  file: <><path d="M6 3h9l3 3v15H6z" /><path d="M9 9h6M9 12h6M9 15h3.5" /></>,
+  folder: <><path d="M3.5 6.5h6l2 2h9v11h-17z" /><path d="M3.5 11h17" /></>,
+  tool: <><path d="M15 4l5 5-10.5 10.5H4.5v-5z" /><path d="M12.5 6.5l5 5" /></>,
+  leaf: <><path d="M5 19c0-8 6-13.5 15-14.5C19 13 14 19 5 19z" /><path d="M5 19l7.5-7.5" /></>,
+  menu: <path d="M4 9h16M4 15h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
-  settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></>,
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-  back: <path d="M19 12H5M11 6l-6 6 6 6" />,
-  upload: <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />,
-  edit: <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />,
-  history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
-  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
-  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
-  trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />,
-  text: <path d="M4 7V5h16v2M12 5v14M9 19h6" />,
+  settings: <><path d="M4 7h6M14 7h6M4 17h10M18 17h2" /><circle cx="12" cy="7" r="2" /><circle cx="16" cy="17" r="2" /></>,
+  arrow: <path d="M3 12h17.5M16.5 8l4 4-4 4" />,
+  back: <path d="M21 12H3.5M7.5 8l-4 4 4 4" />,
+  upload: <path d="M12 16V4.5M7.5 9 12 4.5 16.5 9M4.5 15v5h15v-5" />,
+  edit: <><path d="M4.5 19.5h4l10-10-4-4-10 10z" /><path d="M12.5 7.5l4 4" /></>,
+  history: <><circle cx="12" cy="12" r="8.5" /><path d="M12 6.5V12H7.5" /></>,
+  phone: <><path d="M5 15v-3a7 7 0 0 1 14 0v3" /><path d="M5 13.5h2.5V19H5zM16.5 13.5H19V19h-2.5z" /></>,
+  spark: <><path d="M9 17.5h6M10 20.5h4" /><path d="M9 15c0-2-3-3.5-3-7a6 6 0 0 1 12 0c0 3.5-3 5-3 7z" /></>,
+  trash: <><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5 7.5 20h9l1-13.5" /><path d="M10.5 10v6.5M13.5 10v6.5" /></>,
+  text: <path d="M5 7V5h14v2M12 5v14M9 19h6" />,
+  mail: <><path d="M4 6h16v12H4z" /><path d="M4 6l8 7 8-7" /></>,
+  time: <><circle cx="12" cy="12" r="8.5" /><path d="M12 6.5V12H7.5" /></>,
+  bag: <><path d="M5 9h14v11H5z" /><path d="M9 9V6.5a3 3 0 0 1 6 0" /></>,
 };
 
 export function Icon({ name, size = 20, label }: { name: keyof typeof paths | string; size?: number; label?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ flex: 'none' }}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="butt" strokeLinejoin="miter" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ flex: 'none' }}>
       {paths[name]}
     </svg>
+  );
+}
+
+/** A line icon sitting on a soft matcha blob (reward-tier style). */
+export function BlobIcon({ name, seed = 0 }: { name: string; seed?: number }) {
+  return (
+    <span className="blob-icon" aria-hidden="true">
+      <Blob seed={seed} />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="butt" strokeLinejoin="miter">{paths[name]}</svg>
+    </span>
   );
 }
 
@@ -212,11 +229,11 @@ export const gbp = (n: number) => `£${n.toFixed(2)}`;
 /* ---------- Brand mark: a simple butterfly (EB is often called "butterfly skin") ---------- */
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M15 15C12 7 6 3 3 5s1 9 12 10z" fill="var(--green-900)" />
-      <path d="M17 15c3-8 9-12 12-10s-1 9-12 10z" fill="var(--blue-900)" />
-      <path d="M15 17c-8 1-11 6-9 9s7 0 9-9z" fill="var(--green-400)" />
-      <path d="M17 17c8 1 11 6 9 9s-7 0-9-9z" fill="var(--blue-400)" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--ink)" strokeWidth="1.3">
+      <path d="M19 3c7 1 11 7 10 14s-8 12-15 11S3 22 4 15 12 2 19 3z" fill="var(--matcha-200)" stroke="none" />
+      <path d="M16 10v13" />
+      <path d="M16 13C13 6 7 5 6 9s4 7 10 6M16 13c3-7 9-8 10-4s-4 7-10 6" />
+      <path d="M16 17c-4 0-7 3-5 5s5-1 5-5M16 17c4 0 7 3 5 5s-5-1-5-5" />
     </svg>
   );
 }
@@ -231,14 +248,12 @@ const tones = {
   sand: 'var(--base-200)',
 } as const;
 export type Tone = keyof typeof tones;
-export function Placeholder({ label, tone = 'shore', ratio, icon, className = '', children }: { label: string; tone?: Tone; ratio?: string; icon?: string; className?: string; children?: ReactNode }) {
+export function Placeholder({ label, tone = 'shore', ratio, icon, art, className = '', children }: { label: string; tone?: Tone; ratio?: string; icon?: string; art?: Art; className?: string; children?: ReactNode }) {
+  void tone; // tones are retired in iteration 3: every sketch sits on the same pale panel
   return (
-    <div className={`media ${className}`} style={{ background: tones[tone], aspectRatio: ratio }} role="img" aria-label={`${label} (prototype image placeholder)`}>
-      <span className="media-label">
-        {icon && <Icon name={icon} size={22} />}
-        <span>{label}</span>
-        <small>Image · prototype</small>
-      </span>
+    <div className={`media ${className}`} style={{ aspectRatio: ratio }} role="img" aria-label={`${label} (sketch placeholder)`}>
+      <LineArt name={art ?? pickArt(label, icon)} />
+      <span className="media-label"><small>Sketch placeholder</small></span>
       {children}
     </div>
   );

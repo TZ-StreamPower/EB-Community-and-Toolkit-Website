@@ -1,19 +1,21 @@
-/* Design tokens: "Grey-blue & olive" (iteration 2, replaces "Soft coast").
-   Base: one clear base colour, a light grey-blue with low saturation and high lightness.
-   Accent: olive green (#839D45 family) for active states, primary actions, markers.
-   Headlines: deep green #2A472F.
-   No gradients, no texture. Palette reference: #2A472F #3C582C #839D45 #92AB76 #E8E9C0 #77AAD7 #B4D3EC. */
+/* Design tokens: "Zen minimal / matcha" (iteration 3, replaces "Grey-blue & olive").
+   Reference: a calm, editorial e-commerce layout (warm off-white page, near-black type,
+   generous whitespace, sage blobs behind thin line icons).
+   Base: warm off-white paper. Type: near-black. Accent: a touch of matcha green only
+   (active states, progress, selection, blobs behind icons). No gradients, no texture,
+   almost no shadows, small radii. */
 
 :root {
-  /* Base: light grey-blue, low saturation, high lightness */
-  --base-0: #fbfcfd;      /* raised surfaces, inputs */
-  --base-50: #f1f4f7;     /* page */
-  --base-100: #e8edf2;    /* quiet sections, side panels */
-  --base-200: #dde4eb;    /* placeholders, chips */
-  --base-300: #cdd6df;    /* borders */
-  --base-400: #b3bfcb;    /* strong borders */
+  /* Base: warm off-white paper */
+  --base-0: #fffefb;      /* raised surfaces, inputs */
+  --base-50: #f9f8f4;     /* page */
+  --base-100: #f2f0ea;    /* quiet panels, side lists */
+  --base-200: #ebe8e1;    /* placeholders, chips */
+  --base-300: #e0ddd5;    /* hairline borders */
+  --base-400: #c9c5bb;    /* strong borders, inputs */
+  --footer: #e6e3dc;
 
-  /* Legacy names kept so existing pages keep working; they now point at the base */
+  /* Legacy names kept so existing pages keep working */
   --sand-0: var(--base-0);
   --sand-50: var(--base-50);
   --sand-100: var(--base-100);
@@ -22,78 +24,80 @@
   --sand-400: var(--base-400);
 
   /* Ink */
-  --ink: #1e2a33;         /* 13:1 on base-50 */
-  --ink-soft: #3b4853;
-  --ink-muted: #56636e;   /* 5.6:1 on base-50 */
+  --ink: #1d1d1b;         /* 16:1 on base-50 */
+  --ink-soft: #46453f;
+  --ink-muted: #6a6862;   /* 5.4:1 on base-50 */
 
-  /* Headlines: deep green */
-  --headline: #2a472f;    /* 9.3:1 on base-50 */
+  /* Headlines: near-black, not coloured */
+  --headline: #1d1d1b;
 
-  /* Accent: olive */
-  --olive-500: #839d45;   /* accent fills, underlines, markers (with dark text 4.8:1) */
-  --olive-700: #5f7526;   /* primary buttons, white text 5.2:1 */
-  --olive-800: #4d6120;   /* olive text on light base 6.2:1 */
-  --olive-100: #e8e9c0;   /* light accent fill, olive-800 text on it */
-  --olive-50: #f2f3dd;
+  /* Accent: matcha, used sparingly */
+  --matcha-500: #93a66c;  /* marks, progress, switch, dots (non-text) */
+  --matcha-600: #7a8f52;
+  --matcha-700: #5c6f3a;  /* matcha text on light base, 5.4:1 */
+  --matcha-200: #d6dcc4;  /* blobs behind icons */
+  --matcha-100: #e7ebdc;  /* selected fill */
+  --matcha-50: #f1f3ea;
 
-  /* Deep greens (palette anchors) */
-  --green-900: #2a472f;
-  --green-800: #3c582c;
-  --green-400: #92ab76;
-  --green-100: var(--olive-100);
-  --green-50: var(--olive-50);
-  --green-500: var(--olive-500);
+  /* Old accent names now point at matcha */
+  --olive-500: var(--matcha-500);
+  --olive-700: var(--ink);          /* primary buttons are ink, not green */
+  --olive-800: var(--matcha-700);
+  --olive-100: var(--matcha-100);
+  --olive-50: var(--matcha-50);
+  --green-900: #2b332a;             /* deep band, toast, top strip */
+  --green-800: #3a4437;
+  --green-400: var(--matcha-500);
+  --green-100: var(--matcha-100);
+  --green-50: var(--matcha-50);
+  --green-500: var(--matcha-500);
 
-  /* Slate blue: links, secondary actions, focus (belongs to the base family) */
-  --blue-900: #2c4a66;    /* 8.4:1 on base-50 */
-  --blue-800: #3a5c7c;
-  --blue-400: #77aad7;
-  --blue-200: #c4d6e6;
-  --blue-100: #dde8f1;
-  --blue-50: #edf3f8;
+  /* "Blue" family retired: neutral warm greys so links and secondary actions stay quiet */
+  --blue-900: #2b332a;
+  --blue-800: #3a4437;
+  --blue-400: #9aa394;
+  --blue-200: #dcdcd3;
+  --blue-100: #ecebe5;
+  --blue-50: #f4f3ee;
 
-  /* No gradients: flat fills only */
   --grad-coast: var(--base-50);
   --grad-meadow: var(--base-50);
   --grad-shore: var(--base-100);
 
-  /* Status (separate from decoration; always paired with text) */
-  --st-concept: #5a4a7a;  --st-concept-bg: #ece7f3;
-  --st-pending: #6b5112;  --st-pending-bg: #f6ecd2;
-  --st-review: #1f3f63;   --st-review-bg: #dbe9f5;
-  --st-ok: #2a472f;       --st-ok-bg: #e3ecd6;
-  --st-risk: #8a2f24;     --st-risk-bg: #f6e0db;
+  /* Status (separate from decoration; always paired with text). Muted, still AA. */
+  --st-concept: #5b5170;  --st-concept-bg: #eceaf0;
+  --st-pending: #6d5418;  --st-pending-bg: #f3eddc;
+  --st-review: #34485a;   --st-review-bg: #e6ebee;
+  --st-ok: #4d5e30;       --st-ok-bg: #e7ebdc;
+  --st-risk: #8a3326;     --st-risk-bg: #f5e4df;
 
-  /* Type */
-  --font-display: 'Newsreader Variable', Georgia, serif;
-  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  /* Type: one geometric sans for everything */
+  --font-display: 'Figtree Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --text-scale: 1;
   --fs-xs: calc(0.8125rem * var(--text-scale));
   --fs-sm: calc(0.9375rem * var(--text-scale));
   --fs-md: calc(1.0625rem * var(--text-scale));
   --fs-lg: calc(1.25rem * var(--text-scale));
-  --fs-xl: calc(1.625rem * var(--text-scale));
-  --fs-2xl: calc(2.25rem * var(--text-scale));
-  --fs-3xl: calc(3rem * var(--text-scale));
-  --lh: 1.6;
+  --fs-xl: calc(1.5rem * var(--text-scale));
+  --fs-2xl: calc(2.125rem * var(--text-scale));
+  --fs-3xl: calc(2.75rem * var(--text-scale));
+  --lh: 1.65;
 
-  /* Space & shape */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --shadow: 0 1px 2px rgba(31, 42, 43, 0.04), 0 8px 24px -16px rgba(31, 42, 43, 0.18);
+  /* Space & shape: more air, flatter, squarer */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 28px; --s6: 40px; --s7: 72px; --s8: 112px;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --shadow: none;
   --target: 44px;
-  --content: 1200px;
-  --focus: 3px solid var(--blue-800);
-  --motion: 160ms ease;
+  --content: 1120px;
+  --focus: 2px solid var(--ink);
+  --motion: 200ms ease;
 }
 
 /* Simple View: same functions and safety info, less decoration, lower density. */
 html[data-view='simple'] {
-  --grad-coast: var(--sand-50);
-  --grad-meadow: var(--sand-50);
-  --grad-shore: var(--sand-100);
   --shadow: none;
   --lh: 1.7;
   --target: 52px;
