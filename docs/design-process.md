@@ -1,6 +1,6 @@
 # Visual design process (before hi-fi)
 
-The visual exploration lives on a shared design canvas: **EB Community: visual design exploration** (link shared in the project thread).
+The visual exploration lives on a shared design canvas: **EB Community: visual design exploration** : https://claude.ai/artifact/2xtK5AhnkMEcvBqzJWv2fn (private to Tony until shared).
 
 | Page on the canvas | What it holds |
 |---|---|
@@ -18,3 +18,4 @@ The visual exploration lives on a shared design canvas: **EB Community: visual d
 ## Development log
 
 - 2026-12-09: Meeting recording reviewed. Repository set up. Visual exploration started. Code build paused until a direction is chosen.
+- 2026-12-09: Canvas filled: design process and brief, moodboard, material board, design assets, storyboard, and three homepage directions (A Greenhouse Window, B Garden Room, C Botanical Editorial).
