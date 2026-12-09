@@ -222,13 +222,13 @@ export function BrandMark({ size = 30 }: { size?: number }) {
 }
 
 /* ---------- Image placeholder (lo-fi "Image / prototype") ---------- */
-// Soft gradient block that stands in for real photography. It carries a text
+// Flat colour block that stands in for real photography. It carries a text
 // description so the content is still clear in Simple View and to screen readers.
 const tones = {
-  shore: 'var(--grad-shore)',
-  sea: 'linear-gradient(135deg, var(--blue-100), var(--blue-50) 60%, var(--sand-100))',
-  meadow: 'linear-gradient(135deg, var(--green-100), var(--green-50) 60%, var(--sand-100))',
-  sand: 'linear-gradient(135deg, var(--sand-200), var(--sand-100))',
+  shore: 'var(--base-100)',
+  sea: 'var(--blue-100)',
+  meadow: 'var(--olive-50)',
+  sand: 'var(--base-200)',
 } as const;
 export type Tone = keyof typeof tones;
 export function Placeholder({ label, tone = 'shore', ratio, icon, className = '', children }: { label: string; tone?: Tone; ratio?: string; icon?: string; className?: string; children?: ReactNode }) {
