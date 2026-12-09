@@ -1,44 +1,61 @@
-/* Design tokens: "Soft coast".
-   Base: very light, low-saturation sand.
-   Anchors: deep green and deep blue (used sparingly, to give weight).
-   Transitions: light blue and light green, incl. soft gradients.
-   Palette reference: #2A472F #3C582C #839D45 #92AB76 #E8E9C0 #77AAD7 #B4D3EC.
-   No texture layers. */
+/* Design tokens: "Grey-blue & olive" (iteration 2, replaces "Soft coast").
+   Base: one clear base colour, a light grey-blue with low saturation and high lightness.
+   Accent: olive green (#839D45 family) for active states, primary actions, markers.
+   Headlines: deep green #2A472F.
+   No gradients, no texture. Palette reference: #2A472F #3C582C #839D45 #92AB76 #E8E9C0 #77AAD7 #B4D3EC. */
 
 :root {
-  /* Sand (base) */
-  --sand-0: #fffdf8;      /* raised surfaces, inputs */
-  --sand-50: #fbf8f1;     /* page */
-  --sand-100: #f5f0e5;    /* quiet sections, side panels */
-  --sand-200: #ece5d6;    /* placeholders, chips */
-  --sand-300: #dcd3c1;    /* borders */
-  --sand-400: #c7bca6;    /* strong borders */
+  /* Base: light grey-blue, low saturation, high lightness */
+  --base-0: #fbfcfd;      /* raised surfaces, inputs */
+  --base-50: #f1f4f7;     /* page */
+  --base-100: #e8edf2;    /* quiet sections, side panels */
+  --base-200: #dde4eb;    /* placeholders, chips */
+  --base-300: #cdd6df;    /* borders */
+  --base-400: #b3bfcb;    /* strong borders */
+
+  /* Legacy names kept so existing pages keep working; they now point at the base */
+  --sand-0: var(--base-0);
+  --sand-50: var(--base-50);
+  --sand-100: var(--base-100);
+  --sand-200: var(--base-200);
+  --sand-300: var(--base-300);
+  --sand-400: var(--base-400);
 
   /* Ink */
-  --ink: #1f2a2b;         /* 14:1 on sand-50 */
-  --ink-soft: #3e4a4b;
-  --ink-muted: #5b6566;   /* 5.6:1 on sand-50 */
+  --ink: #1e2a33;         /* 13:1 on base-50 */
+  --ink-soft: #3b4853;
+  --ink-muted: #56636e;   /* 5.6:1 on base-50 */
 
-  /* Anchors */
-  --green-900: #2a472f;   /* primary actions, active states */
+  /* Headlines: deep green */
+  --headline: #2a472f;    /* 9.3:1 on base-50 */
+
+  /* Accent: olive */
+  --olive-500: #839d45;   /* accent fills, underlines, markers (with dark text 4.8:1) */
+  --olive-700: #5f7526;   /* primary buttons, white text 5.2:1 */
+  --olive-800: #4d6120;   /* olive text on light base 6.2:1 */
+  --olive-100: #e8e9c0;   /* light accent fill, olive-800 text on it */
+  --olive-50: #f2f3dd;
+
+  /* Deep greens (palette anchors) */
+  --green-900: #2a472f;
   --green-800: #3c582c;
-  --blue-900: #1f3f63;    /* links, toolkit accents, focus */
-  --blue-800: #2c5585;
-
-  /* Transitions (surfaces and decoration, not text) */
-  --green-500: #839d45;
   --green-400: #92ab76;
-  --green-100: #e8e9c0;
-  --green-50: #f1f2dc;
-  --blue-400: #77aad7;
-  --blue-200: #b4d3ec;
-  --blue-100: #dbe9f5;
-  --blue-50: #ecf3fa;
+  --green-100: var(--olive-100);
+  --green-50: var(--olive-50);
+  --green-500: var(--olive-500);
 
-  /* Soft gradients */
-  --grad-coast: linear-gradient(180deg, var(--blue-50) 0%, var(--sand-50) 100%);
-  --grad-meadow: linear-gradient(180deg, var(--sand-50) 0%, var(--green-50) 100%);
-  --grad-shore: linear-gradient(120deg, var(--blue-100) 0%, var(--green-50) 100%);
+  /* Slate blue: links, secondary actions, focus (belongs to the base family) */
+  --blue-900: #2c4a66;    /* 8.4:1 on base-50 */
+  --blue-800: #3a5c7c;
+  --blue-400: #77aad7;
+  --blue-200: #c4d6e6;
+  --blue-100: #dde8f1;
+  --blue-50: #edf3f8;
+
+  /* No gradients: flat fills only */
+  --grad-coast: var(--base-50);
+  --grad-meadow: var(--base-50);
+  --grad-shore: var(--base-100);
 
   /* Status (separate from decoration; always paired with text) */
   --st-concept: #5a4a7a;  --st-concept-bg: #ece7f3;
