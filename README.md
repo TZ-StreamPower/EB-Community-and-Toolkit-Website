@@ -23,6 +23,10 @@ High-fidelity website prototype for the UCL MSc Disability, Design and Innovatio
 - Maker collaboration is **off by default** on every post. Only an explicit opt-in moves a need into Co-create.
 - Accessibility is built in: Standard and Simple View, adjustable text size, keyboard navigation, visible focus, ≥4.5:1 text contrast, ≥44 px targets, reduced motion.
 
+## Working together
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the task split in [docs/TASKS.md](docs/TASKS.md).
+
 ## Team
 
 Jiaying Qiu (Selina) · Tony (Shenkang) Zhang · Yichen Xu (Evelyn) · Yiran Jin (Harper) · Jinwen Liu (James)
