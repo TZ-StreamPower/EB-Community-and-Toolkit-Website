@@ -19,3 +19,10 @@ The visual exploration lives on a shared design canvas: **EB Community: visual d
 
 - 2026-12-09: Meeting recording reviewed. Repository set up. Visual exploration started. Code build paused until a direction is chosen.
 - 2026-12-09: Canvas filled: design process and brief, moodboard, material board, design assets, storyboard, and three homepage directions (A Greenhouse Window, B Garden Room, C Botanical Editorial).
+
+### 2026-12-09 · Framework build
+
+- Tony's feedback: keep the extracted materials-board elements as later accents; drop the A/B/C directions; no texture.
+- New direction **Soft coast** from reference image 4: sand #fbf8f1 base; anchors #2a472f (deep green) and #1f3f63 (deep blue); transitions #92ab76, #e8e9c0, #77aad7, #b4d3ec as light fills and soft gradients only.
+- Rule: if a visual competes with a core feature, the visual steps back. Text never sits on the light transition colours below 4.5:1.
+- Built all pages on the grey low-fi structure. Image areas are labelled gradient placeholders ("Image · prototype") until real imagery is chosen.

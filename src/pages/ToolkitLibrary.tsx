@@ -1,0 +1,156 @@
+import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { includesFor, ResourceFeedbackDialog, reviewGroup, toolkitReview } from '../components/toolkit';
+import { Icon, Notice, Placeholder } from '../components/ui';
+import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
+import type { Resource, ResourceType } from '../data/types';
+import { useDemo } from '../store/demo';
+
+const typeChips: (ResourceType | 'all')[] = ['all', 'solution', 'guide', 'design-file', 'template'];
+const activities = ['Daily living', 'Education', 'Art & hobbies', 'Care organisation'];
+const reviewGroups = ['Concept', 'Community feedback', 'Professional review'];
+
+export function ToolkitModeSwitch({ mode, manageId }: { mode: 'use' | 'manage'; manageId: string }) {
+  return (
+    <div className="seg" role="group" aria-label="Toolkit mode">
+      <Link to="/toolkit" aria-current={mode === 'use' ? 'page' : undefined}>Find & use resources</Link>
+      <Link to={`/toolkit/${manageId}/manage`} aria-current={mode === 'manage' ? 'page' : undefined}>Contribute & manage</Link>
+    </div>
+  );
+}
+
+export default function ToolkitLibrary() {
+  const resources = useDemo((s) => s.resources);
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') ?? '');
+  const [type, setType] = useState<ResourceType | 'all'>('all');
+  const [activity, setActivity] = useState<string>('all');
+  const [review, setReview] = useState<string>('all');
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [saved, setSaved] = useState<string[]>([]);
+  const order = ['r-1', 'r-5', 'r-4', 'r-2', 'r-3'];
+  const rank = (id: string) => (order.indexOf(id) + 1) || 99;
+  const published = resources.filter((r) => r.public).sort((a, b) => rank(a.id) - rank(b.id));
+  const [selId, setSelId] = useState(published[0]?.id);
+  const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
+
+  const list = useMemo(() => published
+    .filter((r) => type === 'all' || r.type === type)
+    .filter((r) => activity === 'all' || activityLabel[r.activity] === activity)
+    .filter((r) => review === 'all' || reviewGroup(r.public!.review) === review)
+    .filter((r) => !savedOnly || saved.includes(r.id))
+    .filter((r) => !q || `${r.title} ${r.public!.summary} ${resourceTypeLabel[r.type]}`.toLowerCase().includes(q.toLowerCase())), [published, type, activity, review, savedOnly, saved, q]);
+  const sel: Resource | undefined = resources.find((r) => r.id === selId && r.public) ?? list[0];
+  const manageId = resources.find((r) => r.draft)?.id ?? 'r-1';
+  const clear = () => { setType('all'); setActivity('all'); setReview('all'); setSavedOnly(false); setQ(''); };
+
+  return (
+    <div className="container">
+      <header className="page-head">
+        <p className="breadcrumb">Toolkit / Shared resource library</p>
+        <h1>Solutions Library</h1>
+        <p className="lede">Solutions, making guides, open files and tools — ready to explore, personalise and share.</p>
+        <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="use" manageId={manageId} /></div>
+      </header>
+
+      <div className="search" style={{ maxWidth: 820 }}>
+        <Icon name="search" />
+        <label className="visually-hidden" htmlFor="tq">Search the library</label>
+        <input id="tq" className="input" placeholder="Search solutions, tools, tutorials or open files" value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      <div className="row between" style={{ margin: 'var(--s4) 0 var(--s5)' }}>
+        <div className="chips">
+          {typeChips.map((t) => <button key={t} className="chip" aria-pressed={type === t} onClick={() => setType(t)}>{t === 'all' ? 'All resources' : resourceTypeLabel[t]}</button>)}
+        </div>
+        <button className="chip" aria-pressed={savedOnly} onClick={() => setSavedOnly((v) => !v)}><Icon name="bookmark" size={14} /> Saved resources ({saved.length})</button>
+      </div>
+
+      <div className="three-col">
+        <aside aria-labelledby="refine-h">
+          <h2 id="refine-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Refine results</h2>
+          <div className="panel stack" style={{ padding: 'var(--s4)' }}>
+            <div><h4>Activity</h4><ul className="side-list">
+              {['all', ...activities].map((a) => <li key={a}><button aria-pressed={activity === a} onClick={() => setActivity(a)}>{a === 'all' ? 'All activities' : a}</button></li>)}
+            </ul></div>
+            <hr />
+            <div><h4>Resource type</h4><ul className="side-list">
+              {typeChips.slice(1).map((t) => <li key={t}><button aria-pressed={type === t} onClick={() => setType(type === t ? 'all' : t)}>{resourceTypeLabel[t as ResourceType]}</button></li>)}
+            </ul></div>
+            <hr />
+            <div><h4>Review status</h4><ul className="side-list">
+              {reviewGroups.map((g) => <li key={g}><button aria-pressed={review === g} onClick={() => setReview(review === g ? 'all' : g)}>{g}</button></li>)}
+            </ul></div>
+            <button className="btn btn-quiet btn-sm" onClick={clear}>Clear filters</button>
+          </div>
+        </aside>
+
+        <section aria-labelledby="res-h">
+          <div className="row between"><h2 id="res-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Resources for everyday life</h2><span className="xs muted">{list.length} example resources</span></div>
+          <div className="stack">
+            {list.map((r, i) => {
+              const pub = r.public!;
+              const isSel = sel?.id === r.id;
+              return (
+                <article key={r.id} className={`card flat ${isSel ? 'selected' : ''}`}>
+                  <span className="kicker">{resourceKicker[r.type]}</span>
+                  <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
+                    <div className="thumb"><Placeholder label={r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} /></div>
+                    <div style={{ minWidth: 0 }}>
+                      <h3 style={{ margin: '0 0 4px' }}><button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer' }} onClick={() => setSelId(r.id)} aria-pressed={isSel}>{r.title}</button></h3>
+                      <p className="small muted" style={{ margin: '0 0 6px' }}>{pub.summary}</p>
+                      <p className="xs" style={{ margin: 0 }}><b>Includes:</b> {includesFor(r)}</p>
+                    </div>
+                  </div>
+                  <div className="card-foot">
+                    <span className="xs muted">{toolkitNo(r.id)} · {pub.version} · {toolkitReview[pub.review]}{r.draft ? ` · draft ${r.draft.version} in progress` : ''}</span>
+                    <div className="row">
+                      <button className="btn btn-quiet btn-sm" aria-pressed={saved.includes(r.id)} onClick={() => setSaved((v) => v.includes(r.id) ? v.filter((x) => x !== r.id) : [...v, r.id])}><Icon name="bookmark" size={16} /> {saved.includes(r.id) ? 'Saved' : 'Save'}</button>
+                      <Link className="btn btn-secondary btn-sm" to={`/toolkit/${r.id}`}>View toolkit</Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+            {list.length === 0 && <div className="empty">No resources match. <button className="btn btn-quiet" onClick={clear}>Clear filters</button></div>}
+          </div>
+        </section>
+
+        {sel && sel.public && (
+          <aside className="panel blue sticky stack" aria-label="Selected toolkit">
+            <div>
+              <span className="kicker">Selected toolkit</span>
+              <h3 style={{ margin: '6px 0 4px' }}>{sel.title}</h3>
+              <p className="xs muted" style={{ margin: 0 }}>{toolkitNo(sel.id)} · Public record {sel.public.version}</p>
+              <span className={`status ${sel.public.review}`} style={{ marginTop: 8 }}>{sel.public.review === 'concept' ? 'Concept' : `Concept · ${toolkitReview[sel.public.review]}`}</span>
+            </div>
+            <div>
+              <h4>Check suitability first</h4>
+              <p className="small" style={{ margin: 0 }}>Read intended use, limits and the parts you can personalise.</p>
+            </div>
+            <hr style={{ margin: 0 }} />
+            <div>
+              <h4>Resources in this package</h4>
+              <dl className="kv"><dt>Making guide</dt><dd>Text / illustrated PDF</dd><dt>Design source</dt><dd>CAD / STL</dd><dt>Materials record</dt><dd>CSV</dd></dl>
+              <p className="xs muted" style={{ marginTop: 6 }}>Example files · Open licence proposed</p>
+            </div>
+            <div className="stack-sm">
+              <Link className="btn btn-blue btn-block" to={`/toolkit/${sel.id}?tab=making`}>Read accessible guide</Link>
+              <Link className="btn btn-secondary btn-block" to={`/toolkit/${sel.id}#package`}>Download open files</Link>
+              <button className="btn btn-secondary btn-block" onClick={() => setDlg('adaptation-request')}>Request personalised adaptation</button>
+              <Link className="btn btn-secondary btn-block" to="/resources?type=maker">Find a local maker</Link>
+              <button className="btn btn-quiet btn-block" onClick={() => setDlg('feedback')}>Give feedback on this resource</button>
+            </div>
+            <ResourceFeedbackDialog res={sel} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
+          </aside>
+        )}
+      </div>
+
+      <section className="band-steps grid-4" style={{ marginTop: 'var(--s7)' }} aria-label="How to use the toolkit">
+        {[['01 / Check', 'Find the right starting point', 'Compare intended use and review status.'], ['02 / Adapt', 'Make room for your needs', 'Choose what to personalise or request help.'], ['03 / Make', 'Learn and reproduce locally', 'Use accessible guides, files and local skills.'], ['04 / Improve', 'Share what you learn', 'Your feedback helps shape the next version.']].map(([k, t, d]) => (
+          <div key={k}><span className="kicker">{k}</span><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </section>
+      <div style={{ marginTop: 'var(--s4)' }}><Notice kind="proto">Toolkit records are prototype examples. Concepts are not clinically validated. Check suitability with your own care team.</Notice></div>
+    </div>
+  );
+}

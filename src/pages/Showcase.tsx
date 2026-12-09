@@ -1,0 +1,78 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Dialog, Icon, Notice, Placeholder, ProtoTag } from '../components/ui';
+import { opportunities, showcase } from '../data/seed';
+import { memberById, useDemo } from '../store/demo';
+
+const filters = ['all', 'artwork', 'handmade', 'project'] as const;
+const kindLabel: Record<string, string> = { artwork: 'Artwork', handmade: 'Handmade', project: 'Community project', writing: 'Writing' };
+
+export default function Showcase() {
+  const [f, setF] = useState<(typeof filters)[number]>('all');
+  const [partner, setPartner] = useState(false);
+  const toast = useDemo((s) => s.toast);
+  const items = showcase.filter((s) => f === 'all' || s.kind === f);
+  return (
+    <div className="container">
+      <header className="page-head row between" style={{ alignItems: 'flex-end' }}>
+        <div><h1>Made by our community</h1><p className="lede">Artwork, handmade pieces and projects, shared by the people who made them.</p></div>
+        <div className="chips">{filters.map((x) => <button key={x} className="chip" aria-pressed={f === x} onClick={() => setF(x)}>{x === 'all' ? 'All creations' : kindLabel[x]}</button>)}</div>
+      </header>
+      <div className="grid-3">
+        {items.map((s, i) => (
+          <article key={s.id} className="tile">
+            <Placeholder label={s.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} icon="leaf" />
+            <span className="kicker">{kindLabel[s.kind]} · Creator profile example</span>
+            <h3>{s.title}</h3>
+            <p>{s.description} <span className="xs">— {memberById(s.creatorId)?.name.replace(' (Maker)', '')}</span></p>
+            <button className="btn btn-quiet btn-sm" style={{ paddingLeft: 0, marginTop: 6 }} onClick={() => toast('Creator profiles are a prototype placeholder')}>{s.kind === 'project' ? 'View project' : 'Meet the creator'} <Icon name="arrow" size={14} /></button>
+          </article>
+        ))}
+      </div>
+
+      <section id="partner" className="section">
+        <div className="grid-2" style={{ alignItems: 'center' }}>
+          <div>
+            <h2>Help the next idea take shape.</h2>
+            <p className="muted">Support can be materials, expertise, time or project funding. Each project explains what it needs and how contributions will be used.</p>
+            <div className="row"><button className="btn btn-primary" onClick={() => setPartner(true)}>Become a partner</button><Link className="btn btn-secondary" to="/co-create">Explore project & support</Link></div>
+          </div>
+          <div className="card flat" style={{ background: 'var(--grad-shore)' }}>
+            <span className="kicker">Proposed community project</span>
+            <h3 style={{ marginTop: 6 }}>Accessible creative activities</h3>
+            <p className="small">Help a patient-led group explore tools and shared activities that make creative participation easier.</p>
+            <div className="chips"><span className="tag green">Materials</span><span className="tag blue">Expertise</span><span className="tag">Funding</span></div>
+            <p className="xs muted" style={{ marginTop: 'var(--s3)' }}>Project plan, proposed use of funds and progress updates are shared with participant consent.</p>
+            <ProtoTag>Concept only · No active transactions</ProtoTag>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid-2" style={{ gap: 'var(--s6)' }}>
+        <div className="panel">
+          <h2 style={{ fontSize: 'var(--fs-xl)' }}>Every contribution counts.</h2>
+          <p className="small">Sharing an experience, testing an idea, making something or welcoming a new member all help this community grow.</p>
+          <div className="chips"><span className="tag">Experience shared</span><span className="tag">Co-created</span><span className="tag">Community support</span></div>
+        </div>
+        <div className="panel blue">
+          <h2 style={{ fontSize: 'var(--fs-xl)' }}>Fair and transparent support</h2>
+          <p className="small">Project support considers need, feasibility, fairness and user feedback. Popularity alone does not decide which projects receive support.</p>
+          <p className="small" style={{ margin: 0 }}>Basic community support is available regardless of what someone creates or contributes.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head"><h2>Example support opportunities</h2><ProtoTag /></div>
+        <div className="grid-4">{opportunities.map((o) => <div key={o.id} className="card flat"><span className="kicker">{o.kind}</span><h3 style={{ fontSize: 'var(--fs-md)', margin: '6px 0' }}>{o.title}</h3><p className="xs muted" style={{ margin: 0 }}>{o.description}</p></div>)}</div>
+      </section>
+
+      <Dialog open={partner} onClose={() => setPartner(false)} title="Become a partner">
+        <div className="stack">
+          <p>Partners can offer materials, expertise, making time or project funding. Each offer is matched to a project by need and feasibility.</p>
+          <Notice kind="proto">Concept only. There are no real partners, payments or transactions in this prototype.</Notice>
+          <div className="row end"><button className="btn btn-primary" onClick={() => { setPartner(false); toast('Thanks. Partner interest recorded (simulated).'); }}>Register interest (demo)</button></div>
+        </div>
+      </Dialog>
+    </div>
+  );
+}
