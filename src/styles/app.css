@@ -420,7 +420,7 @@ a.card:hover { border-color: var(--ink); transform: none; }
 .media .line-art { position: absolute; inset: 10% 12% 14%; width: 76%; height: 76%; color: var(--ink); }
 .media .media-label { position: absolute; left: 12px; bottom: 8px; display: block; text-align: left; max-width: calc(100% - 24px); }
 .media .media-label span, .media .media-label svg { display: none; }
-.media .media-label small { font-size: 11px; letter-spacing: .06em; color: #8b8981; }
+.media .media-label small { font-size: 11px; letter-spacing: .06em; color: var(--ink-muted); }
 .thumb .media .media-label, .step-row .media .media-label, .listing .media .media-label, .post-media .media .media-label { display: none; }
 .thumb .media .line-art, .listing .media .line-art, .step-row .media .line-art { inset: 14%; width: 72%; height: 72%; }
 
@@ -484,3 +484,9 @@ html[data-view='simple'] .hero-panel, html[data-view='simple'] .blob-icon { disp
 .site-footer .btn-quiet { text-transform: uppercase; letter-spacing: .08em; text-decoration: none; font-size: var(--fs-xs) !important; color: var(--ink) !important; }
 @media (max-width: 1240px) { .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--base-50); border-bottom: 1px solid var(--base-300); padding: var(--s3) var(--s5); } .main-nav.open { display: block; } .main-nav ul { flex-direction: column; } .icon-btn.menu-toggle { display: inline-grid; margin-left: auto; } }
 @media (max-width: 860px) { .hero .hero-panel { aspect-ratio: 4 / 3; } .prototype-strip .container { flex-wrap: wrap; } }
+/* Side panels: no grey boxes, just a hairline rule */
+.panel.sticky, .with-aside > aside .panel, .with-aside > .panel { background: transparent; padding: 0 var(--s4) 0 0; border-right: 1px solid var(--base-300); border-radius: 0; }
+.side-list button, .side-list a { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
+.side-list [aria-pressed='true'], .side-list [aria-current='true'] { background: var(--base-100); }
+.post-media .media { border-radius: 2px; }
+@media (max-width: 600px) { .brand { letter-spacing: .1em; font-size: var(--fs-sm); } .container.wide { width: min(100% - 2 * var(--s4), 1360px); } .hero h1 { font-size: 2.3rem; } }
