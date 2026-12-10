@@ -16,3 +16,11 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-empty h3 { margin: 0 0 var(--s2); color: var(--ink); }
 .tk-empty p { max-width: 52ch; margin-inline: auto; }
 .tk-empty .row { justify-content: center; margin-block: var(--s4); }
+
+/* Toolkit Library (06A): suitability lists in the selected-toolkit rail, saved-resources drawer */
+.tk-fit { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: 4px; font-size: var(--fs-sm); }
+.tk-fit li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s2); align-items: start; }
+.tk-fit svg { margin-top: 4px; }
+.tk-saved { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; gap: var(--s4); }
+.tk-saved li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.tk-saved .thumb { width: 64px; }
