@@ -2,13 +2,39 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Dialog, Icon, Notice, Placeholder, ProtoTag, type Tone } from '../components/ui';
 import { activityLabel, boardStatusLabel } from '../data/labels';
-import type { Need } from '../data/types';
+import type { Activity, Idea, Need } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
-import { sceneFor } from '../data/illustrations';
+import { sceneUrl, type Scene } from '../data/illustrations';
 
 const needChips = ['All needs', 'Art & hobbies', 'Daily living', 'Education', 'Care organisation', 'Seeking collaborators'] as const;
 const statusKicker = (n: Need) => n.status === 'open' ? 'Open for ideas' : n.status === 'matching' ? 'Seeking collaborators' : n.status === 'in-project' ? 'In a project' : 'Paused · professional input';
 const tones: Tone[] = ['sea', 'meadow', 'sand'];
+
+// Card images. Seeded cards are mapped one by one so each picture matches its content.
+// Cards created during the demo fall back on their activity, never on words in the typed
+// title, so a new card cannot pick up an unrelated picture. No match keeps the placeholder.
+const needScene: Partial<Record<string, Scene>> = { 'n-1': 'grip', 'n-2': 'kit', 'n-3': 'sketch' };
+const ideaScene: Partial<Record<string, Scene>> = { 'i-1': 'sketchAlt', 'i-2': 'gripAlt', 'i-3': 'kitAlt' };
+const sceneByActivity: Partial<Record<Activity, Scene>> = { drawing: 'grip', school: 'sketch', home: 'kit' };
+// High-risk needs always show the professional-input picture.
+const sceneOfNeed = (n: Need): Scene | undefined => n.highRisk ? 'videoCall' : needScene[n.id] ?? sceneByActivity[n.activity];
+const sceneOfIdea = (i: Idea): Scene => ideaScene[i.id] ?? 'sketchAlt';
+
+// Alt text says what the picture shows. The card title sits right below it, so it is not repeated.
+const sceneAlt: Partial<Record<Scene, string>> = {
+  grip: 'A pencil with a soft padded grip resting on a sketchbook.',
+  gripAlt: 'A pen held in a padded grip aid on a desk, next to a sketchbook.',
+  kit: 'Two people passing a box of everyday supplies between them. One has a bandaged hand.',
+  kitAlt: 'Two people holding a tray of supplies with separate compartments. One has bandaged hands.',
+  sketch: 'Several hands, one bandaged, drawing a tool concept together on a sheet of paper.',
+  sketchAlt: 'Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept.',
+  videoCall: 'Three people at a table with design sketches, on a video call with a healthcare professional.',
+};
+// Without a picture the placeholder keeps the card title as its label.
+const cardMedia = (scene: Scene | undefined, title: string) => ({
+  src: scene && sceneUrl(scene),
+  label: (scene && sceneAlt[scene]) || title,
+});
 
 export default function CoCreate() {
   const [params, setParams] = useSearchParams();
@@ -55,7 +81,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {list.map((n, i) => (
               <article key={n.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={n.title} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} src={sceneFor(n.highRisk ? `${n.title} professional` : n.title)} />
+                <Placeholder {...cardMedia(sceneOfNeed(n), n.title)} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[n.activity]} · {statusKicker(n)}</span>
                 <h3 style={{ margin: '6px 0' }}>{n.title}</h3>
                 <p className="small muted" style={{ flex: 1 }}>{n.summary}</p>
@@ -77,7 +103,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {ideaList.map((i, k) => (
               <article key={i.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={i.title} tone={tones[(k + 1) % 3]} icon="spark" src={sceneFor(i.title, true)} />
+                <Placeholder {...cardMedia(sceneOfIdea(i), i.title)} tone={tones[(k + 1) % 3]} icon="spark" />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[i.activity]} · {i.stage}</span>
                 <h3 style={{ margin: '6px 0' }}>{i.title}</h3>
                 <p className="small muted">{i.summary}</p>
