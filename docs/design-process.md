@@ -26,3 +26,13 @@ The visual exploration lives on a shared design canvas: **EB Community: visual d
 - New direction **Soft coast** from reference image 4: sand #fbf8f1 base; anchors #2a472f (deep green) and #1f3f63 (deep blue); transitions #92ab76, #e8e9c0, #77aad7, #b4d3ec as light fills and soft gradients only.
 - Rule: if a visual competes with a core feature, the visual steps back. Text never sits on the light transition colours below 4.5:1.
 - Built all pages on the grey low-fi structure. Image areas are labelled gradient placeholders ("Image · prototype") until real imagery is chosen.
+
+## Iteration 4 · Back to v0.2 grey-blue, filled with Tony's illustrations (branch `tony/gpt-illustrations`, 9 Dec, late)
+
+Tony found the zen version (iteration 3, `tony/zen-matcha`, PR 2) less readable, so development continues from v0.2 (grey-blue + olive).
+
+He supplied illustrations generated with GPT. The composite sheets were split into single panels (`public/illustrations/`, see its README).
+- **Scenes** fill the empty image slots: the home hero and entry tiles, community post images, Co-create cards, the Workspace concept, Toolkit library thumbnails and detail views, Resource Hub listings and Showcase.
+- **Landscapes and plants** were pushed into the background, as Tony asked. Each section has a landscape behind the page top at low opacity, fading out, with one small plant at reduced opacity. Simple View hides all of them.
+
+Slots without a fitting image keep the labelled placeholder (making-step images, some resources).

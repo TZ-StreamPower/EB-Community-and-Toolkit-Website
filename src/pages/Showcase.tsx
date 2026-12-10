@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Dialog, Icon, Notice, Placeholder, ProtoTag } from '../components/ui';
 import { opportunities, showcase } from '../data/seed';
 import { memberById, useDemo } from '../store/demo';
+import { sceneUrl } from '../data/illustrations';
 
 const filters = ['all', 'artwork', 'handmade', 'project'] as const;
 const kindLabel: Record<string, string> = { artwork: 'Artwork', handmade: 'Handmade', project: 'Community project', writing: 'Writing' };
@@ -21,7 +22,7 @@ export default function Showcase() {
       <div className="grid-3">
         {items.map((s, i) => (
           <article key={s.id} className="tile">
-            <Placeholder label={s.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} icon="leaf" />
+            <Placeholder label={s.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} icon="leaf" src={sceneUrl((['artworkAlt', 'table', 'artwork', 'sofaChatAlt', 'kitAlt', 'gripAlt'] as const)[i % 6])} />
             <span className="kicker">{kindLabel[s.kind]} · Creator profile example</span>
             <h3>{s.title}</h3>
             <p>{s.description} <span className="xs">— {memberById(s.creatorId)?.name.replace(' (Maker)', '')}</span></p>

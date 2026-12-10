@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Avatar, Icon, Notice, Placeholder, ProtoTag, relDate, ReviewStatus, VoiceButton } from '../components/ui';
 import type { ProjectStage } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
+import { sceneUrl } from '../data/illustrations';
 
 const stages: { id: ProjectStage; label: string }[] = [
   { id: 'needs', label: 'Needs' }, { id: 'design', label: 'Design' }, { id: 'review', label: 'Review' }, { id: 'share', label: 'Share' },
@@ -60,7 +61,7 @@ export default function Workspace() {
             {current ? (
               <>
                 <p className="muted" style={{ marginTop: 'var(--s2)' }}>{current.summary}</p>
-                <Placeholder label="Adjustable drawing-tool holder / concept views" tone="meadow" icon="tool" ratio="16 / 7" />
+                <Placeholder label="Adjustable drawing-tool holder: concept sketches reviewed together" src={sceneUrl('sketchAlt')} ratio="16 / 7" />
                 <p className="small" style={{ marginTop: 'var(--s3)' }}><b>What changed:</b> {current.changes}</p>
                 <Notice kind="proto">Concept only. Not clinically validated.</Notice>
               </>

@@ -231,7 +231,15 @@ const tones = {
   sand: 'var(--base-200)',
 } as const;
 export type Tone = keyof typeof tones;
-export function Placeholder({ label, tone = 'shore', ratio, icon, className = '', children }: { label: string; tone?: Tone; ratio?: string; icon?: string; className?: string; children?: ReactNode }) {
+export function Placeholder({ label, tone = 'shore', ratio, icon, src, position, className = '', children }: { label: string; tone?: Tone; ratio?: string; icon?: string; src?: string; position?: string; className?: string; children?: ReactNode }) {
+  if (src) {
+    return (
+      <div className={`media has-img ${className}`} style={{ aspectRatio: ratio }}>
+        <img src={src} alt={label} loading="lazy" style={{ objectPosition: position }} />
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={`media ${className}`} style={{ background: tones[tone], aspectRatio: ratio }} role="img" aria-label={`${label} (prototype image placeholder)`}>
       <span className="media-label">

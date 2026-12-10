@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon, Placeholder, type Tone } from '../components/ui';
+import { sceneUrl, type Scene } from '../data/illustrations';
 
-const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string }[] = [
-  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users' },
-  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark' },
-  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool' },
-  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map' },
-  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf' },
-  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart' },
+
+const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string; scene: Scene }[] = [
+  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users', scene: 'sofaChat' },
+  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark', scene: 'sketch' },
+  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool', scene: 'grip' },
+  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map', scene: 'ramp' },
+  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf', scene: 'artwork' },
+  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart', scene: 'kit' },
 ];
 
 export default function Home() {
@@ -37,7 +39,7 @@ export default function Home() {
                 <Link to="/community/new?type=need" className="btn btn-secondary">Share a need</Link>
               </div>
             </div>
-            <Placeholder label="People from the community drawing, making and talking together" tone="sea" icon="users" />
+            <Placeholder label="People from the community drawing, making and talking together around a table" src={sceneUrl('table')} position="58% 50%" />
           </div>
         </div>
       </section>
@@ -48,7 +50,7 @@ export default function Home() {
           <div className="grid-3" style={{ rowGap: 'var(--s6)' }}>
             {sessions.map((s) => (
               <Link key={s.n} to={s.to} className="tile">
-                <Placeholder label={s.kicker} tone={s.tone} icon={s.icon} />
+                <Placeholder label={`${s.kicker}: ${s.title}`} src={sceneUrl(s.scene)} />
                 <span className="kicker">{s.n} / {s.kicker}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -62,7 +64,7 @@ export default function Home() {
         <div className="container">
           <h2>Community updates</h2>
           <div className="grid-2" style={{ alignItems: 'stretch' }}>
-            <Placeholder label="Maya's drawing-tool holder, tested at home" tone="meadow" icon="tool" ratio="4 / 3" />
+            <Placeholder label="Maya's drawing-tool holder, tested at home" src={sceneUrl('gripAlt')} ratio="4 / 3" />
             <div className="stack">
               <Link to="/co-create?board=ideas" className="card flat" style={{ display: 'block' }}>
                 <span className="kicker">Explore the latest community projects</span>
