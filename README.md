@@ -62,4 +62,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the task split in [docs/TASKS.md](doc
 
 ## Team
 
-Jiaying Qiu (Selina) · Tony (Shenkang) Zhang · Yichen Xu (Evelyn) · Yiran Jin (Harper) · Jinwen Liu (James)
+Jiaying Qiu (Selina) · Tony (Shenkang) Zhang · Yichen Xu (Evelyn) · Yiran Jin (Harper) · Jinwen Liu (James), Co-create, Toolkit and data on the website

@@ -1,44 +1,64 @@
-# Task list
+# Task list (final plan, 10–14 Dec)
 
-Two-person split agreed by Tony on 2026-12-09. Owner B is probably Jinwen Liu (James). **To be confirmed.**
+Two-person split, confirmed by Tony on 10 Dec:
+- **Tony (Shenkang) Zhang**: visual system, illustrations, community side.
+- **James (Jinwen Liu)**: data, Co-create and Toolkit.
+
+The full plan, in Chinese, is the shared doc: [EB 网站并行开发需求文档与执行甘特图](https://claude.ai/artifact/J8SqmbBuDyyvwnr4ZcfuyL). It has the file ownership, the bitmap slot list, every task's time slot and done criteria, and the Gantt chart. This file is the short checklist. Times are London time.
 
 Status key: ☐ not started · ◐ in progress · ☑ done
 
-## Gate 0: before any site code
+## Base
 
-- ☐ Team picks a visual direction (A Greenhouse Window, B Garden Room or C Botanical Editorial) on the design canvas. Owner: whole team.
-- ☐ Agree the mock data shapes below (post, need, project, resource, version). Owners: Tony and Owner B.
-- ☐ Confirm Owner B.
+- ☑ Visual direction: v0.2 light grey-blue base, olive accent, deep green headlines, no gradients (`snapshot/v0.2-greyblue-olive`)
+- ☑ Illustrations from Tony filled in; landscapes and plants as faded background (PR 3, `snapshot/v0.3-illustrations`)
+- ☑ Mock data shapes agreed (see the table at the end)
+- ☑ Owner B confirmed: James (Jinwen Liu)
 
-## Tony (Co-concept & Presentation Lead): visual system and community side
+## Tony
 
-1. ☐ Turn the chosen style into design tokens (colour, type, spacing, status colours, illustration layers)
-2. ☐ App shell: global nav, prototype banner, footer, Simple / Standard View, text size, reduced motion, skip link, focus styles
-3. ☐ Shared components: button, card, tag, status badge, notice, tabs, dialog, toast, form fields, voice-input entry
-4. ☐ Page 01 Homepage
-5. ☐ Page 02 Community (browse, search, filter, comment, save, report)
-6. ☐ Page 03 Create a Post (four post types, privacy, pseudonym, **maker collaboration off by default**)
-7. ☐ Page 09 Showcase & Support
-8. ☐ Presentation polish: final illustrations, copy, demo script
+| # | Task | Files | When |
+|---|---|---|---|
+| ☑ T0 | Merge illustrations (PR 3), create James's style file `src/styles/cocreate-toolkit.css` | `src/main.tsx`, `src/styles/cocreate-toolkit.css` | done 10 Dec 00:20 |
+| ☐ T0b | Add `.github/CODEOWNERS` once James's GitHub username is known; protect `main` in Settings → Branches | `.github/CODEOWNERS` | Thu 09:00–09:30 |
+| ☐ T1 | Home bitmaps: hero focus, six entry cards, community updates image, scenery not covering search | `Home.tsx`, `app.css` | Thu 09:30–11:00 |
+| ☐ T2 | Community post images checked one by one; large image on post detail | `Community.tsx`, `PostDetail.tsx` | Thu 11:00–13:00 |
+| ☐ T3 | Create a Post: type cards, image upload preview, voice entry, privacy (maker collaboration off by default), draft saved | `CreatePost.tsx` | Thu 14:00–17:00 |
+| ☐ T4 | Scenery layer: opacity, fade, plant positions, hidden in Simple View and on narrow screens, AA contrast | `Layout.tsx`, `app.css` | Thu 17:00–19:00 |
+| ☐ T5 | Showcase: card images, creator profile, support types, "concept only, no transactions" | `Showcase.tsx` | Fri 09:30–12:30 |
+| ☐ T6 | Shell: nav state, footer, accessibility drawer, 404 | `Layout.tsx`, `NotFound.tsx` | Fri 13:30–15:30 |
+| ☐ T7 | Review James's pages (comments in PRs only), add tokens he asks for | `tokens.css` | Fri 15:30–18:00 |
+| ☐ T8 | Midpoint merge, snapshot `v0.4-midpoint` | — | Fri 20:00 |
+| ☐ T9 | Responsive and accessibility pass on Tony's pages | own pages, `app.css` | Sat 10:00–13:00 |
+| ☐ T10 | Demo script and slides screenshots | — | Sat 14:00–18:00 |
+| ☐ T11 | Feature freeze, snapshot `v0.5-freeze` | — | Sat 20:00 |
+| ☐ T12 | Deploy (Vercel or Netlify), test the live link | `vite.config.ts` if needed | Sun 10:00–13:00 |
+| ☐ T13 | Rehearsal, backup screen recording | — | Sun 14:00–18:00 |
+| ☐ T14 | Final, snapshot `v1.0-presentation` | — | Sun 20:00 |
 
-## Owner B (probably James): Co-create, Toolkit and data
+## James
 
-1. ☐ Shared mock data store behind Flow A and Flow B (one record per need, project and resource, shared by every page)
-2. ☐ Page 04 Co-create: Needs Board and Ideas Board with filters
-3. ☐ Page 05 Project Workspace: patient-defined goal, Needs / Design / Review / Share, concept versions, feedback, review status
-4. ☐ Page 06A Toolkit Library (Find & Use)
-5. ☐ Page 07 Toolkit Detail (Overview / Making / Adapt, version history, request adaptation, find a local maker)
-6. ☐ Page 06B Contribute & Manage: six record sections, **Public v0.1 kept separate from Draft v0.2**, preview, submit for review, publication consent
-7. ☐ Page 08 Resource Hub (filters by country, region and type; mock listings clearly labelled)
+Toolkit is the key design feature, so it is split screen by screen. Toolkit-only styles go in `src/styles/cocreate-toolkit.css` with a `tk-` or `cc-` prefix.
 
-## Together, at the end
+| # | Task | Files | When |
+|---|---|---|---|
+| ☐ B0 | Pull `main`, learn `src/data/illustrations.ts` | — | Thu 09:30–10:00 |
+| ☐ B1 | Co-create card images checked; high-risk card keeps the "DIY paused" note | `CoCreate.tsx` | Thu 10:00–11:30 |
+| ☐ B2 | Workspace: concept banner, v0.1/v0.2 thumbnails, professional review image, state after patient feedback | `Workspace.tsx` | Thu 11:30–15:00 |
+| ☐ B3 | 06A Library: combined filters with counts, empty state | `ToolkitLibrary.tsx`, `cocreate-toolkit.css` | Thu 15:00–17:00 |
+| ☐ B4 | 06A Library: selected-resource rail, saved resources | `ToolkitLibrary.tsx`, `toolkit.tsx` | Thu 17:00–19:00 |
+| ☐ B5 | 07 Detail: image views (keyboard), review status, suitability lists | `ToolkitDetail.tsx` | Fri 09:30–11:00 |
+| ☐ B6 | 07 Detail: Making and Adapt tabs, adaptation request state, "find a local maker" with filter | `ToolkitDetail.tsx`, `toolkit.tsx` | Fri 11:00–13:00 |
+| ☐ B7 | 07 Detail: version history, feedback dialog | `ToolkitDetail.tsx`, `toolkit.tsx` | Fri 14:00–15:00 |
+| ☐ B8 | 06B Manage sections 01–03: validation, files with versions, materials with auto total | `ToolkitManage.tsx` | Fri 15:00–18:00 |
+| ☐ B9 | 06B Manage sections 04–06: steps add/move/delete, risk and review state, feedback and revision requests | `ToolkitManage.tsx` | Sat 09:30–11:30 |
+| ☐ B10 | Public v0.1 vs draft v0.2: action bar, preview banner, change summary, publish dialog with consent | `ToolkitManage.tsx`, `ToolkitDetail.tsx`, `store/demo.ts` | Sat 11:30–13:30 |
+| ☐ B11 | Resource Hub: country empty state, images, safety note on professional support | `ResourceHub.tsx` | Sat 14:00–15:30 |
+| ☐ B12 | Data wrap-up: seed copy, both flows' state; bump the storage key if the seed shape changes | `src/data/*`, `store/demo.ts` | Sat 15:30–17:30 |
+| ☐ B13 | Joint test of both flows with Tony | — | Sat 17:30–19:30 |
+| ☐ B14 | Fixes and rehearsal | own files | Sun 10:00–18:00 |
 
-- ☐ End-to-end test of Flow A: Home → Community → Create a Post → consent → Needs Board → Workspace → feedback and revision → Toolkit record
-- ☐ End-to-end test of Flow B: Home → Toolkit Library → Detail → suitability and review status → adaptation request or local maker → Contribute & Manage → preview → submit for review
-- ☐ Accessibility pass: keyboard only, Simple View, largest text size, contrast check
-- ☐ Responsive check and deployment
-
-## Mock data shapes (to agree in Gate 0)
+## Mock data shapes (agreed)
 
 | Record | Key fields |
 |---|---|

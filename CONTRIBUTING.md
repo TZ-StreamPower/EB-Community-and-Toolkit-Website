@@ -3,14 +3,17 @@
 ## Before you start
 
 - Read [docs/TASKS.md](docs/TASKS.md) and pick a task you own.
-- **No site code until the team has chosen a visual direction.** The design canvas is listed in [docs/design-process.md](docs/design-process.md).
+- The visual base is v0.2 (light grey-blue, olive accent, deep green headlines) with Tony's illustrations. Don't change colours in page files; ask Tony for a token.
+- Owners: **Tony (Shenkang) Zhang** for the shell, styles, illustrations, Home, Community, Create a Post and Showcase; **James (Jinwen Liu)** for data, Co-create, Workspace, Toolkit and Resource Hub. The file-by-file table is in the [shared plan](https://claude.ai/artifact/J8SqmbBuDyyvwnr4ZcfuyL).
+- Illustrations: images live in `public/illustrations/` and the slot mapping in `src/data/illustrations.ts` (Tony). Page owners choose which image a slot uses with `sceneUrl()` or `sceneFor()`.
 - The page structure follows the latest low-fi (Pages 2–3). Don't change it without the team agreeing.
 
 ## Order of work
 
-1. Tony pushes the app shell, design tokens and shared components first.
-2. Both agree the mock data shapes in TASKS.md before building pages that use them.
+1. Start each day with `git pull origin main`; say in the 10:00 sync which files you will touch.
+2. James's Toolkit and Co-create styles go in `src/styles/cocreate-toolkit.css` (prefix `tk-` or `cc-`), not in `app.css`.
 3. Pages are built on top of the shared shell and components. Don't make one-off copies of a shared component; extend the shared one.
+4. Merge windows are 13:00 and 20:00 London time. Nothing is merged after Sunday 22:00.
 
 ## Branches and pull requests
 
