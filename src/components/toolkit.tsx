@@ -1,7 +1,24 @@
 import { useState } from 'react';
+import type { Scene } from '../data/illustrations';
 import type { Resource, ReviewState } from '../data/types';
 import { useDemo } from '../store/demo';
 import { Dialog, Notice, VoiceButton } from './ui';
+
+// Picture for a toolkit record. Seeded records are mapped one by one so each picture matches
+// its content; a record documented during the demo gets the shared sketching scene. Matching
+// on words in the title is avoided on purpose ("Open adaptation template" contains "pen").
+const seededScene: Partial<Record<string, Scene>> = { 'r-1': 'grip', 'r-2': 'kit', 'r-3': 'kitAlt', 'r-4': 'sketchAlt', 'r-5': 'sketch' };
+export const resourceScene = (r: Resource): Scene => seededScene[r.id] ?? 'sketch';
+// Alt text says what each picture shows.
+export const sceneAlt: Partial<Record<Scene, string>> = {
+  grip: 'A pencil with a soft padded grip resting on a sketchbook.',
+  gripAlt: 'A pen held in a padded grip aid on a desk, next to a sketchbook.',
+  kit: 'Two people passing a box of everyday supplies between them. One has a bandaged hand.',
+  kitAlt: 'Two people holding a tray of supplies with separate compartments. One has bandaged hands.',
+  sketch: 'Several hands, one bandaged, drawing a tool concept together on a sheet of paper.',
+  sketchAlt: 'Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept.',
+  videoCall: 'Three people at a table with design sketches, on a video call with a healthcare professional.',
+};
 
 // Toolkit-specific wording for review states. Always shown as text, never colour alone.
 export const toolkitReview: Record<ReviewState, string> = {
