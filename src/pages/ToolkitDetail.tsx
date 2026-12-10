@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { BodyDialog, CURRENT_USER_NAME, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
+import { BodyDialog, CURRENT_USER_NAME, feedbackStatusLabel, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder, relDate, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
 import type { Resource } from '../data/types';
@@ -11,6 +11,7 @@ type Tab = 'overview' | 'making' | 'adapt' | 'history';
 // Pictures of a record. Toolkit 001 has three renders. Another solution keeps the three product views, two of them
 // as placeholders until its authors add pictures. Guides, files and templates have a single picture and no carousel.
 interface Shot { label: string; scene?: Scene }
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const galleryOf = (r: Resource): Shot[] =>
   r.id === 'r-1' ? [{ label: 'Side view', scene: 'grip' }, { label: 'In use', scene: 'gripAlt' }, { label: 'Parts', scene: 'sketch' }]
   : r.type === 'solution' ? [{ label: 'Side view', scene: resourceScene(r) }, { label: 'In use' }, { label: 'Parts' }]
@@ -43,6 +44,10 @@ export default function ToolkitDetail() {
   // Adaptation requests the current user sent for this record. They live in the store, so the state survives a refresh.
   const myRequests = res.feedback.filter((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
   const skill = makingSkill(c);
+  // Public feedback on this record. Adaptation requests are personal: the sender sees them under Adapt, the authors in Contribute & manage.
+  const publicFeedback = res.feedback.filter((f) => f.kind === 'feedback');
+  // Open a tab from a button further down the page and bring the tabs into view.
+  const openTab = (t: Tab) => { setTab(t); document.getElementById('toolkit-sections')?.scrollIntoView({ block: 'start' }); };
   const zoomed = zoom !== null ? c.steps[zoom] : undefined;
   const gallery = galleryOf(res);
   const count = gallery.length;
@@ -108,7 +113,7 @@ export default function ToolkitDetail() {
         </section>
       </div>
 
-      <section className="band-sand section" style={{ marginTop: 'var(--s6)' }}>
+      <section id="toolkit-sections" className="band-sand section" style={{ marginTop: 'var(--s6)', scrollMarginTop: 96 }}>
         <div className="container">
           <Tabs<Tab> label="Toolkit sections" value={tab} onChange={setTab} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'making', label: 'Making' }, { id: 'adapt', label: 'Adapt' }, { id: 'history', label: 'Version history' }]} />
           <div role="tabpanel">
@@ -182,14 +187,20 @@ export default function ToolkitDetail() {
             )}
             {tab === 'history' && (
               <div className="grid-2">
-                <ol className="timeline">
-                  {res.draft && <li><b>{res.draft.version} · Working draft (not public)</b><p className="small muted" style={{ margin: 0 }}>{res.draft.changeSummary || 'Changes in progress.'}</p></li>}
-                  {res.history.map((h, i) => <li key={h.version + h.date} className={i === 0 ? 'current' : ''}><b>{h.version} · {h.summary}</b><p className="small muted" style={{ margin: 0 }}>{h.date} · {h.reason}</p></li>)}
-                </ol>
+                <div>
+                  <h2>Versions of this record</h2>
+                  <ol className="timeline">
+                    {res.draft && <li><b>{res.draft.version} · Working draft</b> <span className="tag">Not public</span><p className="small muted" style={{ margin: 0 }}>{res.draft.changeSummary || 'Changes in progress.'} It replaces the public record only after review, consent and publishing.</p></li>}
+                    {res.history.map((h, i) => <li key={h.version + h.date} className={i === 0 ? 'current' : ''}><b>{h.version} · {h.summary}</b>{i === 0 && <> <span className="tag green">Public record</span></>}<p className="small muted" style={{ margin: 0 }}>{relDate(h.date)} · {h.reason}</p></li>)}
+                    {res.history.length === 0 && <li><b>No public version yet</b></li>}
+                  </ol>
+                </div>
                 <div className="stack-sm">
-                  <h3>Feedback on this resource</h3>
-                  {res.feedback.map((f) => <div key={f.id} className="card flat"><p className="small" style={{ margin: 0 }}>“{f.body}”</p><p className="xs muted" style={{ margin: '4px 0 0' }}>{f.authorName} · {f.kind === 'adaptation-request' ? 'Adaptation request' : 'Feedback'} · {f.status}</p></div>)}
+                  <div className="row between"><h2 style={{ margin: 0 }}>Feedback on this resource</h2><span className="tag green" aria-live="polite">{plural(publicFeedback.length, 'entry', 'entries')}</span></div>
+                  {publicFeedback.length === 0 && <p className="small muted">No feedback yet. Yours would be the first.</p>}
+                  {publicFeedback.map((f) => <div key={f.id} className="card flat"><p className="small" style={{ margin: 0 }}>“{f.body}”</p><p className="xs muted" style={{ margin: '4px 0 0' }}>{f.authorName} · {relDate(f.createdAt)} · {feedbackStatusLabel[f.status]}</p></div>)}
                   <button className="btn btn-secondary" onClick={() => setDlg('feedback')}>Give feedback</button>
+                  <p className="xs muted" style={{ margin: 0 }}>Feedback goes to the authors and is listed in section 06 of Contribute & manage.</p>
                 </div>
               </div>
             )}
@@ -202,7 +213,7 @@ export default function ToolkitDetail() {
           <div>
             <h2>Make it work for you</h2>
             <p className="muted">Describe how you draw, what feels difficult and what you want to keep doing. You decide what to share and who to work with.</p>
-            {myRequests.length > 0 && <p className="small bold" role="status"><Icon name="check" size={16} /> {sentStatusLabel[myRequests[0].status]}. <button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => setTab('adapt')}>See your {myRequests.length === 1 ? 'request' : `${myRequests.length} requests`} under Adapt</button></p>}
+            {myRequests.length > 0 && <p className="small bold" role="status"><Icon name="check" size={16} /> {sentStatusLabel[myRequests[0].status]}. <button className="tk-linkbtn" onClick={() => openTab('adapt')}>See your {myRequests.length === 1 ? 'request' : `${myRequests.length} requests`} under Adapt</button></p>}
             <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
           </div>
           <div>
@@ -211,9 +222,10 @@ export default function ToolkitDetail() {
               <span className="kicker">Current version · example</span>
               <h3 style={{ marginTop: 6 }}>Version {c.version.replace('v', '')} — {res.history[0]?.summary ?? 'Initial concept'}</h3>
               <p className="small muted">{c.changeSummary} {c.reviewNote}</p>
-              {res.projectId
-                ? <Link className="btn btn-blue btn-sm" to={`/co-create/projects/${res.projectId}`}>Read discussion & feedback</Link>
-                : <button className="btn btn-blue btn-sm" onClick={() => setTab('history')}>Read feedback</button>}
+              <div className="row">
+                <button className="btn btn-blue btn-sm" onClick={() => openTab('history')}>Version history and feedback ({publicFeedback.length})</button>
+                {res.projectId && <Link className="btn btn-secondary btn-sm" to={`/co-create/projects/${res.projectId}`}>Read the project discussion</Link>}
+              </div>
             </div>
           </div>
         </section>
