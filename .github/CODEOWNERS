@@ -1,0 +1,22 @@
+# Who reviews what. The full file table is in docs/TASKS.md and the shared plan.
+# Later lines win over earlier ones.
+
+# Tony (Shenkang) Zhang: shell, styles, illustrations, Home, Community, Create a Post, Showcase, and anything not listed below
+*                                   @TZ-StreamPower
+
+# James (Jinwen Liu): data, Co-create, Workspace, Toolkit, Resource Hub
+/src/data/seed.ts                   @liujinwen38-jpg
+/src/data/types.ts                  @liujinwen38-jpg
+/src/data/labels.ts                 @liujinwen38-jpg
+/src/store/                         @liujinwen38-jpg
+/src/components/toolkit.tsx         @liujinwen38-jpg
+/src/styles/cocreate-toolkit.css    @liujinwen38-jpg
+/src/pages/CoCreate.tsx             @liujinwen38-jpg
+/src/pages/Workspace.tsx            @liujinwen38-jpg
+/src/pages/ToolkitLibrary.tsx       @liujinwen38-jpg
+/src/pages/ToolkitDetail.tsx        @liujinwen38-jpg
+/src/pages/ToolkitManage.tsx        @liujinwen38-jpg
+/src/pages/ResourceHub.tsx          @liujinwen38-jpg
+
+# Illustration slot mapping stays with Tony
+/src/data/illustrations.ts          @TZ-StreamPower

@@ -20,7 +20,7 @@ Status key: ☐ not started · ◐ in progress · ☑ done
 | # | Task | Files | When |
 |---|---|---|---|
 | ☑ T0 | Merge illustrations (PR 3), create James's style file `src/styles/cocreate-toolkit.css` | `src/main.tsx`, `src/styles/cocreate-toolkit.css` | done 10 Dec 00:20 |
-| ☐ T0b | Add `.github/CODEOWNERS` once James's GitHub username is known; protect `main` in Settings → Branches | `.github/CODEOWNERS` | Thu 09:00–09:30 |
+| ☑ T0b | `.github/CODEOWNERS` (James = `@liujinwen38-jpg`); protect `main` in Settings → Branches | `.github/CODEOWNERS` | done 10 Dec |
 | ☐ T1 | Home bitmaps: hero focus, six entry cards, community updates image, scenery not covering search | `Home.tsx`, `app.css` | Thu 09:30–11:00 |
 | ☐ T2 | Community post images checked one by one; large image on post detail | `Community.tsx`, `PostDetail.tsx` | Thu 11:00–13:00 |
 | ☐ T3 | Create a Post: type cards, image upload preview, voice entry, privacy (maker collaboration off by default), draft saved | `CreatePost.tsx` | Thu 14:00–17:00 |
