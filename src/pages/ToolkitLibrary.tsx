@@ -1,15 +1,26 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { includesFor, ResourceFeedbackDialog, reviewGroup, toolkitReview } from '../components/toolkit';
+import { includesFor, ResourceFeedbackDialog, resourceScene, reviewGroup, sceneAlt, toolkitReview } from '../components/toolkit';
 import { Icon, Notice, Placeholder } from '../components/ui';
 import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
 import type { Resource, ResourceType } from '../data/types';
 import { useDemo } from '../store/demo';
-import { sceneFor } from '../data/illustrations';
+import { sceneUrl } from '../data/illustrations';
 
 const typeChips: (ResourceType | 'all')[] = ['all', 'solution', 'guide', 'design-file', 'template'];
 const activities = ['Daily living', 'Education', 'Art & hobbies', 'Care organisation'];
 const reviewGroups = ['Concept', 'Community feedback', 'Professional review'];
+
+// One set of filters. The three groups, "saved only" and the search all combine (AND).
+interface Filters { type: ResourceType | 'all'; activity: string; review: string; savedOnly: boolean; q: string }
+const searchText = (r: Resource) => `${r.title} ${r.public!.summary} ${resourceTypeLabel[r.type]} ${activityLabel[r.activity]} ${includesFor(r)} ${toolkitNo(r.id)}`.toLowerCase();
+const matches = (r: Resource, f: Filters, saved: string[]) =>
+  (f.type === 'all' || r.type === f.type)
+  && (f.activity === 'all' || activityLabel[r.activity] === f.activity)
+  && (f.review === 'all' || reviewGroup(r.public!.review) === f.review)
+  && (!f.savedOnly || saved.includes(r.id))
+  && f.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => searchText(r).includes(word));
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export function ToolkitModeSwitch({ mode, manageId }: { mode: 'use' | 'manage'; manageId: string }) {
   return (
@@ -35,12 +46,17 @@ export default function ToolkitLibrary() {
   const [selId, setSelId] = useState(published[0]?.id);
   const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
 
-  const list = useMemo(() => published
-    .filter((r) => type === 'all' || r.type === type)
-    .filter((r) => activity === 'all' || activityLabel[r.activity] === activity)
-    .filter((r) => review === 'all' || reviewGroup(r.public!.review) === review)
-    .filter((r) => !savedOnly || saved.includes(r.id))
-    .filter((r) => !q || `${r.title} ${r.public!.summary} ${resourceTypeLabel[r.type]}`.toLowerCase().includes(q.toLowerCase())), [published, type, activity, review, savedOnly, saved, q]);
+  const filters: Filters = { type, activity, review, savedOnly, q };
+  const list = published.filter((r) => matches(r, filters, saved));
+  // How many results each option would give with the other filters left as they are.
+  const count = (change: Partial<Filters>) => published.filter((r) => matches(r, { ...filters, ...change }, saved)).length;
+  const active = [
+    activity !== 'all' && { key: 'activity', label: activity, remove: () => setActivity('all') },
+    type !== 'all' && { key: 'type', label: resourceTypeLabel[type], remove: () => setType('all') },
+    review !== 'all' && { key: 'review', label: review, remove: () => setReview('all') },
+    savedOnly && { key: 'saved', label: 'Saved only', remove: () => setSavedOnly(false) },
+    q.trim() !== '' && { key: 'q', label: `“${q.trim()}”`, remove: () => setQ('') },
+  ].filter((a): a is { key: string; label: string; remove: () => void } => !!a);
   const sel: Resource | undefined = resources.find((r) => r.id === selId && r.public) ?? list[0];
   const manageId = resources.find((r) => r.draft)?.id ?? 'r-1';
   const clear = () => { setType('all'); setActivity('all'); setReview('all'); setSavedOnly(false); setQ(''); };
@@ -71,22 +87,28 @@ export default function ToolkitLibrary() {
           <h2 id="refine-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Refine results</h2>
           <div className="panel stack" style={{ padding: 'var(--s4)' }}>
             <div><h4>Activity</h4><ul className="side-list">
-              {['all', ...activities].map((a) => <li key={a}><button aria-pressed={activity === a} onClick={() => setActivity(a)}>{a === 'all' ? 'All activities' : a}</button></li>)}
+              {['all', ...activities].map((a) => <li key={a}><button aria-pressed={activity === a} onClick={() => setActivity(a)}>{a === 'all' ? 'All activities' : a}<span className="tk-count">{count({ activity: a })}</span></button></li>)}
             </ul></div>
             <hr />
             <div><h4>Resource type</h4><ul className="side-list">
-              {typeChips.slice(1).map((t) => <li key={t}><button aria-pressed={type === t} onClick={() => setType(type === t ? 'all' : t)}>{resourceTypeLabel[t as ResourceType]}</button></li>)}
+              {typeChips.slice(1).map((t) => <li key={t}><button aria-pressed={type === t} onClick={() => setType(type === t ? 'all' : t)}>{resourceTypeLabel[t as ResourceType]}<span className="tk-count">{count({ type: t })}</span></button></li>)}
             </ul></div>
             <hr />
             <div><h4>Review status</h4><ul className="side-list">
-              {reviewGroups.map((g) => <li key={g}><button aria-pressed={review === g} onClick={() => setReview(review === g ? 'all' : g)}>{g}</button></li>)}
+              {reviewGroups.map((g) => <li key={g}><button aria-pressed={review === g} onClick={() => setReview(review === g ? 'all' : g)}>{g}<span className="tk-count">{count({ review: g })}</span></button></li>)}
             </ul></div>
             <button className="btn btn-quiet btn-sm" onClick={clear}>Clear filters</button>
           </div>
         </aside>
 
         <section aria-labelledby="res-h">
-          <div className="row between"><h2 id="res-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Resources for everyday life</h2><span className="xs muted">{list.length} example resources</span></div>
+          <div className="row between"><h2 id="res-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Resources for everyday life</h2><span className="xs muted" role="status">{active.length ? `${list.length} of ${plural(published.length, 'example resource')}` : plural(list.length, 'example resource')}</span></div>
+          {active.length > 0 && (
+            <div className="tk-active" role="group" aria-label="Active filters">
+              {active.map((a) => <button key={a.key} className="chip" onClick={a.remove} aria-label={`Remove filter: ${a.label}`}>{a.label} <Icon name="close" size={14} /></button>)}
+              {active.length > 1 && <button className="btn btn-quiet btn-sm" onClick={clear}>Clear all</button>}
+            </div>
+          )}
           <div className="stack">
             {list.map((r, i) => {
               const pub = r.public!;
@@ -95,7 +117,7 @@ export default function ToolkitLibrary() {
                 <article key={r.id} className={`card flat ${isSel ? 'selected' : ''}`}>
                   <span className="kicker">{resourceKicker[r.type]}</span>
                   <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
-                    <div className="thumb"><Placeholder label={r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneFor(r.title)} /></div>
+                    <div className="thumb"><Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(resourceScene(r))} /></div>
                     <div style={{ minWidth: 0 }}>
                       <h3 style={{ margin: '0 0 4px' }}><button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer' }} onClick={() => setSelId(r.id)} aria-pressed={isSel}>{r.title}</button></h3>
                       <p className="small muted" style={{ margin: '0 0 6px' }}>{pub.summary}</p>
@@ -112,7 +134,17 @@ export default function ToolkitLibrary() {
                 </article>
               );
             })}
-            {list.length === 0 && <div className="empty">No resources match. <button className="btn btn-quiet" onClick={clear}>Clear filters</button></div>}
+            {list.length === 0 && (
+              <div className="empty tk-empty">
+                <h3>No resources match yet</h3>
+                <p>Try removing a filter. If nothing here fits, tell the community what you need: a need you share can become a co-created solution in this library.</p>
+                <div className="row">
+                  <button className="btn btn-secondary" onClick={clear}>Clear filters</button>
+                  <Link className="btn btn-primary" to="/community/new?type=need">Share a need</Link>
+                </div>
+                <p className="xs">Makers only see a need after you switch on maker collaboration for it.</p>
+              </div>
+            )}
           </div>
         </section>
 
