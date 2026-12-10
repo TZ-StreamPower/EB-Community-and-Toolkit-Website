@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { sceneUrl, type Scene } from '../data/illustrations';
 import { toolkitNo } from '../data/labels';
-import type { Material, Resource, ReviewState } from '../data/types';
+import type { Material, Resource, ResourceContent, ResourceFeedback, ReviewState } from '../data/types';
 import { useDemo } from '../store/demo';
 import { Dialog, Icon, Notice, Placeholder, VoiceButton } from './ui';
 
@@ -36,6 +36,28 @@ export const includesFor = (r: Resource) => r.type === 'solution' ? 'design sour
   : r.type === 'guide' ? 'accessible text · illustrated PDF'
   : r.type === 'template' ? 'goals worksheet · fit checklist · feedback record'
   : 'design source · sizing notes';
+
+// The demo is always signed in as Maya; requests and feedback she sends carry this name.
+export const CURRENT_USER_NAME = 'Maya';
+// What the sender sees after sending an adaptation request or feedback.
+export const sentStatusLabel: Record<ResourceFeedback['status'], string> = {
+  new: 'Sent. Waiting for a maker to reply',
+  recorded: 'Seen and recorded by the authors',
+  'revision-requested': 'Being used in the next revision',
+};
+
+// The making skill a record needs, read from its design files, so "Find a local maker" can carry it to the Resource Hub.
+export const makingSkill = (c: ResourceContent) =>
+  c.files.some((f) => f.kind === 'STL') ? '3D printing' : c.files.some((f) => /\.svg$/i.test(f.name)) ? 'laser cutting' : undefined;
+export const localMakerLink = (c: ResourceContent) => {
+  const skill = makingSkill(c);
+  return `/resources?type=maker${skill ? `&q=${encodeURIComponent(skill)}` : ''}`;
+};
+
+/** The shared Dialog, rendered into <body> so the sticky site header cannot cover its top edge. */
+export function BodyDialog(props: Parameters<typeof Dialog>[0]) {
+  return createPortal(<Dialog {...props} />, document.body);
+}
 
 // Same estimate as on Toolkit Detail and Manage: unit cost times the leading number of the quantity.
 export const materialsTotal = (materials: Material[]) => materials.reduce((sum, m) => sum + m.unitCost * (parseFloat(m.qty) || 1), 0);
@@ -96,11 +118,11 @@ export function ResourceFeedbackDialog({ res, kind, open, onClose }: { res: Reso
   const [text, setText] = useState('');
   const adapt = kind === 'adaptation-request';
   return (
-    <Dialog open={open} onClose={onClose} title={adapt ? 'Request a personalised adaptation' : 'Give feedback on this resource'}>
+    <BodyDialog open={open} onClose={onClose} title={adapt ? 'Request a personalised adaptation' : 'Give feedback on this resource'}>
       <form className="stack" onSubmit={(e) => {
         e.preventDefault();
         if (!text.trim()) return;
-        submitResourceFeedback(res.id, 'Maya', text.trim(), kind);
+        submitResourceFeedback(res.id, CURRENT_USER_NAME, text.trim(), kind);
         toast(adapt ? 'Request sent to the authors (simulated). You decide what to share and who to work with.' : 'Thanks. Your feedback is recorded for the next version.');
         setText(''); onClose();
       }}>
@@ -115,6 +137,6 @@ export function ResourceFeedbackDialog({ res, kind, open, onClose }: { res: Reso
         </div>
         <Notice kind="proto">Simulated. No message leaves this browser.</Notice>
       </form>
-    </Dialog>
+    </BodyDialog>
   );
 }
