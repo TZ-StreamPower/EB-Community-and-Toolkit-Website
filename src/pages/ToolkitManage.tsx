@@ -14,6 +14,7 @@ const lines = (list: string[]) => list.map((x) => x.trim()).filter(Boolean);
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Required fields of section 01, in page order, with the id of the control to focus.
 const required = [
+  { key: 'summary', id: 'summary', message: 'Describe the resource in one or two sentences.' },
   { key: 'goal', id: 'goal', message: 'Write the goal in the participant\'s own words.' },
   { key: 'suitableFor', id: 'suit', message: 'Add at least one line saying who or what this may suit.' },
   { key: 'notSuitableFor', id: 'notsuit', message: 'Add at least one limit, so people can tell when not to use it.' },
@@ -117,7 +118,7 @@ export default function ToolkitManage() {
   const changes = draftChanges(res.public, d);
   const noSummary = !d.changeSummary.trim();
   // Section 01: live check of the required fields. An empty one shows a note under the field and blocks "Submit for review".
-  const empty = { goal: !d.goal.trim(), suitableFor: lines(d.suitableFor).length === 0, notSuitableFor: lines(d.notSuitableFor).length === 0, consentScope: !d.consentScope.trim() };
+  const empty = { summary: !d.summary.trim(), goal: !d.goal.trim(), suitableFor: lines(d.suitableFor).length === 0, notSuitableFor: lines(d.notSuitableFor).length === 0, consentScope: !d.consentScope.trim() };
   const problems = required.filter((r) => empty[r.key]);
   const errorOf = (key: (typeof required)[number]['key']) => (empty[key] ? required.find((r) => r.key === key)!.message : undefined);
   // Unfinished items per section, shown in the section list (index 0 is section 01, index 3 is section 04).
@@ -290,6 +291,12 @@ export default function ToolkitManage() {
         <div className="stack">
           <section id="sec-1" className="card flat tk-form">
             <H n={1} action={problems.length > 0 ? <span className="tag risk" role="status">{problems.length} required {problems.length === 1 ? 'field is' : 'fields are'} empty</span> : <span className="tag green" role="status">All required fields filled</span>}>Needs & suitability</H>
+            <div className="field" style={{ marginBottom: 'var(--s4)' }}>
+              <label htmlFor="summary">Short description<Required /></label>
+              <textarea id="summary" className="input" style={{ minHeight: 64 }} required aria-invalid={empty.summary} aria-describedby={empty.summary ? 'summary-error' : 'summary-hint'} value={d.summary} onChange={(e) => s.updateDraft(res.id, { summary: e.target.value })} />
+              <span id="summary-hint" className="hint">One or two sentences. Shown under the title in the library and on the record.</span>
+              <FieldError id="summary-error">{errorOf('summary')}</FieldError>
+            </div>
             <div className="grid-2" style={{ gap: 'var(--s4)' }}>
               <div className="field">
                 <label htmlFor="goal">Patient-defined goal<Required /></label>
@@ -516,7 +523,7 @@ export default function ToolkitManage() {
           <FieldError id="publish-consent-error">{consentError ? 'Tick the box to confirm consent. Nothing is published without it.' : undefined}</FieldError>
           <div className="row" style={{ justifyContent: 'flex-end' }}>
             <button className="btn btn-secondary" onClick={() => setPublishOpen(false)}>Not yet</button>
-            <button className="btn btn-primary" aria-disabled={!res.publishConsent} onClick={confirmPublish}>Publish {d.version}</button>
+            <button className="btn btn-primary tk-guard" aria-disabled={!res.publishConsent} onClick={confirmPublish}>Publish {d.version}</button>
           </div>
         </div>
       </BodyDialog>
