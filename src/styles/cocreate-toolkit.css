@@ -83,8 +83,10 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
   .tk-actionbar { position: sticky; bottom: var(--s3); z-index: 5; }
   html:has(.tk-actionbar) { scroll-padding-bottom: 120px; }
 }
-.tk-narrow-only { display: none; }
-@media (max-width: 860px) { .tk-narrow-only { display: block; } }
+/* The shortcut to the action bar: a normal link on narrow screens, shown on keyboard focus on wide ones. */
+@media (min-width: 861px) {
+  .tk-skip-actions:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .tk-changes ul { margin: var(--s2) 0 0; padding-left: 18px; font-size: var(--fs-sm); }
 /* Buttons that cannot act yet stay focusable (aria-disabled), are dimmed, and say why when used. */
 .tk-guard[aria-disabled='true'] { opacity: 0.55; cursor: default; }

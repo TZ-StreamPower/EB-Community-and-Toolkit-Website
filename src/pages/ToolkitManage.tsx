@@ -21,6 +21,10 @@ const required = [
   { key: 'consentScope', id: 'consent-scope', message: 'Say what the participant agreed to share. Nothing is published without it.' },
 ] as const;
 // "1,50" and "1.50" both mean one pound fifty. An empty cost counts as 0 (to be confirmed).
+// When a row is removed its button goes with it. Focus moves to the same button on the next row, else the previous row,
+// else a control that is always there. (A comma-separated id list: see the focus effect in the page.)
+const neighbours = (rows: { id: string }[], i: number, prefix: string, fallback: string) =>
+  [rows[i + 1], rows[i - 1]].filter(Boolean).map((r) => `${prefix}-${r.id}-remove`).concat(fallback).join(',');
 const parseCost = (raw: string) => (raw.trim() === '' ? 0 : Number(raw.trim().replace(',', '.')));
 const FieldError = ({ id, children }: { id: string; children?: string }) =>
   children ? <span id={id} className="tk-error" role="alert"><Icon name="alert" size={14} /> {children}</span> : null;
@@ -190,7 +194,8 @@ export default function ToolkitManage() {
     s.addRisk(res.id, risk.trim());
     setRisk(''); setRiskError(false);
   };
-  const approve = () => { s.simulateApproval(res.id); s.toast('Demo reviewer approved this version (simulated)'); };
+  // After approval the next step is "Publish" in the action bar. Focus goes there: the button in section 05 is removed.
+  const approve = () => { s.simulateApproval(res.id); s.toast('Demo reviewer approved this version (simulated)'); focusNext.current = 'draft-primary'; };
   const reviewSteps = [
     { label: `Working draft ${d.version}`, note: 'Being edited. Users cannot see it.' },
     { label: 'Submitted for review', note: 'A reviewer looks at the risks and limits (simulated).' },
@@ -205,6 +210,7 @@ export default function ToolkitManage() {
     s.setFeedbackStatus(res.id, f.id, 'recorded');
     flashRow(f.id);
     s.toast('Feedback recorded. It stays with the record for later versions.');
+    focusNext.current = `fb-${f.id}-revise,fb-${f.id}`;
   };
   const requestRevision = (f: ResourceFeedback) => {
     // The text of an adaptation request is personal. Only a neutral line goes into the change summary, which becomes public.
@@ -213,6 +219,8 @@ export default function ToolkitManage() {
     if (!d.changeSummary.includes(line)) s.updateDraft(res.id, { changeSummary: `${d.changeSummary.trim()} ${line}`.trim() });
     flashRow(f.id);
     s.toast(`Revision requested. A line was added to “What changed and why” for ${d.version}.${state === 'approved' ? ' The draft changed after approval, so it needs a new review.' : ''}`);
+    // Both buttons of the entry are gone now. Focus stays on the entry itself.
+    focusNext.current = `fb-${f.id}`;
   };
   const submit = () => {
     if (problems.length > 0) {
@@ -268,9 +276,10 @@ export default function ToolkitManage() {
       <div className="row">
         <button className="btn btn-secondary" onClick={saveDraft}>Save draft</button>
         <Link className="btn btn-secondary" to={`/toolkit/${res.id}?preview=draft`}>Preview user view</Link>
-        {state === 'editing' && <button className="btn btn-primary" onClick={submit}>Submit for review</button>}
-        {state === 'submitted' && <button className="btn btn-primary" onClick={approve}>Simulate reviewer approval</button>}
-        {state === 'approved' && <button className="btn btn-primary" onClick={openPublish}>Publish {d.version}</button>}
+        {/* One button element for the three steps: keyboard focus stays on it when "Submit" becomes "Simulate" and then "Publish". */}
+        <button id="draft-primary" className="btn btn-primary" onClick={state === 'editing' ? submit : state === 'submitted' ? approve : openPublish}>
+          {state === 'editing' ? 'Submit for review' : state === 'submitted' ? 'Simulate reviewer approval' : `Publish ${d.version}`}
+        </button>
       </div>
     </div>
   );
@@ -284,7 +293,9 @@ export default function ToolkitManage() {
           <h4>Record sections</h4>
           <p className="xs muted">{toolkitNo(res.id)} · Draft {d.version} · <span className={`status ${d.review}`} style={{ padding: '0 8px' }}>{stateLabel}</span></p>
           <ul className="side-list">{sections.map((t, i) => <li key={t}><a href={`#sec-${i + 1}`} onClick={(e) => { e.preventDefault(); document.getElementById(`sec-${i + 1}`)?.scrollIntoView({ behavior: 'smooth' }); }}>0{i + 1} {t}{toFill[i] > 0 && <span className="tag risk tk-count">{toFill[i]} to fill in</span>}</a></li>)}</ul>
-          <p className="xs tk-narrow-only" style={{ margin: 'var(--s2) 0 0' }}><a href="#draft-actions" onClick={(e) => { e.preventDefault(); document.getElementById('draft-actions')?.scrollIntoView({ behavior: 'smooth' }); }}>Save, preview and submit</a></p>
+          {/* A shortcut to the action bar, which comes after the whole form in the page order. Always shown on narrow screens;
+              on wide screens (where the bar is on screen anyway) it appears when it gets keyboard focus. */}
+          <p className="xs tk-skip-actions" style={{ margin: 'var(--s2) 0 0' }}><a href="#draft-actions" onClick={(e) => { e.preventDefault(); document.getElementById('draft-actions')?.scrollIntoView({ block: 'nearest' }); document.getElementById('draft-primary')?.focus({ preventScroll: true }); }}>Save, preview and submit</a></p>
           <hr />
           <h4>One shared record</h4>
           <p className="xs">You are editing the files and guidance people find in the library.</p>
@@ -334,7 +345,7 @@ export default function ToolkitManage() {
           </section>
 
           <section id="sec-2" className="card flat">
-            <H n={2} action={<button className="btn btn-secondary btn-sm" onClick={() => { const name = `${slug(res.title)}-source-${d.files.length + 1}.step`; s.addFile(res.id, { name, kind: 'CAD', version: d.version, source: 'Placeholder upload' }); s.toast(`Added ${name} as ${d.version} (simulated upload)`); }}><Icon name="upload" size={16} /> Upload files</button>}>Design files</H>
+            <H n={2} action={<button id="file-upload" className="btn btn-secondary btn-sm" onClick={() => { const name = `${slug(res.title)}-source-${d.files.length + 1}.step`; s.addFile(res.id, { name, kind: 'CAD', version: d.version, source: 'Placeholder upload' }); s.toast(`Added ${name} as ${d.version} (simulated upload)`); }}><Icon name="upload" size={16} /> Upload files</button>}>Design files</H>
             <div className="grid-2 tk-files" style={{ gap: 'var(--s4)' }}>
               <button className="drop-zone" onClick={() => { const name = `${slug(res.title)}-print-${d.files.length + 1}.stl`; s.addFile(res.id, { name, kind: 'STL', version: d.version, source: 'Placeholder upload' }); s.toast(`Added ${name} as ${d.version} (simulated upload)`); }}>
                 <b className="small">Upload design source files</b><br /><span className="xs muted">Drop files here or choose files. CAD, STL and supporting documents.</span>
@@ -342,12 +353,12 @@ export default function ToolkitManage() {
               <div>
                 <p className="xs muted" style={{ margin: '0 0 var(--s2)' }} role="status">{plural(d.files.length, 'file')} in this draft. The tag shows the version each file was added in.</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="stack-sm">
-                  {d.files.map((f) => (
+                  {d.files.map((f, i) => (
                     <li key={f.id} className="file-row tk-file-row">
                       <span className="tk-file-name"><b>{f.name}</b><br /><span className="xs muted">{f.kind} · {f.source}</span></span>
                       <span className="row" style={{ gap: 'var(--s2)', flexWrap: 'nowrap' }}>
                         <span className={`tag ${f.version === d.version ? 'green' : ''}`}>{f.version}{f.version === d.version ? ' · new' : ''}</span>
-                        <button className="btn btn-quiet btn-sm" onClick={() => { s.removeFile(res.id, f.id); s.toast(`Removed ${f.name} from the draft.${res.public ? ' The public record is unchanged.' : ''}`); }}>Remove<span className="visually-hidden"> {f.name}</span></button>
+                        <button id={`file-${f.id}-remove`} className="btn btn-quiet btn-sm" onClick={() => { s.removeFile(res.id, f.id); s.toast(`Removed ${f.name} from the draft.${res.public ? ' The public record is unchanged.' : ''}`); focusNext.current = neighbours(d.files, i, 'file', 'file-upload'); }}>Remove<span className="visually-hidden"> {f.name}</span></button>
                       </span>
                     </li>
                   ))}
@@ -363,7 +374,7 @@ export default function ToolkitManage() {
               <table className="table">
                 <thead><tr><th>Material / part</th><th>Quantity</th><th>Unit cost</th><th>Line total</th><th>Supplier / notes</th><th><span className="visually-hidden">Actions</span></th></tr></thead>
                 <tbody>
-                  {d.materials.map((m) => <tr key={m.id}><td>{m.name}</td><td>{m.qty}</td><td>{gbp(m.unitCost)}</td><td>{gbp(materialsTotal([m]))}</td><td className="small">{m.supplier}</td><td><button className="btn btn-quiet btn-sm" onClick={() => { s.removeMaterial(res.id, m.id); s.toast(`Removed ${m.name}. The estimated total is updated.`); }} aria-label={`Remove ${m.name}`}><Icon name="trash" size={16} /></button></td></tr>)}
+                  {d.materials.map((m, i) => <tr key={m.id}><td>{m.name}</td><td>{m.qty}</td><td>{gbp(m.unitCost)}</td><td>{gbp(materialsTotal([m]))}</td><td className="small">{m.supplier}</td><td><button id={`mat-${m.id}-remove`} className="btn btn-quiet btn-sm" onClick={() => { s.removeMaterial(res.id, m.id); s.toast(`Removed ${m.name}. The estimated total is updated.`); focusNext.current = neighbours(d.materials, i, 'mat', 'mat-name'); }} aria-label={`Remove ${m.name}`}><Icon name="trash" size={16} /></button></td></tr>)}
                   {d.materials.length === 0 && <tr><td colSpan={6} className="small muted">No materials yet. Add the first one in the row below.</td></tr>}
                   <tr>
                     <td><input id="mat-name" className="input" aria-label="Material or part (required)" placeholder="Add material or part" aria-invalid={!!matError.name} aria-describedby={matError.name ? 'mat-name-error' : undefined} value={mat.name} onChange={(e) => { setMat({ ...mat, name: e.target.value }); if (matError.name) setMatError({ ...matError, name: undefined }); }} onKeyDown={onMatKey} /></td>
@@ -453,8 +464,7 @@ export default function ToolkitManage() {
                   ))}
                 </ol>
                 <div className="panel blue small" style={{ padding: 'var(--s3)' }}>{d.reviewNote}</div>
-                {state === 'editing' && <button className="btn btn-blue btn-sm" onClick={submit}>Request professional review</button>}
-                {state === 'submitted' && <button className="btn btn-secondary btn-sm" onClick={approve}>Simulate reviewer approval</button>}
+                {state !== 'approved' && <button className={`btn btn-sm ${state === 'editing' ? 'btn-blue' : 'btn-secondary'}`} onClick={state === 'editing' ? submit : approve}>{state === 'editing' ? 'Request professional review' : 'Simulate reviewer approval'}</button>}
                 {state === 'approved' && <p className="small" style={{ margin: 0 }}>Approved. Choose “Publish {d.version}” in the action bar. It asks you to confirm consent first.</p>}
                 <p className="xs muted">Concept only. Not clinically validated. Keep the review status visible with the resource.</p>
               </div>
@@ -489,12 +499,12 @@ export default function ToolkitManage() {
               {res.feedback.map((f) => {
                 const tag = feedbackTag(f.status, d.version);
                 return (
-                  <div key={f.id} className={`file-row tk-file-row${flashClass(f.id)}`}>
+                  <div key={f.id} id={`fb-${f.id}`} tabIndex={-1} className={`file-row tk-file-row${flashClass(f.id)}`}>
                     <span className="small tk-file-name">“{f.body}”<br /><span className="xs muted">{f.authorName} · {relDate(f.createdAt)} · {f.kind === 'adaptation-request' ? 'Adaptation request' : 'Feedback'}</span></span>
                     <span className="row" style={{ gap: 'var(--s2)', justifyContent: 'flex-end' }}>
                       <span className={`tag ${tag.cls}`}>{tag.label}</span>
                       {f.status === 'new' && <button className="btn btn-secondary btn-sm" onClick={() => recordFeedback(f)}>Record feedback<span className="visually-hidden"> from {f.authorName}</span></button>}
-                      {f.status !== 'revision-requested' && <button className="btn btn-secondary btn-sm" onClick={() => requestRevision(f)}>Request revision<span className="visually-hidden"> for the entry from {f.authorName}</span></button>}
+                      {f.status !== 'revision-requested' && <button id={`fb-${f.id}-revise`} className="btn btn-secondary btn-sm" onClick={() => requestRevision(f)}>Request revision<span className="visually-hidden"> for the entry from {f.authorName}</span></button>}
                     </span>
                   </div>
                 );

@@ -94,6 +94,12 @@ export default function Workspace() {
     if (!current) { s.toast('There is nothing to review yet. The maker adds a concept first.'); return; }
     s.requestReview(p.id); s.toast('Review requested (simulated)');
   };
+  const inReview = p.review === 'professional-review';
+  // When the review is done its button goes away. Focus moves to the next step, the Toolkit button.
+  const simulateReview = () => {
+    s.simulateReview(p.id); s.toast('Demo reviewer responded (simulated)');
+    requestAnimationFrame(() => document.getElementById('to-toolkit')?.focus());
+  };
   const toToolkit = () => {
     if (!canDocument) { s.toast(`Not yet. ${owner?.name} approves a concept for review first.`); return; }
     const rid = s.documentToToolkit(p.id);
@@ -215,8 +221,12 @@ export default function Workspace() {
             <p className="small" style={{ marginTop: 'var(--s3)' }}>{p.reviewNote}</p>
             <p className="xs muted">Individual assessment and appropriate professional review are required before any use.</p>
             <div className="stack-sm">
-              {p.review !== 'professional-review' && p.review !== 'reviewed' && <button className="btn btn-blue btn-block tk-guard" aria-disabled={!current} onClick={requestReview}>Review required → request review</button>}
-              {p.review === 'professional-review' && <button className="btn btn-secondary btn-block" onClick={() => { s.simulateReview(p.id); s.toast('Demo reviewer responded (simulated)'); }}>Simulate reviewer response</button>}
+              {/* One button element for both steps, so keyboard focus stays on it when the request becomes the simulated response. */}
+              {p.review !== 'reviewed' && (
+                <button className={`btn btn-block ${inReview ? 'btn-secondary' : 'btn-blue tk-guard'}`} aria-disabled={inReview ? undefined : !current} onClick={inReview ? simulateReview : requestReview}>
+                  {inReview ? 'Simulate reviewer response' : 'Request professional review'}
+                </button>
+              )}
               <Link className="btn btn-quiet btn-block" to="/resources?type=professional">Find professional support →</Link>
             </div>
           </div>
@@ -246,7 +256,7 @@ export default function Workspace() {
             <p className="small">Document this project as a Toolkit record. It starts as a private working draft.</p>
             {record?.public && <p className="xs"><Link to={`/toolkit/${record.id}`}>View current public record ({record.public.version})</Link></p>}
             {record && !record.public && <p className="xs muted">Documented as a working draft. Not published yet, so only the authors can see it.</p>}
-            <button className="btn btn-primary btn-block tk-guard" aria-disabled={!canDocument} aria-describedby={canDocument ? undefined : 'toolkit-why'} onClick={toToolkit}><Icon name="tool" size={16} /> {p.resourceId ? (record?.draft ? 'Open Toolkit draft' : 'Update Toolkit draft') : 'Document to Toolkit'}</button>
+            <button id="to-toolkit" className="btn btn-primary btn-block tk-guard" aria-disabled={!canDocument} aria-describedby={canDocument ? undefined : 'toolkit-why'} onClick={toToolkit}><Icon name="tool" size={16} /> {p.resourceId ? (record?.draft ? 'Open Toolkit draft' : 'Update Toolkit draft') : 'Document to Toolkit'}</button>
             {!canDocument && <p id="toolkit-why" className="xs muted" style={{ margin: 'var(--s2) 0 0' }}>Available once {owner?.name} has approved a concept for review.</p>}
           </div>
           <ProtoTag>Prototype workspace</ProtoTag>
