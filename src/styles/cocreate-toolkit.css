@@ -1,2 +1,97 @@
 /* Co-create and Toolkit styles. Owner: James (Jinwen Liu).
    Use existing tokens from tokens.css (no hard-coded colours) and prefix classes with tk- or cc-. */
+
+/* Workspace (05): version thumbnails in the Version activity timeline, review image */
+.cc-version { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.cc-version .media { border-radius: var(--radius-sm); }
+.cc-review-img { margin-top: var(--s3); }
+/* Simple View hides images, so the text takes the full width */
+html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
+
+/* Toolkit Library (06A): result counts on filter options, active filters, empty state */
+.tk-count { margin-left: auto; padding-left: var(--s2); font-size: var(--fs-xs); font-weight: 400; color: var(--ink-muted); }
+.tk-active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.tk-active .chip { background: var(--olive-100); border-color: var(--olive-500); }
+.tk-empty { border: 1px dashed var(--sand-400); border-radius: var(--radius); background: var(--sand-50); }
+.tk-empty h3 { margin: 0 0 var(--s2); color: var(--ink); }
+.tk-empty p { max-width: 52ch; margin-inline: auto; }
+.tk-empty .row { justify-content: center; margin-block: var(--s4); }
+
+/* Toolkit Library (06A): suitability lists in the selected-toolkit rail, saved-resources drawer */
+.tk-fit { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: 4px; font-size: var(--fs-sm); }
+.tk-fit li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s2); align-items: start; }
+.tk-fit svg { margin-top: 4px; }
+.tk-saved { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; gap: var(--s4); }
+.tk-saved li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.tk-saved .thumb { width: 64px; }
+
+/* Toolkit Detail (07): picture gallery */
+.tk-gallery-status { margin: var(--s2) 0 0; }
+.tk-thumbs button { display: grid; gap: 4px; justify-items: stretch; align-content: center; padding: 6px; }
+.tk-thumbs img { width: 100%; height: 48px; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+
+/* Toolkit Detail (07): a button that reads as a text link. Unlike an inline "all: unset" it keeps the site's focus outline. */
+.tk-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Toolkit Detail (07): making steps with an Enlarge button under each picture */
+.tk-step-pic { display: grid; gap: var(--s2); justify-items: start; align-content: start; }
+
+/* Contribute & manage (06B): required fields, error notes, materials table */
+.tk-required { font-weight: 400; color: var(--ink-muted); }
+.tk-error { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--st-risk); }
+.tk-form .input[aria-invalid='true'] { border-color: var(--st-risk); background: var(--st-risk-bg); }
+.tk-form .field { align-content: start; }
+.tk-table-wrap { position: relative; overflow-x: auto; }
+.tk-table-wrap .table { min-width: 640px; }
+.tk-table-wrap th { white-space: nowrap; }
+/* The hint appears only while the materials card is too narrow for the whole table. */
+.tk-materials { container-type: inline-size; }
+.tk-scroll-hint { display: none; margin: var(--s2) 0 0; }
+@container (max-width: 639px) { .tk-scroll-hint { display: block; } }
+.tk-files { grid-template-columns: 220px minmax(0, 1fr); }
+.tk-versions { grid-template-columns: 260px minmax(0, 1fr); }
+.tk-file-name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .tk-files, .tk-versions { grid-template-columns: minmax(0, 1fr); }
+  .tk-file-row { flex-wrap: wrap; }
+  .tk-file-row .tk-file-name { flex: 1 1 100%; }
+}
+
+/* Contribute & manage (06B): making steps, risks and feedback. A changed row is outlined for a moment. */
+.tk-status-line { margin: 0 0 var(--s3); }
+.tk-step-tools { display: flex; flex-direction: column; gap: 2px; }
+.tk-step-tools .btn { padding: 0 var(--s2); min-width: var(--target); }
+.tk-rot-up svg { transform: rotate(-90deg); }
+.tk-rot-down svg { transform: rotate(90deg); }
+.tk-tag-new { background: var(--st-pending-bg); color: var(--st-pending); }
+@keyframes tk-flash-a { from { box-shadow: 0 0 0 3px var(--olive-500); } to { box-shadow: 0 0 0 3px transparent; } }
+@keyframes tk-flash-b { from { box-shadow: 0 0 0 3px var(--olive-500); } to { box-shadow: 0 0 0 3px transparent; } }
+.tk-flash-a { animation: tk-flash-a 1.8s ease-out; }
+.tk-flash-b { animation: tk-flash-b 1.8s ease-out; }
+/* Narrow screens: the step row has two columns (number, content). Keep the picture, its text and the tools in the content column. */
+@media (max-width: 860px) {
+  .tk-step-tools { flex-direction: row; grid-column: 2; }
+  .tk-form .step-row > .media { grid-column: 2; max-width: 96px; }
+  .tk-form .step-row > .field { grid-column: 2; }
+}
+
+/* Contribute & manage (06B): the draft action bar. On wide screens it stays at the bottom of the window,
+   and the page keeps focused fields clear of it. */
+.tk-actionbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); background: var(--sand-0); border: 1px solid var(--sand-300); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tk-actionbar-state { display: grid; gap: 2px; min-width: 0; }
+@media (min-width: 861px) {
+  .tk-actionbar { position: sticky; bottom: var(--s3); z-index: 5; }
+  html:has(.tk-actionbar) { scroll-padding-bottom: 120px; }
+}
+.tk-narrow-only { display: none; }
+@media (max-width: 860px) { .tk-narrow-only { display: block; } }
+.tk-changes ul { margin: var(--s2) 0 0; padding-left: 18px; font-size: var(--fs-sm); }
+/* Buttons in dialogs that cannot act right now stay focusable (aria-disabled) and are dimmed. */
+.dialog .btn[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+
+/* Toolkit Detail (07): banner shown while an author previews the working draft */
+.tk-preview-bar { background: var(--blue-900); color: #fff; padding-block: 10px; }
+.tk-preview-bar details { margin-top: 6px; font-size: var(--fs-sm); }
+.tk-preview-bar summary { cursor: pointer; font-weight: 700; }
+.tk-preview-bar details p { margin: 6px 0 0; }
+.tk-preview-bar ul { margin: 6px 0 0; padding-left: 18px; }
