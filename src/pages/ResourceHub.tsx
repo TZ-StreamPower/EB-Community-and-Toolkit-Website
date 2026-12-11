@@ -13,9 +13,10 @@ const countries = [...new Set(hub.map((h) => h.country))];
 export default function ResourceHub() {
   const [params, setParams] = useSearchParams();
   const type = (params.get('type') as HubType | null) ?? 'all';
-  const [country, setCountry] = useState('');
-  const [q, setQ] = useState('');
-  const [applied, setApplied] = useState({ country: '', q: '' });
+  // A link from another page can carry a search and a country (for example "Find a local maker" on a toolkit).
+  const [country, setCountry] = useState(params.get('country') ?? '');
+  const [q, setQ] = useState(params.get('q') ?? '');
+  const [applied, setApplied] = useState({ country: params.get('country') ?? '', q: params.get('q') ?? '' });
   const list = useMemo(() => hub
     .filter((h) => type === 'all' || h.type === type)
     .filter((h) => !applied.country || h.country === applied.country)

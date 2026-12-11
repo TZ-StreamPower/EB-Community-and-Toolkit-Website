@@ -43,6 +43,8 @@ interface Data {
 
 interface State extends Data {
   settings: Settings;
+  /** Toolkit records the current user saved in the Library (ids). */
+  savedResourceIds: string[];
   toastMsg: string | null;
   toastKey: number;
   setSettings: (s: Partial<Settings>) => void;
@@ -85,6 +87,7 @@ interface State extends Data {
   simulateApproval: (resId: string) => void;
   publishDraft: (resId: string) => void;
   startNewDraft: (resId: string) => void;
+  toggleSaveResource: (resId: string) => void;
 }
 
 const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
@@ -117,12 +120,13 @@ export const useDemo = create<State>()(
       return {
         ...initialData(),
         settings: { view: 'standard', textScale: 1, reducedMotion: false },
+        savedResourceIds: [],
         toastMsg: null,
         toastKey: 0,
         setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
         toast: (msg) => set((s) => ({ toastMsg: msg, toastKey: s.toastKey + 1 })),
         clearToast: () => set({ toastMsg: null }),
-        resetDemo: () => set({ ...initialData() }),
+        resetDemo: () => set({ ...initialData(), savedResourceIds: [] }),
 
         addComment: (postId, body) => set((s) => ({
           posts: s.posts.map((p) => p.id === postId
@@ -290,12 +294,17 @@ export const useDemo = create<State>()(
         startNewDraft: (resId) => mapRes(resId, (r) => r.draft || !r.public ? r : ({
           ...r, draft: { ...clone(r.public), version: bumpVersion(r.public.version), changeSummary: '', review: 'concept', reviewNote: 'Working draft. Not reviewed.' }, draftState: 'editing',
         })),
+        toggleSaveResource: (resId) => set((s) => ({
+          savedResourceIds: s.savedResourceIds.includes(resId) ? s.savedResourceIds.filter((x) => x !== resId) : [...s.savedResourceIds, resId],
+        })),
       };
     },
     {
-      name: 'eb-community-demo-v2',
+      // v3: saved toolkit records are stored; suitability text of the seeded records r-3, r-4, r-5 changed.
+      name: 'eb-community-demo-v3',
       partialize: (s) => ({
         posts: s.posts, needs: s.needs, ideas: s.ideas, projects: s.projects, resources: s.resources, settings: s.settings,
+        savedResourceIds: s.savedResourceIds,
       }),
     },
   ),
