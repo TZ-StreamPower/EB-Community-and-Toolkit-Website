@@ -118,3 +118,25 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 /* Toolkit Library (06A): the card title is a button. A class instead of an inline "all: unset" keeps its focus outline. */
 .tk-titlebtn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .tk-search-row { align-items: center; }
+
+/* Contribute & manage (06B): a shorter page head than the library's, so the form starts on the first screen of a
+   1280 x 720 display. The line that explains the page sits beside the mode switch when there is room. */
+.page-head.tk-manage-head { padding-block: var(--s5) var(--s4); }
+.tk-manage-head h1 { font-size: var(--fs-2xl); }
+.tk-manage-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin-top: var(--s4); }
+.tk-manage-head-row p { flex: 1 1 280px; max-width: 72ch; margin: 0; }
+
+/* Toolkit Detail (07): space above the breadcrumb as padding (a margin collapsed through the page and left a plain
+   strip above the background picture), and less space above the tabs so they show sooner. */
+.tk-detail-top { margin-top: 0; padding-top: var(--s6); }
+.section.tk-sections { padding-top: var(--s5); }
+
+/* Toolkit Library (06A): below 1100 px the page is one column, so the filter panel opens from a button
+   and the first results stay on the first screen. */
+.tk-refine-toggle { display: none; }
+@media (max-width: 1100px) {
+  .tk-refine-label { display: none; }
+  .tk-refine-toggle { display: flex; justify-content: space-between; }
+  .tk-refine-toggle .tk-count { margin-left: var(--s2); }
+  .tk-refine-panel[data-open='false'] { display: none; }
+}

@@ -75,12 +75,16 @@ export default function ToolkitManage() {
   const d = res.draft;
   const manageId = res.id;
 
+  // A shorter head than the library's (same order: breadcrumb, title, mode switch), so the form starts on the
+  // first screen of a 1280 x 720 display. The line that explains the page sits beside the switch on wide screens.
   const head = (
-    <header className="page-head">
+    <header className="page-head tk-manage-head">
       <p className="breadcrumb"><Link to="/toolkit">Toolkit</Link> / Resource library</p>
       <h1>Solutions Library</h1>
-      <p className="lede">Document, maintain and share the resources people use to adapt and make locally.</p>
-      <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="manage" manageId={manageId} /></div>
+      <div className="tk-manage-head-row">
+        <ToolkitModeSwitch mode="manage" manageId={manageId} />
+        <p className="small muted">Document, maintain and share the resources people use to adapt and make locally.</p>
+      </div>
     </header>
   );
 
@@ -274,7 +278,7 @@ export default function ToolkitManage() {
   return (
     <div className="container">
       {head}
-      <h2 id="record-title" tabIndex={-1} style={{ fontSize: 'var(--fs-2xl)', marginBottom: 'var(--s5)' }}>{res.title}</h2>
+      <h2 id="record-title" tabIndex={-1} style={{ fontSize: 'var(--fs-2xl)', marginBottom: 'var(--s4)' }}>{res.title}</h2>
       <div className="with-aside">
         <nav className="panel sticky" aria-label="Record sections">
           <h4>Record sections</h4>
