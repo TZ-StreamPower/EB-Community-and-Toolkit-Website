@@ -95,3 +95,13 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-preview-bar summary { cursor: pointer; font-weight: 700; }
 .tk-preview-bar details p { margin: 6px 0 0; }
 .tk-preview-bar ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Resource Hub (08). The two layouts had their column widths set inline, which also applied on phones
+   and made the page wider than the screen. */
+.tk-hub-search { grid-template-columns: 1fr 1.5fr auto; align-items: end; gap: var(--s4); }
+.tk-hub-layout { grid-template-columns: minmax(0, 1fr) 380px; }
+.tk-hub-safety { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--st-risk); }
+@media (max-width: 1100px) { .tk-hub-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .tk-hub-search { grid-template-columns: minmax(0, 1fr); } }
+/* One-column cards: a wide picture instead of a square one, so a listing fits on a phone screen. */
+@media (max-width: 860px) { .tk-hub-layout .listing .media { aspect-ratio: 16 / 9; } }
