@@ -46,7 +46,8 @@ export interface Post {
   attachments?: string[];
 }
 
-export type Activity = 'drawing' | 'dressing' | 'eating' | 'school' | 'home' | 'mobility' | 'play';
+// 'daily' is the general "Daily living" activity, for posts in that category that are not about dressing, eating or mobility.
+export type Activity = 'drawing' | 'dressing' | 'eating' | 'school' | 'home' | 'mobility' | 'play' | 'daily';
 export type BoardStatus = 'open' | 'matching' | 'in-project' | 'paused';
 
 export interface Need {
@@ -107,6 +108,8 @@ export interface Feedback {
   body: string;
   decision?: 'keep' | 'revise' | 'approve';
   createdAt: string;
+  /** Concept version this feedback responds to ('goal' when sent before any concept). Optional: older demo data has none. */
+  conceptId?: string;
 }
 
 export interface Project {
@@ -115,6 +118,8 @@ export interface Project {
   needId?: string;
   ideaId?: string;
   goal: string; // patient-defined goal, in their words
+  /** false while the goal owner has not written the goal yet (a project started from a maker's idea). Absent means written. */
+  goalConfirmed?: boolean;
   goalOwnerId: string;
   members: ProjectMember[];
   stage: ProjectStage;

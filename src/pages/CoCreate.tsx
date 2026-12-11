@@ -1,14 +1,32 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Dialog, Icon, Notice, Placeholder, ProtoTag, type Tone } from '../components/ui';
+import { BodyDialog, sceneAlt } from '../components/toolkit';
+import { Icon, Notice, Placeholder, ProtoTag, type Tone } from '../components/ui';
 import { activityLabel, boardStatusLabel } from '../data/labels';
-import type { Need } from '../data/types';
+import type { Activity, Idea, Need } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
-import { sceneFor } from '../data/illustrations';
+import { sceneUrl, type Scene } from '../data/illustrations';
 
 const needChips = ['All needs', 'Art & hobbies', 'Daily living', 'Education', 'Care organisation', 'Seeking collaborators'] as const;
 const statusKicker = (n: Need) => n.status === 'open' ? 'Open for ideas' : n.status === 'matching' ? 'Seeking collaborators' : n.status === 'in-project' ? 'In a project' : 'Paused · professional input';
 const tones: Tone[] = ['sea', 'meadow', 'sand'];
+
+// Card images. Seeded cards are mapped one by one so each picture matches its content.
+// Cards created during the demo fall back on their activity, never on words in the typed
+// title, so a new card cannot pick up an unrelated picture. No match keeps the placeholder.
+const needScene: Partial<Record<string, Scene>> = { 'n-1': 'grip', 'n-2': 'kit', 'n-3': 'sketch' };
+const ideaScene: Partial<Record<string, Scene>> = { 'i-1': 'sketchAlt', 'i-2': 'gripAlt', 'i-3': 'kitAlt' };
+const sceneByActivity: Partial<Record<Activity, Scene>> = { drawing: 'grip', school: 'sketch', home: 'kit', daily: 'kit' };
+// High-risk needs always show the professional-input picture.
+const sceneOfNeed = (n: Need): Scene | undefined => n.highRisk ? 'videoCall' : needScene[n.id] ?? sceneByActivity[n.activity];
+const sceneOfIdea = (i: Idea): Scene => ideaScene[i.id] ?? 'sketchAlt';
+
+// Alt text says what the picture shows (shared list in components/toolkit.tsx). The card title sits right below it,
+// so it is not repeated. Without a picture the placeholder keeps the card title as its label.
+const cardMedia = (scene: Scene | undefined, title: string) => ({
+  src: scene && sceneUrl(scene),
+  label: (scene && sceneAlt[scene]) || title,
+});
 
 export default function CoCreate() {
   const [params, setParams] = useSearchParams();
@@ -55,7 +73,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {list.map((n, i) => (
               <article key={n.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={n.title} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} src={sceneFor(n.highRisk ? `${n.title} professional` : n.title)} />
+                <Placeholder {...cardMedia(sceneOfNeed(n), n.title)} tone={tones[i % 3]} icon={n.highRisk ? 'alert' : 'spark'} />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[n.activity]} · {statusKicker(n)}</span>
                 <h3 style={{ margin: '6px 0' }}>{n.title}</h3>
                 <p className="small muted" style={{ flex: 1 }}>{n.summary}</p>
@@ -77,7 +95,7 @@ export default function CoCreate() {
           <div className="grid-3">
             {ideaList.map((i, k) => (
               <article key={i.id} className="card flat" style={{ display: 'flex', flexDirection: 'column' }}>
-                <Placeholder label={i.title} tone={tones[(k + 1) % 3]} icon="spark" src={sceneFor(i.title, true)} />
+                <Placeholder {...cardMedia(sceneOfIdea(i), i.title)} tone={tones[(k + 1) % 3]} icon="spark" />
                 <span className="kicker" style={{ marginTop: 'var(--s3)' }}>{activityLabel[i.activity]} · {i.stage}</span>
                 <h3 style={{ margin: '6px 0' }}>{i.title}</h3>
                 <p className="small muted">{i.summary}</p>
@@ -110,7 +128,8 @@ export default function CoCreate() {
         </div>
       </section>
 
-      <Dialog open={!!live} onClose={() => setOpen(null)} title={live?.title ?? ''}>
+      {/* BodyDialog: focus stays on the button that was used ("Offer help") instead of jumping to Close when the need changes. */}
+      <BodyDialog open={!!live} onClose={() => setOpen(null)} title={live?.title ?? ''}>
         {live && (
           <div className="stack">
             <p>{live.summary}</p>
@@ -119,12 +138,22 @@ export default function CoCreate() {
             <Notice kind="proto">Actions here are simulated. Offering help sends the person a request; they decide whether to collaborate.</Notice>
             <div className="row end">
               <button className="btn btn-secondary" onClick={() => { supportNeed(live.id); toast('You support this need'); }}><Icon name="heart" size={16} /> I have this need too</button>
-              <button className="btn btn-secondary" disabled={live.interestedMakerIds.includes('m-alex')} onClick={() => { offerHelp(live.id, 'm-alex'); toast('Alex (Maker) offered help. Waiting for the owner to accept (simulated).'); }}>Offer help as maker (demo)</button>
-              <button className="btn btn-primary" disabled={!live.interestedMakerIds.length || live.highRisk} onClick={() => { const p = startProject(live.id); nav(`/co-create/projects/${p.id}`); }}>Accept & start workspace</button>
+              {/* Both stay focusable when they cannot act (aria-disabled): a disabled button would drop keyboard focus out of the dialog.
+                  After the offer, focus moves to the next step. */}
+              <button className="btn btn-secondary tk-guard" aria-disabled={live.interestedMakerIds.includes('m-alex')} onClick={() => {
+                if (live.interestedMakerIds.includes('m-alex')) { toast('Alex (Maker) has already offered help on this need.'); return; }
+                offerHelp(live.id, 'm-alex'); toast('Alex (Maker) offered help. Waiting for the owner to accept (simulated).');
+                if (!live.highRisk) requestAnimationFrame(() => document.getElementById('accept-need')?.focus());
+              }}>{live.interestedMakerIds.includes('m-alex') ? 'Help offered by Alex' : 'Offer help as maker (demo)'}</button>
+              <button id="accept-need" className="btn btn-primary tk-guard" aria-disabled={!live.interestedMakerIds.length || !!live.highRisk} onClick={() => {
+                if (live.highRisk) { toast('Paused. This need waits for professional input before a workspace can start.'); return; }
+                if (!live.interestedMakerIds.length) { toast('No maker has offered help yet. A workspace starts once one has.'); return; }
+                const p = startProject(live.id); nav(`/co-create/projects/${p.id}`);
+              }}>Accept & start workspace</button>
             </div>
           </div>
         )}
-      </Dialog>
+      </BodyDialog>
     </div>
   );
 }
