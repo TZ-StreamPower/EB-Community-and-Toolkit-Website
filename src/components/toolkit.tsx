@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { sceneUrl, type Scene } from '../data/illustrations';
 import { toolkitNo } from '../data/labels';
-import type { Material, Resource, ResourceContent, ResourceFeedback, ReviewState } from '../data/types';
+import type { MakingStep, Material, Resource, ResourceContent, ResourceFeedback, ReviewState } from '../data/types';
 import { useDemo } from '../store/demo';
-import { Dialog, Icon, Notice, Placeholder, VoiceButton } from './ui';
+import { Dialog, gbp, Icon, Notice, Placeholder, VoiceButton } from './ui';
 
 // Picture for a toolkit record. Seeded records are mapped one by one so each picture matches
 // its content; a record documented during the demo gets the shared sketching scene. Matching
@@ -61,13 +61,60 @@ export const localMakerLink = (c: ResourceContent) => {
   return `/resources?type=maker${skill ? `&q=${encodeURIComponent(skill)}` : ''}`;
 };
 
-/** The shared Dialog, rendered into <body> so the sticky site header cannot cover its top edge. */
+/** The shared Dialog, rendered into <body> so the sticky site header cannot cover its top edge.
+    Dialog runs its focus step again whenever `onClose` is a new function, which is on every re-render of the page
+    behind it (a toast clearing is enough). Focus then jumps to the Close button in the middle of typing, or after
+    "Next step". Handing Dialog one stable function keeps focus where the user put it. */
 export function BodyDialog(props: Parameters<typeof Dialog>[0]) {
-  return createPortal(<Dialog {...props} />, document.body);
+  const latest = useRef(props.onClose);
+  useEffect(() => { latest.current = props.onClose; });
+  const close = useCallback(() => latest.current(), []);
+  return createPortal(<Dialog {...props} onClose={close} />, document.body);
 }
 
 // Same estimate as on Toolkit Detail and Manage: unit cost times the leading number of the quantity.
 export const materialsTotal = (materials: Material[]) => materials.reduce((sum, m) => sum + m.unitCost * (parseFloat(m.qty) || 1), 0);
+
+/** What differs between the public record and a working draft, as short lines for the authors.
+    Used in section 06 of Contribute & manage, in the publish dialog and in the draft preview. */
+export function draftChanges(pub: ResourceContent | null, draft: ResourceContent): string[] {
+  if (!pub) return ['This will be the first public version of the record.'];
+  const out: string[] = [];
+  const clean = (list: string[]) => list.map((x) => x.trim()).filter(Boolean);
+  const text = (label: string, a: string, b: string) => { if (a.trim() !== b.trim()) out.push(`${label} reworded`); };
+  const notes = (label: string, a: string[], b: string[]) => {
+    const [A, B] = [clean(a), clean(b)];
+    const added = B.filter((x) => !A.includes(x)).length;
+    const removed = A.filter((x) => !B.includes(x)).length;
+    if (added || removed) out.push(`${label}: ${[added ? `${added} added` : '', removed ? `${removed} removed` : ''].filter(Boolean).join(', ')}`);
+  };
+  // Lists whose items keep their id when a draft is copied from the public record.
+  const items = <T extends { id: string }>(label: string, a: T[], b: T[], name: (x: T) => string, extra: string[] = []) => {
+    const added = b.filter((x) => !a.some((y) => y.id === x.id));
+    const removed = a.filter((x) => !b.some((y) => y.id === x.id));
+    const edited = b.filter((x) => { const y = a.find((z) => z.id === x.id); return y && JSON.stringify(y) !== JSON.stringify(x); });
+    const parts = [
+      added.length ? `${added.length} added (${added.map(name).join(', ')})` : '',
+      removed.length ? `${removed.length} removed (${removed.map(name).join(', ')})` : '',
+      edited.length ? `${edited.length} edited` : '',
+      ...extra,
+    ].filter(Boolean);
+    if (parts.length) out.push(`${label}: ${parts.join(', ')}`);
+  };
+  text('Summary', pub.summary, draft.summary);
+  text('Goal', pub.goal, draft.goal);
+  notes('“May suit” notes', pub.suitableFor, draft.suitableFor);
+  notes('“Not suitable for” notes', pub.notSuitableFor, draft.notSuitableFor);
+  text('Personalisation note', pub.preferences, draft.preferences);
+  text('Consent scope', pub.consentScope, draft.consentScope);
+  items('Design files', pub.files, draft.files, (f) => f.name);
+  const [was, now] = [materialsTotal(pub.materials), materialsTotal(draft.materials)];
+  items('Materials', pub.materials, draft.materials, (m) => m.name, Math.abs(was - now) > 0.004 ? [`estimated total ${gbp(was)} → ${gbp(now)}`] : []);
+  const kept = (list: MakingStep[], other: MakingStep[]) => list.filter((x) => other.some((y) => y.id === x.id)).map((x) => x.id).join();
+  items('Making steps', pub.steps, draft.steps, (st) => st.title.trim() || 'untitled', kept(pub.steps, draft.steps) !== kept(draft.steps, pub.steps) ? ['order changed'] : []);
+  items('Risks', pub.risks, draft.risks, (r) => r.text);
+  return out;
+}
 
 /** Side drawer listing the toolkit records the user saved. The list lives in the store, so it survives a refresh.
     Rendered into <body> so it sits above the sticky site header (page content has its own stacking layer). */

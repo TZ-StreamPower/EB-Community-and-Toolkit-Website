@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { materialsTotal, toolkitReview } from '../components/toolkit';
+import { BodyDialog, draftChanges, materialsTotal, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder, relDate } from '../components/ui';
 import { toolkitNo } from '../data/labels';
 import type { MakingStep, ResourceFeedback, Risk } from '../data/types';
@@ -53,8 +53,12 @@ export default function ToolkitManage() {
   const [flash, setFlash] = useState<{ id: string; n: number } | null>(null);
   const [tried, setTried] = useState(false);
   const focusNext = useRef<string | null>(null);
+  // Publishing: the confirmation dialog, the note shown when its consent box is not ticked, and when "Save draft" was last used.
+  const [publishOpen, setPublishOpen] = useState(false);
+  const [consentError, setConsentError] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   // The page stays mounted when another record is opened, so the unsaved entry rows and notes are cleared.
-  useEffect(() => { setMat({ name: '', qty: '', cost: '', supplier: '' }); setMatError({}); setRisk(''); setRiskError(false); setStepNote(null); setFlash(null); setTried(false); }, [id]);
+  useEffect(() => { setMat({ name: '', qty: '', cost: '', supplier: '' }); setMatError({}); setRisk(''); setRiskError(false); setStepNote(null); setFlash(null); setTried(false); setPublishOpen(false); setConsentError(false); setSavedAt(null); }, [id]);
   // Moving or removing a step re-renders the list, which drops keyboard focus. Put it back on the control that was used
   // (a comma-separated list of ids: the first one that exists and is not disabled gets focus).
   useEffect(() => {
@@ -80,14 +84,25 @@ export default function ToolkitManage() {
   );
 
   if (!d) {
+    const waiting = res.feedback.filter((f) => f.status === 'new').length;
     return (
       <div className="container">
         {head}
         <div className="card flat stack" style={{ maxWidth: 720 }}>
-          <h2>{res.title}</h2>
-          <p>Public record {res.public?.version} is live. There is no working draft.</p>
+          <h2 id="record-title" tabIndex={-1}>{res.title}</h2>
+          <p>Public record <b>{res.public?.version}</b> is live. There is no working draft.</p>
+          {res.history[0] && (
+            <div className="version-pair">
+              <div className="v public"><b>{res.history[0].version} · {res.history[0].summary}</b><br /><span className="xs muted">Published: {relDate(res.history[0].date)} · {res.history[0].reason}</span></div>
+            </div>
+          )}
+          {waiting > 0 && <Notice kind="info" title={`${plural(waiting, 'new entry', 'new entries')} from users`}>Start a new draft to record the feedback or to request a revision.</Notice>}
           <p className="small muted">Starting a draft copies the public record. Users keep seeing {res.public?.version} until a new version is reviewed and published.</p>
-          <div className="row"><button className="btn btn-primary" onClick={() => { s.startNewDraft(res.id); s.toast('New working draft started'); }}>Start a new draft</button><Link className="btn btn-secondary" to={`/toolkit/${res.id}`}>View public record</Link></div>
+          <div className="row">
+            <button className="btn btn-primary" onClick={() => { s.startNewDraft(res.id); s.toast('New working draft started. The public record is unchanged.'); window.scrollTo({ top: 0 }); focusNext.current = 'record-title'; }}>Start a new draft</button>
+            <Link className="btn btn-secondary" to={`/toolkit/${res.id}`}>View public record</Link>
+            <Link className="btn btn-secondary" to={`/toolkit/${res.id}?tab=history`}>See version history</Link>
+          </div>
           <h3>Other records you can manage</h3>
           <ul className="side-list">{s.resources.filter((r) => r.id !== res.id).map((r) => <li key={r.id}><Link to={`/toolkit/${r.id}/manage`}>{r.title} {r.draft ? `· draft ${r.draft.version}` : ''}</Link></li>)}</ul>
         </div>
@@ -97,6 +112,10 @@ export default function ToolkitManage() {
 
   const total = materialsTotal(d.materials);
   const state = res.draftState ?? 'editing';
+  const stateLabel = state === 'editing' ? 'Editing' : state === 'submitted' ? 'Submitted' : 'Approved';
+  // Section 06 and the publish dialog: what differs from the public record, and whether the authors said why.
+  const changes = draftChanges(res.public, d);
+  const noSummary = !d.changeSummary.trim();
   // Section 01: live check of the required fields. An empty one shows a note under the field and blocks "Submit for review".
   const empty = { goal: !d.goal.trim(), suitableFor: lines(d.suitableFor).length === 0, notSuitableFor: lines(d.notSuitableFor).length === 0, consentScope: !d.consentScope.trim() };
   const problems = required.filter((r) => empty[r.key]);
@@ -207,19 +226,46 @@ export default function ToolkitManage() {
       el?.focus();
       return;
     }
-    if (!d.changeSummary.trim()) { s.toast('Please describe what changed and why (section 06) before submitting.'); document.getElementById('sec-6')?.scrollIntoView(); return; }
+    if (noSummary) {
+      setTried(true);
+      s.toast('Say what changed and why in section 06 before submitting.');
+      const el = document.getElementById('chg');
+      el?.scrollIntoView({ block: 'center' });
+      el?.focus();
+      return;
+    }
     s.submitDraft(res.id); s.toast('Submitted for review (simulated). The public record is unchanged.');
   };
+  const saveDraft = () => {
+    const at = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setSavedAt(at);
+    s.toast(`Draft ${d.version} saved at ${at}. Only the authors can see it.`);
+  };
+  const openPublish = () => { setConsentError(false); setPublishOpen(true); };
+  // The store refuses to publish without approval and consent as well. This is the visible half of that rule.
+  const confirmPublish = () => {
+    if (!res.publishConsent) { setConsentError(true); document.getElementById('publish-consent')?.focus(); return; }
+    const version = d.version;
+    s.publishDraft(res.id);
+    setPublishOpen(false);
+    s.toast(`Published ${version}. It is now the public record and the version history is updated.`);
+    // The page becomes the short "no working draft" view: go to its top and put focus on the title.
+    window.scrollTo({ top: 0 });
+    focusNext.current = 'record-title';
+  };
+  // One action bar for the draft. On wide screens it stays at the bottom of the window.
   const actions = (
-    <div className="row between">
-      <div className="row">
-        <button className="btn btn-secondary" onClick={() => s.toast('Draft saved. Changes stay private until published.')}>Save draft</button>
-        <Link className="btn btn-secondary" to={`/toolkit/${res.id}?preview=draft`}>Preview user view</Link>
+    <div id="draft-actions" className="tk-actionbar" role="region" aria-label="Draft actions">
+      <div className="tk-actionbar-state">
+        <span><b className="small">Working draft {d.version}</b> <span className={`status ${d.review}`}>{stateLabel}</span></span>
+        <span className="xs muted" role="status">{savedAt ? `Saved at ${savedAt}.` : 'Changes are kept as you type.'} Users see {res.public ? `public record ${res.public.version}` : 'no public record yet'}.</span>
       </div>
       <div className="row">
+        <button className="btn btn-secondary" onClick={saveDraft}>Save draft</button>
+        <Link className="btn btn-secondary" to={`/toolkit/${res.id}?preview=draft`}>Preview user view</Link>
         {state === 'editing' && <button className="btn btn-primary" onClick={submit}>Submit for review</button>}
-        {state === 'submitted' && <button className="btn btn-secondary" onClick={approve}>Simulate reviewer approval</button>}
-        {state === 'approved' && <button className="btn btn-primary" disabled={!res.publishConsent} onClick={() => { s.publishDraft(res.id); s.toast(`Published ${d.version}. It is now the public record.`); }}>Publish {d.version}</button>}
+        {state === 'submitted' && <button className="btn btn-primary" onClick={approve}>Simulate reviewer approval</button>}
+        {state === 'approved' && <button className="btn btn-primary" onClick={openPublish}>Publish {d.version}</button>}
       </div>
     </div>
   );
@@ -227,13 +273,13 @@ export default function ToolkitManage() {
   return (
     <div className="container">
       {head}
-      <h2 style={{ fontSize: 'var(--fs-2xl)' }}>{res.title}</h2>
-      <div style={{ marginBottom: 'var(--s5)' }}>{actions}</div>
+      <h2 id="record-title" tabIndex={-1} style={{ fontSize: 'var(--fs-2xl)', marginBottom: 'var(--s5)' }}>{res.title}</h2>
       <div className="with-aside">
         <nav className="panel sticky" aria-label="Record sections">
           <h4>Record sections</h4>
-          <p className="xs muted">{toolkitNo(res.id)} · Draft {d.version} · <span className={`status ${d.review}`} style={{ padding: '0 8px' }}>{state === 'editing' ? 'Editing' : state === 'submitted' ? 'Submitted' : 'Approved'}</span></p>
+          <p className="xs muted">{toolkitNo(res.id)} · Draft {d.version} · <span className={`status ${d.review}`} style={{ padding: '0 8px' }}>{stateLabel}</span></p>
           <ul className="side-list">{sections.map((t, i) => <li key={t}><a href={`#sec-${i + 1}`} onClick={(e) => { e.preventDefault(); document.getElementById(`sec-${i + 1}`)?.scrollIntoView({ behavior: 'smooth' }); }}>0{i + 1} {t}{toFill[i] > 0 && <span className="tag risk tk-count">{toFill[i]} to fill in</span>}</a></li>)}</ul>
+          <p className="xs tk-narrow-only" style={{ margin: 'var(--s2) 0 0' }}><a href="#draft-actions" onClick={(e) => { e.preventDefault(); document.getElementById('draft-actions')?.scrollIntoView({ behavior: 'smooth' }); }}>Save, preview and submit</a></p>
           <hr />
           <h4>One shared record</h4>
           <p className="xs">You are editing the files and guidance people find in the library.</p>
@@ -398,7 +444,7 @@ export default function ToolkitManage() {
                 <div className="panel blue small" style={{ padding: 'var(--s3)' }}>{d.reviewNote}</div>
                 {state === 'editing' && <button className="btn btn-blue btn-sm" onClick={submit}>Request professional review</button>}
                 {state === 'submitted' && <button className="btn btn-secondary btn-sm" onClick={approve}>Simulate reviewer approval</button>}
-                {state === 'approved' && <p className="small" style={{ margin: 0 }}>Approved. Tick the consent box under section 06, then publish {d.version}.</p>}
+                {state === 'approved' && <p className="small" style={{ margin: 0 }}>Approved. Choose “Publish {d.version}” in the action bar. It asks you to confirm consent first.</p>}
                 <p className="xs muted">Concept only. Not clinically validated. Keep the review status visible with the resource.</p>
               </div>
             </div>
@@ -413,10 +459,15 @@ export default function ToolkitManage() {
                 {res.projectId && <Link className="btn btn-secondary btn-sm" to={`/co-create/projects/${res.projectId}`}>View project feedback</Link>}
               </div>
               <div className="field">
-                <label htmlFor="chg">What changed and why?</label>
-                <textarea id="chg" className="input" style={{ minHeight: 90 }} placeholder="Describe the revision and link the feedback." value={d.changeSummary} onChange={(e) => s.updateDraft(res.id, { changeSummary: e.target.value })} />
-                <span className="hint">Draft changes do not replace the public record until reviewed and shared.</span>
+                <label htmlFor="chg">What changed and why?<Required /></label>
+                <textarea id="chg" className="input" style={{ minHeight: 90 }} placeholder="Describe the revision and link the feedback." required aria-invalid={tried && noSummary} aria-describedby={tried && noSummary ? 'chg-error' : 'chg-hint'} value={d.changeSummary} onChange={(e) => s.updateDraft(res.id, { changeSummary: e.target.value })} />
+                <span id="chg-hint" className="hint">Shown in the version history once {d.version} is published. Draft changes do not replace the public record until reviewed and shared.</span>
+                <FieldError id="chg-error">{tried && noSummary ? 'Say what changed in this version and why.' : undefined}</FieldError>
               </div>
+            </div>
+            <div className="tk-changes" style={{ marginTop: 'var(--s4)' }}>
+              <p className="bold small" style={{ margin: 0 }}>{res.public ? `Working draft ${d.version} compared with public record ${res.public.version}` : `Working draft ${d.version}`} <span className="tag" role="status">{res.public ? plural(changes.length, 'difference') : 'Not published yet'}</span></p>
+              {changes.length === 0 ? <p className="small muted" style={{ margin: 'var(--s2) 0 0' }}>Nothing differs from the public record yet.</p> : <ul>{changes.map((c) => <li key={c}>{c}</li>)}</ul>}
             </div>
             <div className="stack-sm" style={{ marginTop: 'var(--s4)' }}>
               <div className="row between">
@@ -441,13 +492,34 @@ export default function ToolkitManage() {
           </section>
 
           <label className="consent-bar">
-            <input type="checkbox" checked={!!res.publishConsent} onChange={(e) => s.setPublishConsent(res.id, e.target.checked)} />
-            <span><b className="small">Confirm that participant information, images and files can be shared under the chosen licence.</b><br /><span className="xs muted">Review the user-facing preview before submitting this revision. Publishing needs this and an approved review.</span></span>
+            <input type="checkbox" checked={!!res.publishConsent} onChange={(e) => { s.setPublishConsent(res.id, e.target.checked); if (e.target.checked) setConsentError(false); }} />
+            <span><b className="small">Confirm that participant information, images and files can be shared under the chosen licence.</b><br /><span className="xs muted">Review the user-facing preview before submitting this revision. Publishing needs this and an approved review. The same box is in the publish dialog.</span></span>
           </label>
-          {state === 'approved' && !res.publishConsent && <Notice kind="info">Approved. Tick the consent box to publish {d.version}.</Notice>}
+          {state === 'approved' && <Notice kind="info" title={`${d.version} is approved`}>{res.publishConsent ? `Choose “Publish ${d.version}” to make it the public record.` : `Choose “Publish ${d.version}”. Nothing is published until the consent box is ticked.`}</Notice>}
           {actions}
         </div>
       </div>
+      <BodyDialog open={publishOpen} onClose={() => setPublishOpen(false)} title={`Publish ${d.version} as the public record?`} wide>
+        <div className="stack tk-publish">
+          <p style={{ margin: 0 }}>{res.public
+            ? `${d.version} replaces ${res.public.version} for everyone who opens this record. ${res.public.version} stays in the version history.`
+            : `${d.version} becomes the first public version. Until now only the authors could see this record.`}</p>
+          <div className="panel tk-changes">
+            <p className="bold small" style={{ margin: 0 }}>What changed and why</p>
+            <p className="small" style={{ margin: '4px 0 0' }}>{d.changeSummary}</p>
+            {res.public && changes.length > 0 && <ul>{changes.map((c) => <li key={c}>{c}</li>)}</ul>}
+          </div>
+          <label className="consent-bar">
+            <input id="publish-consent" type="checkbox" checked={!!res.publishConsent} aria-invalid={consentError} aria-describedby={consentError ? 'publish-consent-error' : undefined} onChange={(e) => { s.setPublishConsent(res.id, e.target.checked); if (e.target.checked) setConsentError(false); }} />
+            <span className="small"><b>I confirm that participant information, images and files can be shared under {res.licence}.</b></span>
+          </label>
+          <FieldError id="publish-consent-error">{consentError ? 'Tick the box to confirm consent. Nothing is published without it.' : undefined}</FieldError>
+          <div className="row" style={{ justifyContent: 'flex-end' }}>
+            <button className="btn btn-secondary" onClick={() => setPublishOpen(false)}>Not yet</button>
+            <button className="btn btn-primary" aria-disabled={!res.publishConsent} onClick={confirmPublish}>Publish {d.version}</button>
+          </div>
+        </div>
+      </BodyDialog>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { BodyDialog, CURRENT_USER_NAME, feedbackStatusLabel, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
+import { BodyDialog, CURRENT_USER_NAME, draftChanges, feedbackStatusLabel, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder, relDate, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
 import type { Resource } from '../data/types';
@@ -12,6 +12,8 @@ type Tab = 'overview' | 'making' | 'adapt' | 'history';
 // as placeholders until its authors add pictures. Guides, files and templates have a single picture and no carousel.
 interface Shot { label: string; scene?: Scene }
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+// A change summary can run to several sentences. The first one is the title of the version, the rest is detail.
+const firstSentence = (t: string): [string, string] => { const m = t.match(/^(.+?[.!?])\s+(\S.*)$/s); return m ? [m[1], m[2]] : [t, '']; };
 const galleryOf = (r: Resource): Shot[] =>
   r.id === 'r-1' ? [{ label: 'Side view', scene: 'grip' }, { label: 'In use', scene: 'gripAlt' }, { label: 'Parts', scene: 'sketch' }]
   : r.type === 'solution' ? [{ label: 'Side view', scene: resourceScene(r) }, { label: 'In use' }, { label: 'Parts' }]
@@ -22,7 +24,7 @@ export default function ToolkitDetail() {
   const [params] = useSearchParams();
   const { resources, toast } = useDemo();
   const res = resources.find((r) => r.id === id);
-  const preview = params.get('preview') === 'draft';
+  const previewAsked = params.get('preview') === 'draft';
   const [tab, setTab] = useState<Tab>((params.get('tab') as Tab) || 'overview');
   const [view, setView] = useState(0);
   const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
@@ -31,7 +33,9 @@ export default function ToolkitDetail() {
   useEffect(() => { setView(0); setZoom(null); }, [id]);
 
   if (!res) return <div className="container empty"><h1>Resource not found</h1><Link to="/toolkit">Back to the library</Link></div>;
-  const c = preview && res.draft ? res.draft : res.public;
+  // The draft is shown only on request (the authors' "Preview user view"). Everything else on this page reads the public record.
+  const preview = previewAsked && !!res.draft;
+  const c = preview ? res.draft! : res.public;
   if (!c) return (
     <div className="container empty">
       <h1>{res.title}</h1>
@@ -49,6 +53,8 @@ export default function ToolkitDetail() {
   // Open a tab from a button further down the page and bring the tabs into view.
   const openTab = (t: Tab) => { setTab(t); document.getElementById('toolkit-sections')?.scrollIntoView({ block: 'start' }); };
   const zoomed = zoom !== null ? c.steps[zoom] : undefined;
+  const draftDiff = preview ? draftChanges(res.public, c) : [];
+  const [versionTitle, versionDetail] = preview ? ['Working draft, not public', c.changeSummary] : firstSentence(res.history[0]?.summary ?? 'Initial concept');
   const gallery = galleryOf(res);
   const count = gallery.length;
   const shot = gallery[Math.min(view, count - 1)];
@@ -66,12 +72,25 @@ export default function ToolkitDetail() {
   return (
     <>
       {preview && (
-        <div style={{ background: 'var(--blue-900)', color: '#fff' }}>
-          <div className="container row between" style={{ paddingBlock: 10 }}>
-            <span className="small"><b>Preview of working draft {c.version}.</b> Users still see public record {res.public?.version ?? '(none)'} until this is reviewed and published.</span>
-            <Link className="btn btn-secondary btn-sm" to={`/toolkit/${res.id}/manage`}>Back to editing</Link>
+        <div className="tk-preview-bar" role="region" aria-label="Draft preview">
+          <div className="container row between">
+            <span className="small"><b>Preview of working draft {c.version}</b> · {res.draftState === 'approved' ? 'Approved, not published yet' : res.draftState === 'submitted' ? 'Submitted for review' : 'Being edited'}. Users still see {res.public ? `public record ${res.public.version}` : 'no public record'} until this draft is reviewed and published.</span>
+            <span className="row">
+              <Link className="btn btn-secondary btn-sm" to={`/toolkit/${res.id}/manage`}>Back to editing</Link>
+              {res.public && <Link className="btn btn-secondary btn-sm" to={`/toolkit/${res.id}`}>See the public record</Link>}
+            </span>
+          </div>
+          <div className="container">
+            <details>
+              <summary>{res.public ? `What is different from ${res.public.version} (${draftDiff.length})` : 'What this draft is'}</summary>
+              {c.changeSummary.trim() && <p>{c.changeSummary}</p>}
+              <ul>{draftDiff.map((x) => <li key={x}>{x}</li>)}</ul>
+            </details>
           </div>
         </div>
+      )}
+      {previewAsked && !preview && (
+        <div className="container" style={{ marginTop: 'var(--s4)' }}><Notice kind="info" title="There is no working draft to preview">This is the public record {res.public?.version}.</Notice></div>
       )}
       <div className="container">
         <p className="breadcrumb" style={{ marginTop: 'var(--s6)' }}><Link to="/toolkit">Toolkit</Link> / {resourceKicker[res.type]}</p>
@@ -96,11 +115,12 @@ export default function ToolkitDetail() {
           )}
           <div>
             <h1 style={{ fontSize: 'var(--fs-2xl)' }}>{res.title}</h1>
+            {preview && <p style={{ margin: '0 0 var(--s2)' }}><span className="tag blue">Draft preview · not public</span></p>}
             <p className="small muted" style={{ margin: 0 }}>Author: {author?.name.replace(' (Maker)', '')}{author?.role === 'maker' ? ' · Maker' : ''} · with {res.authors.length - 1} co-designer{res.authors.length === 2 ? '' : 's'}</p>
             <p className="small muted">{toolkitNo(res.id)} · Version {c.version.replace('v', '')} · Open-source concept · {activityLabel[res.activity]}</p>
             <div className="row">
               <span className={`status ${c.review}`}>{c.review === 'concept' ? 'Concept' : `Concept · ${toolkitReview[c.review]}`}</span>
-              {c.review !== 'reviewed' && <span className="tag risk">Not clinically validated</span>}
+              <span className="tag risk">Not clinically validated</span>
             </div>
             <p style={{ marginTop: 'var(--s4)' }}>{c.summary}</p>
             <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)', marginTop: 'var(--s5)' }}>Suitability & limitations</h2>
@@ -190,8 +210,17 @@ export default function ToolkitDetail() {
                 <div>
                   <h2>Versions of this record</h2>
                   <ol className="timeline">
-                    {res.draft && <li><b>{res.draft.version} · Working draft</b> <span className="tag">Not public</span><p className="small muted" style={{ margin: 0 }}>{res.draft.changeSummary || 'Changes in progress.'} It replaces the public record only after review, consent and publishing.</p></li>}
-                    {res.history.map((h, i) => <li key={h.version + h.date} className={i === 0 ? 'current' : ''}><b>{h.version} · {h.summary}</b>{i === 0 && <> <span className="tag green">Public record</span></>}<p className="small muted" style={{ margin: 0 }}>{relDate(h.date)} · {h.reason}</p></li>)}
+                    {preview && <li><b>{c.version} · Working draft</b> <span className="tag blue">Not public</span><p className="small muted" style={{ margin: 0 }}>{c.changeSummary || 'Changes in progress.'} It replaces the public record only after review, consent and publishing.</p></li>}
+                    {res.history.map((h, i) => {
+                      const [title, detail] = firstSentence(h.summary);
+                      return (
+                        <li key={h.version + h.date} className={i === 0 ? 'current' : ''}>
+                          <b>{h.version} · {title}</b>{i === 0 && <> <span className="tag green">Public record</span></>}
+                          {detail && <p className="small" style={{ margin: 0 }}>{detail}</p>}
+                          <p className="small muted" style={{ margin: 0 }}>{relDate(h.date)} · {h.reason}</p>
+                        </li>
+                      );
+                    })}
                     {res.history.length === 0 && <li><b>No public version yet</b></li>}
                   </ol>
                 </div>
@@ -219,9 +248,9 @@ export default function ToolkitDetail() {
           <div>
             <h2>Version history</h2>
             <div className="card flat">
-              <span className="kicker">Current version · example</span>
-              <h3 style={{ marginTop: 6 }}>Version {c.version.replace('v', '')} — {res.history[0]?.summary ?? 'Initial concept'}</h3>
-              <p className="small muted">{c.changeSummary} {c.reviewNote}</p>
+              <span className="kicker">{preview ? 'Draft version · example' : 'Current version · example'}</span>
+              <h3 style={{ marginTop: 6 }}>Version {c.version.replace('v', '')} — {versionTitle}</h3>
+              <p className="small muted">{versionDetail} {c.reviewNote}</p>
               <div className="row">
                 <button className="btn btn-blue btn-sm" onClick={() => openTab('history')}>Version history and feedback ({publicFeedback.length})</button>
                 {res.projectId && <Link className="btn btn-secondary btn-sm" to={`/co-create/projects/${res.projectId}`}>Read the project discussion</Link>}
@@ -254,8 +283,9 @@ export default function ToolkitDetail() {
             <p style={{ margin: 0 }}>{zoomed.body}</p>
             <p className="xs muted" style={{ margin: 0 }}>Image description: {zoomed.imageAlt}</p>
             <div className="row between">
-              <button className="btn btn-secondary btn-sm" disabled={zoom === 0} onClick={() => setZoom(zoom! - 1)}><Icon name="back" size={14} /> Previous step</button>
-              <button className="btn btn-secondary btn-sm" disabled={zoom === c.steps.length - 1} onClick={() => setZoom(zoom! + 1)}>Next step <Icon name="arrow" size={14} /></button>
+              {/* aria-disabled, not disabled: a disabled button drops keyboard focus when the last step is reached. */}
+              <button className="btn btn-secondary btn-sm" aria-disabled={zoom === 0} onClick={() => { if (zoom! > 0) setZoom(zoom! - 1); }}><Icon name="back" size={14} /> Previous step</button>
+              <button className="btn btn-secondary btn-sm" aria-disabled={zoom === c.steps.length - 1} onClick={() => { if (zoom! < c.steps.length - 1) setZoom(zoom! + 1); }}>Next step <Icon name="arrow" size={14} /></button>
             </div>
           </div>
         )}
