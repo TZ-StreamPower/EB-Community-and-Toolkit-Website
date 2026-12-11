@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ResourceFeedbackDialog, toolkitReview } from '../components/toolkit';
-import { gbp, Icon, Notice, Placeholder, Tabs } from '../components/ui';
+import { BodyDialog, CURRENT_USER_NAME, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
+import { gbp, Icon, Notice, Placeholder, relDate, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
+import type { Resource } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
-import { sceneFor, sceneUrl } from '../data/illustrations';
+import { sceneUrl, type Scene } from '../data/illustrations';
 
 type Tab = 'overview' | 'making' | 'adapt' | 'history';
-const views = ['Side view', 'In use', 'Parts'] as const;
+// Pictures of a record. Toolkit 001 has three renders. Another solution keeps the three product views, two of them
+// as placeholders until its authors add pictures. Guides, files and templates have a single picture and no carousel.
+interface Shot { label: string; scene?: Scene }
+const galleryOf = (r: Resource): Shot[] =>
+  r.id === 'r-1' ? [{ label: 'Side view', scene: 'grip' }, { label: 'In use', scene: 'gripAlt' }, { label: 'Parts', scene: 'sketch' }]
+  : r.type === 'solution' ? [{ label: 'Side view', scene: resourceScene(r) }, { label: 'In use' }, { label: 'Parts' }]
+  : [{ label: 'Overview', scene: resourceScene(r) }];
 
 export default function ToolkitDetail() {
   const { id } = useParams();
@@ -18,7 +25,9 @@ export default function ToolkitDetail() {
   const [tab, setTab] = useState<Tab>((params.get('tab') as Tab) || 'overview');
   const [view, setView] = useState(0);
   const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
   useEffect(() => { setTab((params.get('tab') as Tab) || 'overview'); }, [id, params]);
+  useEffect(() => { setView(0); setZoom(null); }, [id]);
 
   if (!res) return <div className="container empty"><h1>Resource not found</h1><Link to="/toolkit">Back to the library</Link></div>;
   const c = preview && res.draft ? res.draft : res.public;
@@ -30,7 +39,23 @@ export default function ToolkitDetail() {
     </div>
   );
   const author = res.authors.map((a) => memberById(a)).find((m) => m?.role === 'maker') ?? memberById(res.authors[0]);
-  const total = c.materials.reduce((s, m) => s + m.unitCost * (parseFloat(m.qty) || 1), 0);
+  const total = materialsTotal(c.materials);
+  // Adaptation requests the current user sent for this record. They live in the store, so the state survives a refresh.
+  const myRequests = res.feedback.filter((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
+  const skill = makingSkill(c);
+  const zoomed = zoom !== null ? c.steps[zoom] : undefined;
+  const gallery = galleryOf(res);
+  const count = gallery.length;
+  const shot = gallery[Math.min(view, count - 1)];
+  const step = (by: number) => setView((v) => (v + by + count) % count);
+  // Arrow keys change the picture from anywhere inside the gallery; the buttons also work with Enter and Space.
+  const onGalleryKey = (e: React.KeyboardEvent) => {
+    if (count < 2) return;
+    const next = e.key === 'ArrowRight' ? (view + 1) % count : e.key === 'ArrowLeft' ? (view + count - 1) % count : e.key === 'Home' ? 0 : e.key === 'End' ? count - 1 : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setView(next);
+  };
   const related = res.related.map((rid) => resources.find((r) => r.id === rid)).filter((r) => r?.public);
 
   return (
@@ -46,16 +71,24 @@ export default function ToolkitDetail() {
       <div className="container">
         <p className="breadcrumb" style={{ marginTop: 'var(--s6)' }}><Link to="/toolkit">Toolkit</Link> / {resourceKicker[res.type]}</p>
         <section className="grid-2" style={{ marginTop: 'var(--s4)', alignItems: 'start' }}>
-          <div>
+          {count < 2 ? (
             <div className="carousel">
-              <Placeholder label={`${res.title}: ${views[view].toLowerCase()}`} tone={(['sea', 'meadow', 'sand'] as const)[view]} icon="tool" src={res.id === 'r-1' ? sceneUrl((['grip', 'gripAlt', 'sketch'] as const)[view]) : view === 0 ? sceneFor(res.title) : undefined} />
-              <button className="icon-btn nav prev" aria-label="Previous image" onClick={() => setView((v) => (v + 2) % 3)}><Icon name="back" /></button>
-              <button className="icon-btn nav next" aria-label="Next image" onClick={() => setView((v) => (v + 1) % 3)}><Icon name="arrow" /></button>
+              <Placeholder label={shot.scene ? sceneAlt[shot.scene] ?? res.title : res.title} tone="sea" icon="tool" src={shot.scene && sceneUrl(shot.scene)} />
             </div>
-            <div className="thumbs" role="group" aria-label="Image views">
-              {views.map((v, i) => <button key={v} aria-pressed={view === i} onClick={() => setView(i)}>{v}</button>)}
+          ) : (
+            <div role="group" aria-roledescription="carousel" aria-label={`Pictures of ${res.title}`} aria-describedby="gallery-keys" onKeyDown={onGalleryKey}>
+              <div className="carousel">
+                <Placeholder label={shot.scene ? `${shot.label}. ${sceneAlt[shot.scene] ?? res.title}` : `${res.title}, ${shot.label.toLowerCase()}: picture to come`} tone={(['sea', 'meadow', 'sand'] as const)[view % 3]} icon="tool" src={shot.scene && sceneUrl(shot.scene)} />
+                <button className="icon-btn nav prev" aria-label="Previous picture" onClick={() => step(-1)}><Icon name="back" /></button>
+                <button className="icon-btn nav next" aria-label="Next picture" onClick={() => step(1)}><Icon name="arrow" /></button>
+              </div>
+              <p className="xs muted tk-gallery-status" aria-live="polite">Picture {view + 1} of {count} · {shot.label}</p>
+              <div className="thumbs tk-thumbs" role="group" aria-label="Choose a picture">
+                {gallery.map((g, i) => <button key={g.label} aria-pressed={view === i} onClick={() => setView(i)}>{g.scene && <img src={sceneUrl(g.scene)} alt="" />}<span>{g.label}</span></button>)}
+              </div>
+              <p id="gallery-keys" className="visually-hidden">Use the left and right arrow keys to change the picture.</p>
             </div>
-          </div>
+          )}
           <div>
             <h1 style={{ fontSize: 'var(--fs-2xl)' }}>{res.title}</h1>
             <p className="small muted" style={{ margin: 0 }}>Author: {author?.name.replace(' (Maker)', '')}{author?.role === 'maker' ? ' · Maker' : ''} · with {res.authors.length - 1} co-designer{res.authors.length === 2 ? '' : 's'}</p>
@@ -67,10 +100,10 @@ export default function ToolkitDetail() {
             <p style={{ marginTop: 'var(--s4)' }}>{c.summary}</p>
             <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)', marginTop: 'var(--s5)' }}>Suitability & limitations</h2>
             <div className="grid-2" style={{ gap: 'var(--s4)' }}>
-              <div><p className="xs bold" style={{ margin: 0 }}>May suit</p><ul className="small" style={{ paddingLeft: 18, margin: 0 }}>{c.suitableFor.map((s) => <li key={s}>{s}</li>)}</ul></div>
-              <div><p className="xs bold" style={{ margin: 0 }}>Not suitable for</p><ul className="small" style={{ paddingLeft: 18, margin: 0 }}>{c.notSuitableFor.map((s) => <li key={s}>{s}</li>)}</ul></div>
+              <div><p className="xs bold" style={{ margin: '0 0 4px' }}>May suit</p><ul className="tk-fit">{c.suitableFor.map((s) => <li key={s}><Icon name="check" size={16} /><span>{s}</span></li>)}</ul></div>
+              <div><p className="xs bold" style={{ margin: '0 0 4px' }}>Not suitable for</p><ul className="tk-fit">{c.notSuitableFor.map((s) => <li key={s}><Icon name="alert" size={16} /><span>{s}</span></li>)}</ul></div>
             </div>
-            <p className="xs muted" style={{ marginTop: 'var(--s3)' }}>{c.reviewNote}</p>
+            <p className="xs muted" style={{ marginTop: 'var(--s2)' }}>{c.reviewNote} Not sure it suits you? Ask your own care team, or <Link to="/resources?type=professional">find professional support</Link>.</p>
           </div>
         </section>
       </div>
@@ -109,11 +142,15 @@ export default function ToolkitDetail() {
               <div className="stack" style={{ maxWidth: 760 }}>
                 <h2>Accessible making guide</h2>
                 <p className="muted">Plain-language steps. Every image has a text description, so the guide also works as text only.</p>
+                {c.steps.length === 0 && <Notice kind="info" title="No step-by-step guide in this record yet">Ask the authors under Adapt, or look at the related resources further down this page.</Notice>}
                 <ol style={{ listStyle: 'none', padding: 0 }} className="stack">
                   {c.steps.map((s, i) => (
                     <li key={s.id} className="card flat listing">
-                      <Placeholder label={s.imageAlt} tone="sea" />
-                      <div><span className="kicker">Step {i + 1}</span><h3 style={{ margin: '4px 0' }}>{s.title}</h3><p style={{ margin: 0 }}>{s.body}</p><p className="xs muted" style={{ margin: '6px 0 0' }}>Image: {s.imageAlt}</p></div>
+                      <div className="tk-step-pic">
+                        <Placeholder label={s.imageAlt} tone="sea" />
+                        <button className="btn btn-quiet btn-sm" onClick={() => setZoom(i)}><Icon name="search" size={14} /> Enlarge<span className="visually-hidden"> the picture for step {i + 1}: {s.title}</span></button>
+                      </div>
+                      <div><span className="kicker">Step {i + 1} of {c.steps.length}</span><h3 style={{ margin: '4px 0' }}>{s.title}</h3><p style={{ margin: 0 }}>{s.body}</p><p className="xs muted" style={{ margin: '6px 0 0' }}>Image: {s.imageAlt}</p></div>
                     </li>
                   ))}
                 </ol>
@@ -122,10 +159,23 @@ export default function ToolkitDetail() {
             )}
             {tab === 'adapt' && (
               <div className="grid-2">
-                <div><h2>What you can personalise</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p></div>
-                <div className="stack-sm">
-                  <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>Request adaptation</button>
-                  <Link className="btn btn-secondary" to="/resources?type=maker">Find a local maker</Link>
+                <div>
+                  <h2>What you can personalise</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p>
+                  {myRequests.length > 0 && (
+                    <div className="stack-sm" style={{ marginTop: 'var(--s5)' }}>
+                      <h3 style={{ margin: 0 }}>Your adaptation {myRequests.length === 1 ? 'request' : 'requests'}</h3>
+                      {myRequests.map((f) => (
+                        <Notice key={f.id} kind={f.status === 'new' ? 'info' : 'ok'} title={sentStatusLabel[f.status]}>
+                          <p style={{ margin: '4px 0' }}>“{f.body}”</p>
+                          <p className="xs muted">{relDate(f.createdAt)} · You decide what to share and who to work with.</p>
+                        </Notice>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="row" style={{ alignSelf: 'start' }}>
+                  <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
+                  <Link className="btn btn-secondary" to={localMakerLink(c)}>Find a local maker{skill ? ` for ${skill}` : ''}</Link>
                   <Link className="btn btn-secondary" to="/toolkit/r-4">Use the open adaptation template</Link>
                 </div>
               </div>
@@ -152,7 +202,8 @@ export default function ToolkitDetail() {
           <div>
             <h2>Make it work for you</h2>
             <p className="muted">Describe how you draw, what feels difficult and what you want to keep doing. You decide what to share and who to work with.</p>
-            <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>Request adaptation</button>
+            {myRequests.length > 0 && <p className="small bold" role="status"><Icon name="check" size={16} /> {sentStatusLabel[myRequests[0].status]}. <button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => setTab('adapt')}>See your {myRequests.length === 1 ? 'request' : `${myRequests.length} requests`} under Adapt</button></p>}
+            <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
           </div>
           <div>
             <h2>Version history</h2>
@@ -173,7 +224,7 @@ export default function ToolkitDetail() {
             <div className="grid-3">
               {related.map((r, i) => r && (
                 <Link key={r.id} to={`/toolkit/${r.id}`} className="tile">
-                  <Placeholder label={r.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} src={sceneFor(r.title, i % 2 === 1)} />
+                  <Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} src={sceneUrl(resourceScene(r))} />
                   <span className="kicker">{r.type === 'template' ? 'Editable resource' : `${activityLabel[r.activity]} · ${toolkitReview[r.public!.review]}`}</span>
                   <h3>{r.title}</h3>
                   <p>{r.public!.summary.split('.')[0]}.</p>
@@ -184,6 +235,19 @@ export default function ToolkitDetail() {
         )}
       </div>
       <ResourceFeedbackDialog res={res} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
+      <BodyDialog open={!!zoomed} onClose={() => setZoom(null)} title={zoomed ? `Step ${zoom! + 1} of ${c.steps.length}: ${zoomed.title}` : 'Step'} wide>
+        {zoomed && (
+          <div className="stack">
+            <Placeholder label={zoomed.imageAlt} tone="sea" ratio="16 / 9" icon="tool" />
+            <p style={{ margin: 0 }}>{zoomed.body}</p>
+            <p className="xs muted" style={{ margin: 0 }}>Image description: {zoomed.imageAlt}</p>
+            <div className="row between">
+              <button className="btn btn-secondary btn-sm" disabled={zoom === 0} onClick={() => setZoom(zoom! - 1)}><Icon name="back" size={14} /> Previous step</button>
+              <button className="btn btn-secondary btn-sm" disabled={zoom === c.steps.length - 1} onClick={() => setZoom(zoom! + 1)}>Next step <Icon name="arrow" size={14} /></button>
+            </div>
+          </div>
+        )}
+      </BodyDialog>
     </>
   );
 }

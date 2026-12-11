@@ -1,2 +1,34 @@
 /* Co-create and Toolkit styles. Owner: James (Jinwen Liu).
    Use existing tokens from tokens.css (no hard-coded colours) and prefix classes with tk- or cc-. */
+
+/* Workspace (05): version thumbnails in the Version activity timeline, review image */
+.cc-version { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.cc-version .media { border-radius: var(--radius-sm); }
+.cc-review-img { margin-top: var(--s3); }
+/* Simple View hides images, so the text takes the full width */
+html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
+
+/* Toolkit Library (06A): result counts on filter options, active filters, empty state */
+.tk-count { margin-left: auto; padding-left: var(--s2); font-size: var(--fs-xs); font-weight: 400; color: var(--ink-muted); }
+.tk-active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.tk-active .chip { background: var(--olive-100); border-color: var(--olive-500); }
+.tk-empty { border: 1px dashed var(--sand-400); border-radius: var(--radius); background: var(--sand-50); }
+.tk-empty h3 { margin: 0 0 var(--s2); color: var(--ink); }
+.tk-empty p { max-width: 52ch; margin-inline: auto; }
+.tk-empty .row { justify-content: center; margin-block: var(--s4); }
+
+/* Toolkit Library (06A): suitability lists in the selected-toolkit rail, saved-resources drawer */
+.tk-fit { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: 4px; font-size: var(--fs-sm); }
+.tk-fit li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s2); align-items: start; }
+.tk-fit svg { margin-top: 4px; }
+.tk-saved { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; gap: var(--s4); }
+.tk-saved li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.tk-saved .thumb { width: 64px; }
+
+/* Toolkit Detail (07): picture gallery */
+.tk-gallery-status { margin: var(--s2) 0 0; }
+.tk-thumbs button { display: grid; gap: 4px; justify-items: stretch; align-content: center; padding: 6px; }
+.tk-thumbs img { width: 100%; height: 48px; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+
+/* Toolkit Detail (07): making steps with an Enlarge button under each picture */
+.tk-step-pic { display: grid; gap: var(--s2); justify-items: start; align-content: start; }

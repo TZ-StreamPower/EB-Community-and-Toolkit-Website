@@ -107,6 +107,8 @@ export interface Feedback {
   body: string;
   decision?: 'keep' | 'revise' | 'approve';
   createdAt: string;
+  /** Concept version this feedback responds to ('goal' when sent before any concept). Optional: older demo data has none. */
+  conceptId?: string;
 }
 
 export interface Project {
