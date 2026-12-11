@@ -56,3 +56,21 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
   .tk-file-row { flex-wrap: wrap; }
   .tk-file-row .tk-file-name { flex: 1 1 100%; }
 }
+
+/* Contribute & manage (06B): making steps, risks and feedback. A changed row is outlined for a moment. */
+.tk-status-line { margin: 0 0 var(--s3); }
+.tk-step-tools { display: flex; flex-direction: column; gap: 2px; }
+.tk-step-tools .btn { padding: 0 var(--s2); min-width: var(--target); }
+.tk-rot-up svg { transform: rotate(-90deg); }
+.tk-rot-down svg { transform: rotate(90deg); }
+.tk-tag-new { background: var(--st-pending-bg); color: var(--st-pending); }
+@keyframes tk-flash-a { from { box-shadow: 0 0 0 3px var(--olive-500); } to { box-shadow: 0 0 0 3px transparent; } }
+@keyframes tk-flash-b { from { box-shadow: 0 0 0 3px var(--olive-500); } to { box-shadow: 0 0 0 3px transparent; } }
+.tk-flash-a { animation: tk-flash-a 1.8s ease-out; }
+.tk-flash-b { animation: tk-flash-b 1.8s ease-out; }
+/* Narrow screens: the step row has two columns (number, content). Keep the picture, its text and the tools in the content column. */
+@media (max-width: 860px) {
+  .tk-step-tools { flex-direction: row; grid-column: 2; }
+  .tk-form .step-row > .media { grid-column: 2; max-width: 96px; }
+  .tk-form .step-row > .field { grid-column: 2; }
+}
