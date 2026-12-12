@@ -33,3 +33,23 @@
 在含 #29 的检出目录执行 npm ci、npm run build，再用本地静态服务器打开 dist。单独安装 playwright 1.62.1、axe-core 4.14.1 和 Chromium，使用 NODE_PATH 指向其 node_modules。运行 node /path/to/audit.cjs http://127.0.0.1:8771/ 并将 stdout 重定向到新 SHA.jsonl。可用 CHROMIUM_PATH 指定 Chromium。本轮用 @sparticuz/chromium 158。含问题时脚本返回 1。确认每宽度有 13 条记录和 journeys pass，超时视为运行中断。首轮 maker 误选已进入工作区的需求，改用开放的 desk 需求后通过。
 
 每轮拉取 main、已合并与开放 PR。按提交 SHA 去重，逐项追加 D 编号、日期、证据链接、设计依据、改动、验证环境和结果、遗留项与负责人。修复另开一行引用原 ID。截图与结果按 SHA 保留，正文只更新顶端摘要。追查旧讲稿可用 git log --follow -- docs/codex/living/Tony-04-06.md。修改演讲结论时同步登记对应 D 编号和时间变化。只写 Codex 目录，检查并行分支路径。无运行凭据时写“待验证”。
+
+## D13 · 2026-12-12 · [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) · b44b9e6
+
+沿用 main 0766151 答辩。独立[动效预览](https://tz-streampower.github.io/EB-Community-and-Toolkit-Website/preview/#/toolkit?q=grip)回应 D11，取消整页矩阵，改为标题局部揭示，Solutions Library 改回 Toolkit。以下结果只属于预览构建。
+
+| 工作与负责人 | 依据、变更、验证及下一步 |
+|---|---|
+| A · Tony / James | 书架扩展到检索页，需核对可见文字与名称。390 下 13 页按钮无名称，首页书脊两宽度分别 1/5 处不匹配，Toolkit 新增 1/3 处。共 23 次节点命中。与作者两页自测范围不同，待核对规则、读屏和语音选择。 |
+| B · James / Tony | 为减少来回跳转，选中书脊联动预览，简易模式默认列表。两宽度脚本均通过，包括查找、收藏、maker、化名、合作及纯文本故事。键盘返回焦点待独立验证。 |
+| C · James | 避免换入口丢失方案。grip → 001 → 目录仍带 r-1 和 v0.1，返回 adapt 可打开私下修改弹窗。真实联系待验证。 |
+| D · Tony | Showcase 用扇形叠卡呈现作品。核对 12 文件差异，无插画资产变更。扫描未见已加载坏图，常规动效遮挡和裁切待验证。 |
+| E · Codex | npm run build 通过。[audit.cjs 原始输出](b44b9e6.jsonl) 为 Chromium、axe 4.14.1、减少动态、390/1280 × 900，各 13 页，未见横溢或页面异常。两组 journeys pass，因 A 退出 1。gh-pages 4f71544 的 preview 主 JS 与本地 blob e6a25e6 一致，线上可达性待验证。 |
+| F · Tony | 为让听众看懂检索词，4D 改为先说 grip，预置结果及超时切页。04/05/06 仍为 3:30、2:00、1:30，待计时彩排。仅支持内部路径可运行的结论。 |
+
+### 同日补索引 · 按提交归属去重
+
+- Tony 视觉备选，按各 PR 相对上一版查提交。[#24](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/24) 07d63d0 统一图标，fee1a1b 增加字体和玫瑰。为比较装饰强度，[#25](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/25) 8cb47aa 加纸面双框，[#26](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/26) 3b1c8d7 加暖色框架与柜门转场。均未合入，阅读与动态负担待验证。
+- [#28](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/28) Codex 23aad5f 为避免并行覆盖补交接、九张参考和范围检查，0dc6c13 对齐裁切见 D05，最终替图待 Tony 验收。
+- [#29](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/29) James 负责的 D06 实现源为 80f61ed，1e820f5 为同步点。核对提交图，[#30](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/30) e6cfde1 自检、0113de2 标注 A/B 修复、248564e 缩短转场并改名归 D08。验证及未决项见 D07–D12，合并节点不重复计数。
+- [#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) Codex 2d6c150 建档与讲稿、d155a63 动效反馈、7ef4c54 无障碍规范分别对应 D01–10、D11、D12，均为文档。
