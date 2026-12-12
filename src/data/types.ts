@@ -212,6 +212,9 @@ export interface Resource {
   history: VersionEntry[];
   feedback: ResourceFeedback[];
   related: string[];
+  /** Set on a guide or worksheet that belongs to one solution, e.g. 005 → 001. Explicit, never inferred from titles.
+      The two records keep their own review states. */
+  guideFor?: string;
 }
 
 export type HubType = 'maker' | 'organisation' | 'supplier' | 'professional';

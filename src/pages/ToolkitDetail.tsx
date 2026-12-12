@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import ToolkitStory from '../components/ToolkitStory';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { BodyDialog, CURRENT_USER_NAME, draftChanges, feedbackStatusLabel, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
+import { BodyDialog, CURRENT_USER_NAME, DecisionActions, designTeam, draftChanges, feedbackStatusLabel, guideParentId, guidesOf, lineCost, localMakerLink, makingSkill, materialsEstimate, PendingReviewNote, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder, relDate, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
 import type { Resource } from '../data/types';
@@ -8,6 +9,9 @@ import { memberById, useDemo } from '../store/demo';
 import { sceneUrl, type Scene } from '../data/illustrations';
 
 type Tab = 'overview' | 'making' | 'adapt' | 'history';
+const tabIds: Tab[] = ['overview', 'adapt', 'making', 'history'];
+// "15 g" → "g". Used to show the unit rate under each subtotal.
+const unitOf = (qty: string) => qty.trim().replace(/^[\d.,/\s]+/, '').trim();
 // Pictures of a record. Toolkit 001 has three renders. Another solution keeps the three product views, two of them
 // as placeholders until its authors add pictures. Guides, files and templates have a single picture and no carousel.
 interface Shot { label: string; scene?: Scene }
@@ -21,15 +25,17 @@ const galleryOf = (r: Resource): Shot[] =>
 
 export default function ToolkitDetail() {
   const { id } = useParams();
-  const [params] = useSearchParams();
-  const { resources, toast } = useDemo();
+  const [params, setParams] = useSearchParams();
+  const { resources } = useDemo();
   const res = resources.find((r) => r.id === id);
   const previewAsked = params.get('preview') === 'draft';
-  const [tab, setTab] = useState<Tab>((params.get('tab') as Tab) || 'overview');
+  // The open tab lives in the address (?tab=adapt), so refresh, Back and shared links keep it. Old links to ?tab=making still work.
+  const tabParam = params.get('tab') as Tab | null;
+  const tab: Tab = tabParam && tabIds.includes(tabParam) ? tabParam : 'overview';
+  const setTab = (t: Tab) => { const p = new URLSearchParams(params); if (t === 'overview') p.delete('tab'); else p.set('tab', t); setParams(p); };
   const [view, setView] = useState(0);
   const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
   const [zoom, setZoom] = useState<number | null>(null);
-  useEffect(() => { setTab((params.get('tab') as Tab) || 'overview'); }, [id, params]);
   useEffect(() => { setView(0); setZoom(null); }, [id]);
 
   if (!res) return <div className="container empty"><h1>Resource not found</h1><Link to="/toolkit">Back to the library</Link></div>;
@@ -44,7 +50,7 @@ export default function ToolkitDetail() {
     </div>
   );
   const author = res.authors.map((a) => memberById(a)).find((m) => m?.role === 'maker') ?? memberById(res.authors[0]);
-  const total = materialsTotal(c.materials);
+  const est = materialsEstimate(c.materials);
   // Adaptation requests the current user sent for this record. They live in the store, so the state survives a refresh.
   const myRequests = res.feedback.filter((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
   const skill = makingSkill(c);
@@ -52,10 +58,11 @@ export default function ToolkitDetail() {
   const publicFeedback = res.feedback.filter((f) => f.kind === 'feedback');
   // Open a tab from a button further down the page and bring the tabs into view. The button that was used is in a block
   // that is not shown on the Adapt and Version history tabs, so keyboard focus moves to the tab that was opened.
-  const openTab = (t: Tab) => {
+  const openTab = (t: Tab, focusSel = '#toolkit-sections [role="tab"][aria-selected="true"]') => {
     setTab(t);
     document.getElementById('toolkit-sections')?.scrollIntoView({ block: 'start' });
-    requestAnimationFrame(() => document.querySelector<HTMLElement>('#toolkit-sections [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
+    // After a dialog closes it hands focus back to its opener; wait for that before moving focus to the new place.
+    window.setTimeout(() => document.querySelector<HTMLElement>(focusSel)?.focus({ preventScroll: true }), 80);
   };
   const zoomed = zoom !== null ? c.steps[zoom] : undefined;
   const draftDiff = preview ? draftChanges(res.public, c) : [];
@@ -72,6 +79,8 @@ export default function ToolkitDetail() {
     e.preventDefault();
     setView(next);
   };
+  const parent = resources.find((r) => r.id === guideParentId(res) && r.public);
+  const guides = guidesOf(resources, res.id);
   const related = res.related.map((rid) => resources.find((r) => r.id === rid)).filter((r) => r?.public);
   const teasers = tab === 'overview' || tab === 'making';
 
@@ -136,45 +145,61 @@ export default function ToolkitDetail() {
               <div><p className="xs bold" style={{ margin: '0 0 4px' }}>Not suitable for</p><ul className="tk-fit">{c.notSuitableFor.map((s) => <li key={s}><Icon name="alert" size={16} /><span>{s}</span></li>)}</ul></div>
             </div>
             <p className="xs muted" style={{ marginTop: 'var(--s2)' }}>{c.reviewNote} Not sure it suits you? Ask your own care team, or <Link to="/resources?type=professional">find professional support</Link>.</p>
+            {guides.map((g) => <p key={g.id} className="small tk-guide-link"><Icon name="file" size={14} /> <Link to={`/toolkit/${g.id}`}>Read the illustrated guide</Link> <span className="xs muted">· {toolkitNo(g.id)} · its own review status: {toolkitReview[g.public!.review]}</span></p>)}
+            {parent && <p className="small tk-guide-link"><Icon name="back" size={14} /> This guide belongs to <Link to={`/toolkit/${parent.id}`}>{toolkitNo(parent.id)} · {parent.title}</Link>. Check fit and ask for changes there.</p>}
+            <div className="stack" style={{ marginTop: 'var(--s5)' }}>
+              <PendingReviewNote c={c} />
+              {res.type === 'solution' && <DecisionActions res={res} c={c} draft={preview} onAsk={() => setDlg('adaptation-request')} onMaking={() => openTab('making')} />}
+            </div>
           </div>
         </section>
       </div>
 
       <section id="toolkit-sections" className="band-sand section tk-sections" style={{ marginTop: 'var(--s5)', scrollMarginTop: 96 }}>
         <div className="container">
-          <Tabs<Tab> label="Toolkit sections" value={tab} onChange={setTab} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'making', label: 'Making' }, { id: 'adapt', label: 'Adapt' }, { id: 'history', label: 'Version history' }]} />
+          <Tabs<Tab> label="Toolkit sections" value={tab} onChange={setTab} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'adapt', label: 'Adapt' }, { id: 'making', label: 'Making' }, { id: 'history', label: 'Version history' }]} />
           <div role="tabpanel">
             {tab === 'overview' && (
-              <div id="package">
-                <h2>Everything in the making package</h2>
-                <div className="grid-2">
-                  <div className="card flat">
-                    <span className="kicker">01 / Design files</span>
-                    <h3 style={{ marginTop: 6 }}>CAD / STL and editable source</h3>
-                    <p className="small muted">Placeholder package · No clinical design files included.</p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="stack-sm">
-                      {c.files.map((f) => <li key={f.id} className="file-row"><span><Icon name="file" size={16} /> {f.name} <span className="xs muted">· {f.kind} · {f.version}</span></span><button className="btn btn-quiet btn-sm" onClick={() => toast('Download is simulated in the prototype')}>Download</button></li>)}
-                      {c.files.length === 0 && <li className="small muted">No files in this record.</li>}
-                    </ul>
-                  </div>
-                  <div className="card flat">
-                    <span className="kicker">02 / Cost</span>
-                    <h3 style={{ marginTop: 6 }}>Bill of materials</h3>
-                    <table className="table">
-                      <thead><tr><th>Material</th><th>Qty</th><th>Est.</th></tr></thead>
-                      <tbody>{c.materials.map((m) => <tr key={m.id}><td>{m.name}{m.localNote && <div className="xs muted">{m.localNote}</div>}</td><td>{m.qty}</td><td>{gbp(m.unitCost)}</td></tr>)}</tbody>
-                    </table>
-                    <p className="small" style={{ marginTop: 'var(--s3)' }}><b>Estimated total:</b> {c.materials.length ? `about ${gbp(total)}` : 'To be confirmed'} · <Link to="/resources?type=supplier">Local availability</Link></p>
-                  </div>
+              <div className="grid-2">
+                <div className="stack">
+                  <h2>At a glance</h2>
+                  <dl className="kv">
+                    <dt>Goal</dt><dd>“{c.goal}”</dd>
+                    <dt>Started from</dt><dd>{res.origin}{res.id === 'r-1' && <> · <Link to="/community/p-1">Maya’s shared goal</Link> <span className="xs muted">(shared with her consent)</span></>}</dd>
+                    <dt>Personalise</dt><dd>{c.preferences}</dd>
+                  </dl>
+                  <p className="small muted" style={{ margin: 0 }}>Design files and step-by-step making are under <button className="tk-linkbtn" onClick={() => openTab('making')}>Making</button>. Requests and nearby makers are under <button className="tk-linkbtn" onClick={() => openTab('adapt')}>Adapt</button>.</p>
                 </div>
-                <p className="xs muted" style={{ marginTop: 'var(--s3)' }}>Open licence — proposed ({res.licence}). Final terms accompany the published package.</p>
+                <div className="card flat">
+                  <span className="kicker">Cost</span>
+                  <h3 style={{ marginTop: 6 }}>Materials estimate</h3>
+                  {c.materials.length === 0 ? <p className="small muted">No materials listed in this record.</p> : (
+                    <table className="table tk-cost">
+                      <thead><tr><th>Material</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+                      <tbody>{c.materials.map((m) => { const line = lineCost(m); const unit = unitOf(m.qty); return (
+                        <tr key={m.id}><td>{m.name}{m.localNote && <div className="xs muted">{m.localNote}</div>}</td><td>{m.qty}</td><td><b>{line === null ? 'Unknown' : gbp(line)}</b><div className="xs muted">{gbp(m.unitCost)} per {unit || 'item'}</div></td></tr>
+                      ); })}</tbody>
+                      <tfoot><tr><th colSpan={2}>Estimated materials total</th><td><b>{gbp(est.total)}</b>{est.unknown.length > 0 && <div className="xs">+ {est.unknown.length} item{est.unknown.length === 1 ? '' : 's'} with unknown quantity</div>}</td></tr></tfoot>
+                    </table>
+                  )}
+                  <p className="xs muted" style={{ marginTop: 'var(--s3)' }}>Materials only. Printing time, postage and a maker’s fee are not included. <Link to="/resources?type=supplier">Local availability</Link></p>
+                </div>
               </div>
             )}
             {tab === 'making' && (
               <div className="stack" style={{ maxWidth: 760 }}>
-                <h2>Accessible making guide</h2>
-                <p className="muted">Plain-language steps. Every image has a text description, so the guide also works as text only.</p>
-                {c.steps.length === 0 && <Notice kind="info" title="No step-by-step guide in this record yet">Ask the authors under Adapt, or look at the related resources further down this page.</Notice>}
+                <h2>How it’s made</h2>
+                <p className="muted">For you or a maker. Plain-language steps; every image has a text description, so the guide also works as text only.</p>
+                <div className="card flat" id="package">
+                  <span className="kicker">Design files</span>
+                  <h3 style={{ marginTop: 6 }}>Files for a maker</h3>
+                  <p className="small muted">Prototype package. These are named placeholders: no real or clinical design files are included.</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="stack-sm">
+                    {c.files.map((f) => <li key={f.id} className="file-row"><span><Icon name="file" size={16} /> {f.name} <span className="xs muted">· {f.kind} · {f.version}</span></span><span className="tag">Demo file · unavailable</span></li>)}
+                    {c.files.length === 0 && <li className="small muted">No files in this record.</li>}
+                  </ul>
+                </div>
+                {c.steps.length === 0 && <Notice kind="info" title="No step-by-step guide in this record yet">Ask the design team under Adapt, or look at the related resources further down this page.</Notice>}
                 <ol style={{ listStyle: 'none', padding: 0 }} className="stack">
                   {c.steps.map((s, i) => (
                     <li key={s.id} className="card flat listing">
@@ -192,23 +217,33 @@ export default function ToolkitDetail() {
             {tab === 'adapt' && (
               <div className="grid-2">
                 <div>
-                  <h2>What you can personalise</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p>
-                  {myRequests.length > 0 && (
-                    <div className="stack-sm" style={{ marginTop: 'var(--s5)' }}>
-                      <h3 style={{ margin: 0 }}>Your adaptation {myRequests.length === 1 ? 'request' : 'requests'}</h3>
-                      {myRequests.map((f) => (
-                        <Notice key={f.id} kind={f.status === 'new' ? 'info' : 'ok'} title={sentStatusLabel[f.status]}>
-                          <p style={{ margin: '4px 0' }}>“{f.body}”</p>
-                          <p className="xs muted">{relDate(f.createdAt)} · You decide what to share and who to work with.</p>
-                        </Notice>
-                      ))}
+                  <h2>Make it work for you</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p>
+                  <div className="stack-sm" style={{ marginTop: 'var(--s5)' }}>
+                    <h3 id="my-requests" tabIndex={-1} style={{ margin: 0 }}>Your private {myRequests.length === 1 ? 'request' : 'requests'}</h3>
+                    {myRequests.length === 0 && <p className="small muted" style={{ margin: 0 }}>None yet. A request goes only to the design team ({designTeam(res)}).</p>}
+                    {myRequests.map((f) => (
+                      <Notice key={f.id} kind={f.status === 'new' ? 'info' : 'ok'} title={sentStatusLabel[f.status]}>
+                        <p style={{ margin: '4px 0' }}>“{f.body}”</p>
+                        <p className="xs muted">{relDate(f.createdAt)} · Seen only by {designTeam(res)} · demo storage in this browser.</p>
+                      </Notice>
+                    ))}
+                  </div>
+                </div>
+                <div className="stack" style={{ alignSelf: 'start' }}>
+                  {preview ? <Notice kind="info" title="Requests are off in a draft preview">They always refer to the public record.</Notice> : (
+                    <div className="row">
+                      <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Ask the design team for a change'}</button>
+                      <Link className="btn btn-secondary" to={localMakerLink(c, res)}>Find someone nearby{skill ? ` for ${skill}` : ''}</Link>
                     </div>
                   )}
-                </div>
-                <div className="row" style={{ alignSelf: 'start' }}>
-                  <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
-                  <Link className="btn btn-secondary" to={localMakerLink(c)}>Find a local maker{skill ? ` for ${skill}` : ''}</Link>
-                  <Link className="btn btn-secondary" to="/toolkit/r-4">Use the open adaptation template</Link>
+                  {res.id !== 'r-4' && (
+                    <div className="card flat">
+                      <span className="kicker">Separate worksheet · Toolkit 004</span>
+                      <h3 style={{ margin: '6px 0 4px' }}>Plan your request first (optional)</h3>
+                      <p className="small muted" style={{ margin: '0 0 var(--s3)' }}>The open adaptation template helps you write down your goal before asking. It is its own record: its “Reviewed” status covers the worksheet only, not this design.</p>
+                      <Link className="btn btn-secondary btn-sm" to="/toolkit/r-4">Open the worksheet</Link>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -250,10 +285,10 @@ export default function ToolkitDetail() {
         {teasers && (
         <section className="grid-2 section">
           <div>
-            <h2>Make it work for you</h2>
-            <p className="muted">Describe how you draw, what feels difficult and what you want to keep doing. You decide what to share and who to work with.</p>
-            {myRequests.length > 0 && <p className="small bold" role="status"><Icon name="check" size={16} /> {sentStatusLabel[myRequests[0].status]}. <button className="tk-linkbtn" onClick={() => openTab('adapt')}>See your {myRequests.length === 1 ? 'request' : `${myRequests.length} requests`} under Adapt</button></p>}
-            <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
+            <h2>Share what worked</h2>
+            <p className="muted">Tried it? A short public note helps the next person decide. Your private request notes are never copied into a post.</p>
+            <p className="small"><b>Who sees it:</b> everyone in the community, under your display name. You choose the wording before posting.</p>
+            <Link className="btn btn-secondary" to={`/community/new?type=experience`}>Share what worked</Link>
           </div>
           <div>
             <h2>Version history</h2>
@@ -269,6 +304,8 @@ export default function ToolkitDetail() {
           </div>
         </section>
         )}
+
+        {res.id === 'r-1' && !preview && <ToolkitStory />}
 
         {related.length > 0 && (
           <section style={teasers ? undefined : { paddingTop: 'var(--s7)' }}>
@@ -286,7 +323,7 @@ export default function ToolkitDetail() {
           </section>
         )}
       </div>
-      <ResourceFeedbackDialog res={res} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
+      <ResourceFeedbackDialog res={res} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} onSent={dlg === 'adaptation-request' ? () => openTab('adapt', '#my-requests') : undefined} />
       <BodyDialog open={!!zoomed} onClose={() => setZoom(null)} title={zoomed ? `Step ${zoom! + 1} of ${c.steps.length}: ${zoomed.title}` : 'Step'} wide>
         {zoomed && (
           <div className="stack">

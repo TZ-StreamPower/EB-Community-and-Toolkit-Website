@@ -243,7 +243,7 @@ export const resources: Resource[] = [
       preferences: 'Plain text, large print or illustrated steps.',
       files: [{ id: 'df-7', name: 'making-guide-accessible.txt', kind: 'PDF', version: 'v0.1', source: 'Project team' }, { id: 'df-6', name: 'making-guide-illustrated.pdf', kind: 'PDF', version: 'v0.1', source: 'Project team' }], reviewNote: 'Example guide. Follows the review status of Toolkit 001.',
       changeSummary: 'Example guide written alongside Toolkit 001.' },
-    history: [{ version: 'v0.1', date: '2026-11-28', summary: 'Example guide', reason: 'Written alongside Toolkit 001' }], feedback: [], related: ['r-1'],
+    history: [{ version: 'v0.1', date: '2026-11-28', summary: 'Example guide', reason: 'Written alongside Toolkit 001' }], feedback: [], related: ['r-1'], guideFor: 'r-1',
   },
 ];
 
