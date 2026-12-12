@@ -1,8 +1,11 @@
-import { useState } from 'react';
-import type { Scene } from '../data/illustrations';
-import type { Resource, ReviewState } from '../data/types';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
+import { sceneUrl, type Scene } from '../data/illustrations';
+import { toolkitNo } from '../data/labels';
+import type { Material, Resource, ReviewState } from '../data/types';
 import { useDemo } from '../store/demo';
-import { Dialog, Notice, VoiceButton } from './ui';
+import { Dialog, Icon, Notice, Placeholder, VoiceButton } from './ui';
 
 // Picture for a toolkit record. Seeded records are mapped one by one so each picture matches
 // its content; a record documented during the demo gets the shared sketching scene. Matching
@@ -33,6 +36,60 @@ export const includesFor = (r: Resource) => r.type === 'solution' ? 'design sour
   : r.type === 'guide' ? 'accessible text · illustrated PDF'
   : r.type === 'template' ? 'goals worksheet · fit checklist · feedback record'
   : 'design source · sizing notes';
+
+// Same estimate as on Toolkit Detail and Manage: unit cost times the leading number of the quantity.
+export const materialsTotal = (materials: Material[]) => materials.reduce((sum, m) => sum + m.unitCost * (parseFloat(m.qty) || 1), 0);
+
+/** Side drawer listing the toolkit records the user saved. The list lives in the store, so it survives a refresh.
+    Rendered into <body> so it sits above the sticky site header (page content has its own stacking layer). */
+export function SavedResourcesDrawer({ open, onClose, onShowOnlySaved }: { open: boolean; onClose: () => void; onShowOnlySaved?: () => void }) {
+  const resources = useDemo((s) => s.resources);
+  const savedIds = useDemo((s) => s.savedResourceIds);
+  const toggle = useDemo((s) => s.toggleSaveResource);
+  const ref = useRef<HTMLElement>(null);
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; });
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>('button')?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); };
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); previous?.focus(); };
+  }, [open]);
+  if (!open) return null;
+  const saved = savedIds.map((id) => resources.find((r) => r.id === id && r.public)).filter((r): r is Resource => !!r);
+  return createPortal(
+    <>
+      <div className="dialog-backdrop" onClick={onClose} />
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Saved resources" ref={ref}>
+        <div className="row between" style={{ marginBottom: 'var(--s5)' }}>
+          <h3 style={{ margin: 0 }}>Saved resources ({saved.length})</h3>
+          <button className="icon-btn" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
+        </div>
+        {saved.length === 0 ? <p className="muted">Nothing saved yet. Choose Save on a resource to keep it here.</p> : (
+          <ul className="tk-saved">
+            {saved.map((r) => (
+              <li key={r.id}>
+                <div className="thumb"><Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} src={sceneUrl(resourceScene(r))} /></div>
+                <div style={{ minWidth: 0 }}>
+                  <Link className="bold" to={`/toolkit/${r.id}`} onClick={onClose}>{r.title}</Link>
+                  <p className="xs muted" style={{ margin: '2px 0 4px' }}>{toolkitNo(r.id)} · {r.public!.version} · {toolkitReview[r.public!.review]}</p>
+                  <button className="btn btn-quiet btn-sm" onClick={() => { toggle(r.id); ref.current?.querySelector<HTMLElement>('button')?.focus(); }}>Remove<span className="visually-hidden"> {r.title} from saved</span></button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="stack-sm">
+          {saved.length > 0 && onShowOnlySaved && <button className="btn btn-secondary btn-block" onClick={() => { onShowOnlySaved(); onClose(); }}>Show only saved in the library</button>}
+          <Notice kind="proto">Saved in this browser only. Reset demo clears the list.</Notice>
+        </div>
+      </aside>
+    </>,
+    document.body,
+  );
+}
 
 export function ResourceFeedbackDialog({ res, kind, open, onClose }: { res: Resource; kind: 'feedback' | 'adaptation-request'; open: boolean; onClose: () => void }) {
   const { submitResourceFeedback, toast } = useDemo();
