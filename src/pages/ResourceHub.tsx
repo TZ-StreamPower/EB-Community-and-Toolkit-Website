@@ -1,28 +1,76 @@
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { sceneAlt } from '../components/toolkit';
 import { Icon, Notice, Placeholder, ProtoTag } from '../components/ui';
 import { hubTypeLabel } from '../data/labels';
 import { hub } from '../data/seed';
-import type { HubType } from '../data/types';
+import type { HubEntry, HubType } from '../data/types';
 import { sceneUrl, type Scene } from '../data/illustrations';
 
 const types: (HubType | 'all')[] = ['all', 'maker', 'organisation', 'supplier', 'professional'];
 const singular: Record<HubType, string> = { maker: 'Local maker', organisation: 'EB organisation', supplier: 'Material supplier', professional: 'Professional support' };
+const profileWord: Record<HubType, string> = { maker: 'maker profile', organisation: 'organisation profile', supplier: 'supplier details', professional: 'service details' };
 const countries = [...new Set(hub.map((h) => h.country))];
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+// Pictures follow the shared plan: makers ramp-entrance, organisations sofa-chat, suppliers share-kit, professional
+// support codesign-video-call. A listing keeps the same picture wherever it appears and whatever the filter is.
+const sceneByType: Record<HubType, Scene> = { maker: 'ramp', organisation: 'sofaChat', supplier: 'kit', professional: 'videoCall' };
+const sceneByListing: Partial<Record<string, Scene>> = { 'h-2': 'rampAlt', 'h-6': 'sofaChatAlt' };
+const sceneOf = (h: HubEntry): Scene => sceneByListing[h.id] ?? sceneByType[h.type];
+// The details panel shows the step-free access picture only for a listing that says it has step-free entry.
+const stepFree = (h: HubEntry) => h.access.some((a) => /step-free/i.test(a));
+
+interface Search { type: HubType | 'all'; country: string; q: string }
+const matches = (h: HubEntry, f: Search) => {
+  const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const text = `${h.name} ${h.skills.join(' ')} ${h.scope} ${h.region} ${singular[h.type]}`.toLowerCase();
+  return (f.type === 'all' || h.type === f.type) && (!f.country || h.country === f.country) && words.every((w) => text.includes(w));
+};
 
 export default function ResourceHub() {
   const [params, setParams] = useSearchParams();
-  const type = (params.get('type') as HubType | null) ?? 'all';
-  // A link from another page can carry a search and a country (for example "Find a local maker" on a toolkit).
-  const [country, setCountry] = useState(params.get('country') ?? '');
-  const [q, setQ] = useState(params.get('q') ?? '');
-  const [applied, setApplied] = useState({ country: params.get('country') ?? '', q: params.get('q') ?? '' });
-  const list = useMemo(() => hub
-    .filter((h) => type === 'all' || h.type === type)
-    .filter((h) => !applied.country || h.country === applied.country)
-    .filter((h) => !applied.q || `${h.name} ${h.skills.join(' ')} ${h.scope}`.toLowerCase().includes(applied.q.toLowerCase())), [type, applied]);
+  // The address holds the search (type, country, text), so a link from another page, such as "Find a local maker"
+  // on a toolkit record, opens exactly that view, and the Back button returns to the previous search.
+  const rawType = params.get('type') as HubType | null;
+  const type: HubType | 'all' = rawType && types.includes(rawType) ? rawType : 'all';
+  const appliedCountry = params.get('country') ?? '';
+  const appliedQ = params.get('q') ?? '';
+  const applied = useMemo<Search>(() => ({ type, country: appliedCountry, q: appliedQ }), [type, appliedCountry, appliedQ]);
+  // The two form fields are a draft of the next search. They follow the address when it changes.
+  const [country, setCountry] = useState(appliedCountry);
+  const [q, setQ] = useState(appliedQ);
+  useEffect(() => { setCountry(appliedCountry); setQ(appliedQ); }, [appliedCountry, appliedQ]);
+  const go = (next: Partial<Search>) => {
+    const v = { ...applied, ...next };
+    const out: Record<string, string> = {};
+    if (v.type !== 'all') out.type = v.type;
+    if (v.country) out.country = v.country;
+    if (v.q.trim()) out.q = v.q.trim();
+    setParams(out);
+  };
+  const count = (next: Partial<Search>) => hub.filter((h) => matches(h, { ...applied, ...next })).length;
+
+  const list = useMemo(() => hub.filter((h) => matches(h, applied)), [applied]);
   const [selId, setSelId] = useState<string | null>(null);
   const sel = list.find((h) => h.id === selId) ?? list[0];
+  const rail = useRef<HTMLElement>(null);
+  const results = useRef<HTMLHeadingElement>(null);
+  const select = (h: HubEntry) => {
+    setSelId(h.id);
+    // On a narrow screen the details sit below the list: bring them into view.
+    requestAnimationFrame(() => {
+      const el = rail.current;
+      if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ block: 'start' });
+    });
+  };
+  const showProfessional = () => {
+    go({ type: 'professional', q: '' });
+    requestAnimationFrame(() => { results.current?.scrollIntoView({ block: 'center' }); results.current?.focus({ preventScroll: true }); });
+  };
+
+  const filterWords = [type === 'all' ? '' : hubTypeLabel[type], appliedCountry, appliedQ ? `“${appliedQ}”` : ''].filter(Boolean);
+  const railScene: Scene | undefined = sel && (stepFree(sel) ? 'rampAlt' : sceneOf(sel));
 
   return (
     <div className="container">
@@ -30,43 +78,78 @@ export default function ResourceHub() {
         <h1>Global knowledge, local support.</h1>
         <p className="lede">Find people, organisations and practical resources close to you.</p>
       </header>
-      <form className="card flat" style={{ background: 'var(--grad-shore)' }} onSubmit={(e) => { e.preventDefault(); setApplied({ country, q }); }}>
-        <div className="grid-3" style={{ gridTemplateColumns: '1fr 1.5fr auto', alignItems: 'end', gap: 'var(--s4)' }}>
+      <form className="card flat" style={{ background: 'var(--grad-shore)' }} onSubmit={(e) => { e.preventDefault(); go({ country, q }); }}>
+        <div className="grid-3 tk-hub-search">
           <div className="field"><label htmlFor="country">Country or region</label>
-            <select id="country" className="input" value={country} onChange={(e) => setCountry(e.target.value)}><option value="">Choose country or region</option>{countries.map((c) => <option key={c}>{c}</option>)}</select></div>
+            <select id="country" className="input" value={country} onChange={(e) => setCountry(e.target.value)}><option value="">All countries and regions</option>{countries.map((c) => <option key={c}>{c}</option>)}</select></div>
           <div className="field"><label htmlFor="what">What support are you looking for?</label><input id="what" className="input" placeholder="Skills, organisation or material" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <button className="btn btn-primary" type="submit"><Icon name="search" size={16} /> Find support</button>
         </div>
       </form>
-      <div className="chips" style={{ margin: 'var(--s5) 0' }}>
-        {types.map((t) => <button key={t} className="chip" aria-pressed={type === t} onClick={() => setParams(t === 'all' ? {} : { type: t })}>{t === 'all' ? 'All resources' : hubTypeLabel[t]}</button>)}
+      <div className="chips" style={{ margin: 'var(--s5) 0' }} role="group" aria-label="Type of support">
+        {types.map((t) => <button key={t} className="chip" aria-pressed={type === t} onClick={() => go({ type: t })}>{t === 'all' ? 'All resources' : hubTypeLabel[t]}</button>)}
       </div>
-      {type === 'professional' && <div style={{ marginBottom: 'var(--s4)' }}><Notice kind="safety" title="Medical questions">Contact your local EB specialist or healthcare service for medical advice. These listings are placeholders.</Notice></div>}
-      <div className="section-head"><h2>Support near you</h2><ProtoTag>Example listings</ProtoTag></div>
-      <div className="with-rail" style={{ gridTemplateColumns: 'minmax(0,1fr) 380px' }}>
+      {/* Always in the page, so the notice is announced when it appears. It does not depend on the results:
+          it is shown for "Professional support" whatever the country, the search or the number of listings. */}
+      <div aria-live="polite">
+        {type === 'professional' && (
+          <div style={{ marginBottom: 'var(--s4)' }}>
+            <Notice kind="safety" title="Medical questions go to your own care team">
+              Contact your local EB specialist or healthcare service for medical advice. This directory cannot give it, and the listings here are placeholders, not real services.
+            </Notice>
+          </div>
+        )}
+      </div>
+      <div className="section-head"><h2 id="hub-results" tabIndex={-1} ref={results}>Support near you</h2><ProtoTag>Example listings</ProtoTag></div>
+      <p className="small muted" role="status" style={{ margin: '0 0 var(--s4)' }}>
+        {plural(list.length, 'listing')}{filterWords.length > 0 ? ` for ${filterWords.join(' · ')}` : ' in all countries'}.
+        {filterWords.length > 0 && <> <button className="tk-linkbtn" onClick={() => setParams({})}>Clear the search</button></>}
+      </p>
+      <div className="with-rail tk-hub-layout">
         <div className="stack">
           {list.map((h, i) => (
             <article key={h.id} className={`card flat listing ${sel?.id === h.id ? 'selected' : ''}`}>
-              <Placeholder label={h.name} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(({ maker: i % 2 ? 'rampAlt' : 'ramp', organisation: 'sofaChat', supplier: 'kit', professional: 'videoCall' } as Record<string, Scene>)[h.type] ?? 'ramp')} />
+              <Placeholder label={sceneAlt[sceneOf(h)] ?? h.name} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(sceneOf(h))} />
               <div>
                 <span className="kicker">{singular[h.type]} · Example listing</span>
                 <h3 style={{ margin: '4px 0' }}>{h.name}</h3>
                 <p className="small muted" style={{ margin: 0 }}>{h.scope}</p>
                 <p className="xs" style={{ margin: '6px 0' }}>{h.region}, {h.country} · {h.skills.join(', ')}</p>
-                <button className="btn btn-secondary btn-sm" onClick={() => setSelId(h.id)} aria-pressed={sel?.id === h.id}>View {h.type === 'maker' ? 'maker profile' : h.type === 'supplier' ? 'supplier details' : 'organisation profile'}</button>
+                {h.type === 'professional' && <p className="xs bold tk-hub-safety"><Icon name="alert" size={14} /> Not medical advice. Ask your own care team first.</p>}
+                <button className="btn btn-secondary btn-sm" onClick={() => select(h)} aria-pressed={sel?.id === h.id}>View {profileWord[h.type]}<span className="visually-hidden"> of {h.name}</span></button>
               </div>
             </article>
           ))}
-          {list.length === 0 && <div className="empty">No listings match. Try another country or type.</div>}
+          {list.length === 0 && (
+            <div className="empty tk-empty">
+              <h3>No {type === 'all' ? 'listings' : hubTypeLabel[type].toLowerCase().replace('eb ', 'EB ')}{appliedCountry ? ` in ${appliedCountry}` : ''}{appliedQ ? ` for “${appliedQ}”` : ''} yet</h3>
+              <p>These are example listings, so many places are still empty. Widen the search, or ask the community who they work with.</p>
+              {/* Only ways out that lead somewhere: each button says how many listings it shows. */}
+              <div className="row">
+                {appliedCountry && count({ country: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ country: '' })}>All countries ({count({ country: '' })})</button>}
+                {appliedQ && count({ q: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ q: '' })}>Without “{appliedQ}” ({count({ q: '' })})</button>}
+                {type !== 'all' && count({ type: 'all' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ type: 'all' })}>All resource types ({count({ type: 'all' })})</button>}
+                {filterWords.length > 1 && <button className="btn btn-secondary" onClick={() => setParams({})}>Clear the whole search ({hub.length})</button>}
+                <Link className="btn btn-primary" to="/community">Ask the community</Link>
+              </div>
+            </div>
+          )}
         </div>
-        {sel && (
-          <aside className="panel sticky stack" aria-label="Listing details">
-            <Placeholder label={`Step-free access preview for ${sel.name}`} src={sceneUrl('rampAlt')} ratio="16 / 9" />
-            <div><h3 style={{ margin: 0 }}>{sel.name}</h3><p className="xs muted">{singular[sel.type]} · Example listing</p></div>
-            <dl className="kv"><dt>Skills</dt><dd>{sel.skills.join(', ')}</dd><dt>Area</dt><dd>{sel.region}, {sel.country}</dd><dt>Contact</dt><dd>{sel.contact}</dd><dt>Access</dt><dd>{sel.access.join(' · ')}</dd></dl>
-            <Notice kind="proto">Fictional listing. Contact details are placeholders and do not reach anyone.</Notice>
-          </aside>
-        )}
+        <aside className="panel sticky stack" aria-label="Listing details" ref={rail}>
+          {sel && railScene ? (
+            <>
+              <Placeholder label={stepFree(sel) ? 'Illustration of step-free entry: a wheelchair user on a ramp beside the building.' : sceneAlt[railScene] ?? sel.name} src={sceneUrl(railScene)} ratio="16 / 9" />
+              {stepFree(sel) && <p className="xs muted" style={{ margin: 0 }}>Access preview: step-free entry. An illustration, not a photo of the place.</p>}
+              <div><h3 style={{ margin: 0 }}>{sel.name}</h3><p className="xs muted">{singular[sel.type]} · Example listing</p></div>
+              <p className="visually-hidden" role="status">Details shown for {sel.name}.</p>
+              <dl className="kv"><dt>Skills</dt><dd>{sel.skills.join(', ')}</dd><dt>Area</dt><dd>{sel.region}, {sel.country}</dd><dt>Contact</dt><dd>{sel.contact}</dd><dt>Access</dt><dd>{sel.access.join(' · ')}</dd></dl>
+              {sel.type === 'professional' && <Notice kind="safety" title="Not medical advice">Talk to your own care team before you act on anything in this directory.</Notice>}
+              <Notice kind="proto">Fictional listing. Contact details are placeholders and do not reach anyone.</Notice>
+            </>
+          ) : (
+            <div><h3 style={{ margin: 0 }}>Nothing is selected</h3><p className="small muted" style={{ margin: '4px 0 0' }}>When listings are shown, choose one to see its skills, area, contact route and access details here.</p></div>
+          )}
+        </aside>
       </div>
       <section className="band-deep" style={{ marginTop: 'var(--s7)' }}>
         <div className="row between">
@@ -74,7 +157,7 @@ export default function ResourceHub() {
             <h2>Looking for professional support?</h2>
             <p className="muted" style={{ margin: 0 }}>Contact your local EB specialist or appropriate healthcare service for medical advice. This directory helps you find a suitable route to support.</p>
           </div>
-          <button className="btn btn-secondary" onClick={() => setParams({ type: 'professional' })}>Explore specialist services</button>
+          <button className="btn btn-secondary" onClick={showProfessional}>Explore specialist services</button>
         </div>
       </section>
     </div>

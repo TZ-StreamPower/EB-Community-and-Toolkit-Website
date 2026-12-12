@@ -21,6 +21,10 @@ export const sceneAlt: Partial<Record<Scene, string>> = {
   sketch: 'Several hands, one bandaged, drawing a tool concept together on a sheet of paper.',
   sketchAlt: 'Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept.',
   videoCall: 'Three people at a table with design sketches, on a video call with a healthcare professional.',
+  ramp: 'A wheelchair user going up a ramp to the open door of a community workshop.',
+  rampAlt: 'A wheelchair user on a ramp beside a building with large workshop windows.',
+  sofaChat: 'Three people talking on a sofa. One has a bandaged arm and holds a mug.',
+  sofaChatAlt: 'Three people laughing together on a sofa. One has a bandaged arm and holds a mug.',
 };
 
 // Toolkit-specific wording for review states. Always shown as text, never colour alone.
