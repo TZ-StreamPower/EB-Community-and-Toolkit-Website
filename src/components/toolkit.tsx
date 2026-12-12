@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { sceneUrl, type Scene } from '../data/illustrations';
 import { toolkitNo } from '../data/labels';
 import type { MakingStep, Material, Resource, ResourceContent, ResourceFeedback, ReviewState } from '../data/types';
-import { useDemo } from '../store/demo';
+import { memberById, useDemo } from '../store/demo';
+import { resources as seedResources } from '../data/seed';
 import { Dialog, gbp, Icon, Notice, Placeholder, VoiceButton } from './ui';
 
 // Picture for a toolkit record. Seeded records are mapped one by one so each picture matches
@@ -60,10 +61,38 @@ export const feedbackStatusLabel: Record<ResourceFeedback['status'], string> = {
 // The making skill a record needs, read from its design files, so "Find a local maker" can carry it to the Resource Hub.
 export const makingSkill = (c: ResourceContent) =>
   c.files.some((f) => f.kind === 'STL') ? '3D printing' : c.files.some((f) => /\.svg$/i.test(f.name)) ? 'laser cutting' : undefined;
-export const localMakerLink = (c: ResourceContent) => {
+/** Link to the directory that keeps the design attached: public record id and version travel with the skill.
+    Only public ids and versions go in the address, never anything the person typed. */
+export const localMakerLink = (c: ResourceContent, from?: Pick<Resource, 'id'>) => {
+  const p = new URLSearchParams({ type: 'maker' });
   const skill = makingSkill(c);
-  return `/resources?type=maker${skill ? `&q=${encodeURIComponent(skill)}` : ''}`;
+  if (skill) p.set('q', skill);
+  if (from) { p.set('for', from.id); p.set('v', c.version); }
+  return `/resources?${p.toString()}`;
 };
+
+/** The solution a guide or worksheet belongs to. Falls back to the seed so a browser holding older demo data still links 005 to 001. */
+export const guideParentId = (r: Resource) => r.guideFor ?? seedResources.find((x) => x.id === r.id)?.guideFor;
+export const guidesOf = (all: Resource[], id: string) => all.filter((r) => r.public && guideParentId(r) === id);
+
+/** Cost of one material line: unit rate times the leading number of the quantity ("15 g" → 15, "0.5 m" → 0.5, "1/2 sheet" → 0.5).
+    A quantity with no number ("some", "to check") gives null, so the total can say that part is unknown instead of guessing 1. */
+export const lineCost = (m: Material): number | null => {
+  const q = m.qty.trim();
+  const frac = q.match(/^(\d+)\s*\/\s*(\d+)/);
+  const n = frac ? Number(frac[1]) / Number(frac[2]) : parseFloat(q);
+  return Number.isFinite(n) && n >= 0 ? m.unitCost * n : null;
+};
+export const materialsEstimate = (materials: Material[]) => {
+  const known = materials.map(lineCost);
+  return { total: known.reduce<number>((sum, x) => sum + (x ?? 0), 0), unknown: materials.filter((_, i) => known[i] === null) };
+};
+
+/** Skin-contact or other risks that still wait for a professional. Shown next to the first decision, not only under Making. */
+export const pendingReview = (c: ResourceContent) => c.risks.filter((r) => r.status === 'needs-professional');
+
+/** Who a private change request reaches. Read from the record's authors, so the dialog never promises a wider audience. */
+export const designTeam = (r: Resource) => r.authors.map((a) => memberById(a)?.name.replace(' (Maker)', '')).filter(Boolean).join(' and ');
 
 /** The shared Dialog, rendered into <body> so the sticky site header cannot cover its top edge.
     Dialog runs its focus step again whenever `onClose` is a new function, which is on every re-render of the page
@@ -171,30 +200,91 @@ export function SavedResourcesDrawer({ open, onClose, onShowOnlySaved }: { open:
   );
 }
 
-export function ResourceFeedbackDialog({ res, kind, open, onClose }: { res: Resource; kind: 'feedback' | 'adaptation-request'; open: boolean; onClose: () => void }) {
+/** Feedback is public on the record. A change request is private to the design team. The dialog says which before anything is sent,
+    shows the status of an earlier request first, and creates nothing when it is closed. */
+export function ResourceFeedbackDialog({ res, kind, open, onClose, onSent }: { res: Resource; kind: 'feedback' | 'adaptation-request'; open: boolean; onClose: () => void; onSent?: () => void }) {
   const { submitResourceFeedback, toast } = useDemo();
   const [text, setText] = useState('');
   const adapt = kind === 'adaptation-request';
+  const earlier = res.feedback.find((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
+  const team = designTeam(res);
+  const close = () => { setText(''); onClose(); };
   return (
-    <BodyDialog open={open} onClose={onClose} title={adapt ? 'Request a personalised adaptation' : 'Give feedback on this resource'}>
+    <BodyDialog open={open} onClose={close} title={adapt ? 'Ask the design team for a change' : 'Give public feedback on this resource'}>
       <form className="stack" onSubmit={(e) => {
         e.preventDefault();
         if (!text.trim()) return;
         submitResourceFeedback(res.id, CURRENT_USER_NAME, text.trim(), kind);
-        toast(adapt ? 'Request sent to the authors (simulated). You decide what to share and who to work with.' : 'Thanks. Your feedback is recorded for the next version.');
-        setText(''); onClose();
+        toast(adapt ? `Request saved for ${team} (demo). Its status is under Adapt.` : 'Thanks. Your feedback is listed on this record for the next version.');
+        setText(''); onClose(); onSent?.();
       }}>
-        <p className="small muted" style={{ margin: 0 }}>{adapt
-          ? 'Describe how you draw, what feels difficult and what you want to keep doing. You decide what to share and who to work with.'
-          : 'What worked, what did not, and what would you change? Feedback goes to the authors and can shape the next version.'}</p>
-        <label className="visually-hidden" htmlFor="rfb">Your message</label>
-        <textarea id="rfb" className="input" value={text} onChange={(e) => setText(e.target.value)} />
+        {adapt && earlier && (
+          <Notice kind="info" title={`You already asked: ${sentStatusLabel[earlier.status]}`}>
+            <p style={{ margin: '4px 0 0' }}>“{earlier.body}”</p>
+          </Notice>
+        )}
+        <dl className="kv tk-audience">
+          <dt>For</dt><dd>{res.title} · {toolkitNo(res.id)} · {res.public?.version ?? 'no public version'}</dd>
+          <dt>Who sees it</dt><dd>{adapt ? `Only the design team: ${team}. Not posted in the community.` : 'Anyone who opens this record. The authors use it for the next version.'}</dd>
+        </dl>
+        <label htmlFor="rfb" className="bold small">{adapt ? 'What would you like changed?' : 'Your feedback'}</label>
+        <p id="rfb-hint" className="xs muted" style={{ margin: '-8px 0 0' }}>{adapt
+          ? 'For example: how you draw, what feels difficult and what you want to keep doing. Share only what you are comfortable with.'
+          : 'What worked, what did not, and what would you change? Leave out anything private.'}</p>
+        <textarea id="rfb" aria-describedby="rfb-hint" className="input" value={text} onChange={(e) => setText(e.target.value)} />
         <div className="row between">
           <VoiceButton onText={(t) => setText((v) => `${v} ${t}`.trim())} />
-          <button className="btn btn-primary" type="submit">{adapt ? 'Send request' : 'Send feedback'}</button>
+          <span className="row">
+            <button className="btn btn-quiet" type="button" onClick={close}>Cancel</button>
+            <button className="btn btn-primary" type="submit">{adapt ? (earlier ? 'Send another request' : 'Send request') : 'Post feedback'}</button>
+          </span>
         </div>
-        <Notice kind="proto">Simulated. No message leaves this browser.</Notice>
+        <Notice kind="proto">Demo storage. Nothing leaves this browser and nobody is contacted. Cancel creates nothing.</Notice>
       </form>
     </BodyDialog>
+  );
+}
+
+/** "What would you like to do?" — the three routes after the fit check, each with the outcome in one line.
+    Used on the record page and in the library's quick preview, so both promise the same thing. */
+export function DecisionActions({ res, c, onAsk, onMaking, draft, headingLevel = 2 }: { res: Resource; c: ResourceContent; onAsk: () => void; onMaking?: () => void; draft?: boolean; headingLevel?: 2 | 3 }) {
+  const H = `h${headingLevel}` as 'h2' | 'h3';
+  const skill = makingSkill(c);
+  const sent = res.feedback.find((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
+  if (draft) return <Notice kind="info" title="Actions are off in a draft preview">Requests and directory searches always refer to the public record {res.public?.version ?? ''}, so they cannot point at an unpublished version.</Notice>;
+  return (
+    <section className="tk-decide" aria-labelledby={`decide-${res.id}-${headingLevel}`}>
+      <H id={`decide-${res.id}-${headingLevel}`} className="tk-decide-h">What would you like to do?</H>
+      <ul className="tk-decide-list">
+        <li>
+          <button className="tk-decide-btn" onClick={onAsk}>
+            <span className="tk-decide-title"><Icon name="lock" size={18} /> Ask the design team for a change</span>
+            <span className="tk-decide-out">{sent ? `${sentStatusLabel[sent.status]}. See it or add to it.` : `A private request to ${designTeam(res)}. Nothing is posted.`}</span>
+          </button>
+        </li>
+        <li>
+          <Link className="tk-decide-btn" to={localMakerLink(c, res)}>
+            <span className="tk-decide-title"><Icon name="map" size={18} /> Find someone nearby</span>
+            <span className="tk-decide-out">Makers{skill ? ` with ${skill}` : ''} who could help, with this design attached. Browsing contacts no one.</span>
+          </Link>
+        </li>
+        <li>
+          {onMaking
+            ? <button className="tk-decide-btn" onClick={onMaking}><span className="tk-decide-title"><Icon name="tool" size={18} /> See how it’s made</span><span className="tk-decide-out">Files, steps and a materials estimate, for you or a maker.</span></button>
+            : <Link className="tk-decide-btn" to={`/toolkit/${res.id}?tab=making`}><span className="tk-decide-title"><Icon name="tool" size={18} /> See how it’s made</span><span className="tk-decide-out">Files, steps and a materials estimate, for you or a maker.</span></Link>}
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+/** A pending material or skin-contact review, beside the decision. A reviewed worksheet or guide never lends its status to the design. */
+export function PendingReviewNote({ c }: { c: ResourceContent }) {
+  const pending = pendingReview(c);
+  if (!pending.length) return null;
+  return (
+    <Notice kind="safety" title="Still uncertain: material review pending">
+      {pending.map((r) => <span key={r.id}>{r.text}. </span>)}Not reviewed by a professional yet. Check with your own care team before anything touches your skin.
+    </Notice>
   );
 }

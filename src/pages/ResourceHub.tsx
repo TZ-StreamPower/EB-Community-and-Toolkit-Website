@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { sceneAlt } from '../components/toolkit';
+import { toolkitNo } from '../data/labels';
 import { Icon, Notice, Placeholder, ProtoTag } from '../components/ui';
 import { hubTypeLabel } from '../data/labels';
 import { hub } from '../data/seed';
@@ -53,9 +54,17 @@ export default function ResourceHub() {
   const [country, setCountry] = useState(appliedCountry);
   const [q, setQ] = useState(appliedQ);
   useEffect(() => { setCountry(appliedCountry); setQ(appliedQ); }, [appliedCountry, appliedQ]);
+  // A search opened from a toolkit record carries that record (public id and version only). It stays attached while
+  // the region, type or skill change, and it is dropped only with "Search without this design".
+  const resources = useDemo((s) => s.resources);
+  const forId = params.get('for');
+  const forVersion = params.get('v');
+  const design = forId ? resources.find((r) => r.id === forId && r.public) : undefined;
+  const stale = !!design && !!forVersion && forVersion !== design.public!.version;
+  const keepFor = (out: Record<string, string>) => { if (design) { out.for = design.id; out.v = design.public!.version; } return out; };
   const go = (next: Partial<Search>) => {
     const v = { ...applied, ...next };
-    const out: Record<string, string> = {};
+    const out: Record<string, string> = keepFor({});
     if (v.type !== 'all') out.type = v.type;
     if (v.country) out.country = v.country;
     if (v.q.trim()) out.q = v.q.trim();
@@ -78,7 +87,7 @@ export default function ResourceHub() {
   };
   // The clear buttons disappear with the search. Focus moves to the results heading instead of being dropped.
   const clearSearch = () => {
-    setParams({});
+    setParams(keepFor(design ? { type: 'maker' } : {}));
     requestAnimationFrame(() => results.current?.focus({ preventScroll: true }));
   };
   const showProfessional = () => {
@@ -95,6 +104,23 @@ export default function ResourceHub() {
         <h1>Global knowledge, local support.</h1>
         <p className="lede">Find people, organisations and practical resources close to you.</p>
       </header>
+      {forId && (
+        <div className="card flat tk-for" role="region" aria-label="Design this search is for">
+          {design ? (
+            <>
+              <p style={{ margin: 0 }}><b>Finding help for {design.title} · {design.public!.version}</b> <span className="xs muted">({toolkitNo(design.id)}, public record)</span></p>
+              {stale && <p className="small" style={{ margin: 0 }}>The link was for {forVersion}. The current public record is {design.public!.version}, so makers see that one.</p>}
+              <p className="small muted" style={{ margin: 0 }}>Browsing sends nothing and contacts no one. {appliedCountry ? `Showing ${appliedCountry} only.` : 'No region chosen yet, so this list covers all countries. Choose one below to see who is near you.'}</p>
+              <div className="row">
+                <Link className="btn btn-secondary btn-sm" to={`/toolkit/${design.id}?tab=adapt`}><Icon name="back" size={14} /> Back to this design</Link>
+                <button className="btn btn-quiet btn-sm" onClick={() => { const p = new URLSearchParams(params); p.delete('for'); p.delete('v'); setParams(p); }}>Search without this design</button>
+              </div>
+            </>
+          ) : (
+            <p className="small" style={{ margin: 0 }}>The design in this link is not public, so the search is shown without it. <Link to="/toolkit">Find it in the library</Link></p>
+          )}
+        </div>
+      )}
       <form className="card flat" style={{ background: 'var(--grad-shore)' }} onSubmit={(e) => { e.preventDefault(); go({ country, q }); }}>
         <div className="grid-3 tk-hub-search">
           <div className="field"><label htmlFor="country">Country or region</label>
@@ -117,7 +143,7 @@ export default function ResourceHub() {
           </div>
         )}
       </div>
-      <div className="section-head"><h2 id="hub-results" tabIndex={-1} ref={results}>Support near you</h2><ProtoTag>Example listings</ProtoTag></div>
+      <div className="section-head"><h2 id="hub-results" tabIndex={-1} ref={results}>{appliedCountry ? `Support in ${appliedCountry}` : 'Support in all regions'}</h2><ProtoTag>Example listings</ProtoTag></div>
       <p className="small muted" role="status" style={{ margin: '0 0 var(--s4)' }}>
         {plural(list.length, 'listing')}{filterWords.length > 0 ? ` for ${filterWords.join(' · ')}` : ' in all countries'}.
         {filterWords.length > 0 && <> <button className="tk-linkbtn" onClick={clearSearch}>Clear the search</button></>}
@@ -147,7 +173,8 @@ export default function ResourceHub() {
                 {appliedCountry && count({ country: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ country: '' })}>All countries ({count({ country: '' })})</button>}
                 {appliedQ && count({ q: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ q: '' })}>Without “{appliedQ}” ({count({ q: '' })})</button>}
                 {type !== 'all' && count({ type: 'all' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ type: 'all' })}>All resource types ({count({ type: 'all' })})</button>}
-                {filterWords.length > 1 && <button className="btn btn-secondary" onClick={clearSearch}>Clear the whole search ({hub.length})</button>}
+                {filterWords.length > 1 && <button className="btn btn-secondary" onClick={clearSearch}>{design ? `All makers (${count({ type: 'maker', country: '', q: '' })})` : `Clear the whole search (${hub.length})`}</button>}
+                {design && <Link className="btn btn-secondary" to={`/toolkit/${design.id}?tab=adapt`}>Back to this design</Link>}
                 <Link className="btn btn-primary" to="/community">Ask the community</Link>
               </div>
             </div>

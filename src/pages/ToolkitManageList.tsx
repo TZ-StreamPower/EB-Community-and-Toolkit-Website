@@ -46,12 +46,38 @@ export default function ToolkitManageList() {
   return (
     <div className="container">
       <header className="page-head tk-manage-head">
-        <h1>Solutions Library</h1>
+        <h1>Contribute & manage</h1>
         <div className="tk-manage-head-row">
           <ToolkitModeSwitch mode="manage" />
           <p className="small muted">Document, maintain and share the resources people use to adapt and make locally.</p>
         </div>
       </header>
+
+      {/* Three different things people come here to do, each with who will see it. Shown before the maintenance lists. */}
+      <section aria-labelledby="routes-h" className="stack" style={{ marginBottom: 'var(--s7)' }}>
+        <h2 id="routes-h">What would you like to do?</h2>
+        <div className="grid-3">
+          <div className="card flat stack-sm">
+            <span className="kicker">Tried a design?</span>
+            <h3 style={{ margin: 0 }}>Say what worked</h3>
+            <p className="small muted" style={{ margin: 0 }}>Public feedback on an existing record. <b>Who sees it:</b> anyone who opens the record.</p>
+            <Link className="btn btn-secondary btn-sm" to="/toolkit/r-1?tab=history">Give feedback on Toolkit 001</Link>
+          </div>
+          <div className="card flat stack-sm">
+            <span className="kicker">Need it changed for you?</span>
+            <h3 style={{ margin: 0 }}>Ask privately</h3>
+            <p className="small muted" style={{ margin: 0 }}>A private request to a record’s design team. <b>Who sees it:</b> only its authors. Nothing is published.</p>
+            <Link className="btn btn-secondary btn-sm" to="/toolkit/r-1?tab=adapt">Ask the 001 design team</Link>
+          </div>
+          <div className="card flat stack-sm">
+            <span className="kicker">Something new?</span>
+            <h3 style={{ margin: 0 }}>New designs start in Co-create</h3>
+            <p className="small muted" style={{ margin: 0 }}>A project starts from someone’s shared goal. The goal owner approves a concept before anyone documents it here with “Document to Toolkit”.</p>
+            <Link className="btn btn-secondary btn-sm" to="/co-create">Go to Co-create <Icon name="arrow" size={16} /></Link>
+          </div>
+        </div>
+        <p className="xs muted" style={{ margin: 0 }}>Improving a design you co-author? Edit its working draft below. The public version stays as it is until the draft is reviewed and every author agrees to publish.</p>
+      </section>
 
       <section aria-labelledby="mine-h" className="stack">
         <div className="section-head"><h2 id="mine-h">Your records</h2><ProtoTag /></div>
@@ -64,13 +90,6 @@ export default function ToolkitManageList() {
         <div className="tk-manage-list">{[...others].sort(order).map((r) => <Row key={r.id} r={r} />)}</div>
       </section>
 
-      <div className="card flat row between" style={{ marginTop: 'var(--s6)' }}>
-        <div style={{ maxWidth: '62ch' }}>
-          <h3 style={{ margin: 0 }}>Start a new record</h3>
-          <p className="small muted" style={{ margin: '4px 0 0' }}>New records come from a Co-create project: once the goal owner approves a concept, choose “Document to Toolkit” in the workspace.</p>
-        </div>
-        <Link className="btn btn-secondary" to="/co-create">Go to Co-create <Icon name="arrow" size={16} /></Link>
-      </div>
       <div style={{ marginTop: 'var(--s4)' }}><Notice kind="proto">A working draft never replaces the public record until it is reviewed and the authors confirm publication.</Notice></div>
     </div>
   );

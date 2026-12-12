@@ -163,3 +163,74 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-manage-row { display: grid; grid-template-columns: 72px 1fr auto; gap: var(--s4); align-items: center; }
 .tk-manage-row .thumb { width: 72px; }
 @media (max-width: 640px) { .tk-manage-row { grid-template-columns: 1fr; } .tk-manage-row .thumb { display: none; } }
+
+/* ---------- Round 2 (Claude, from docs/peer-review-round-2-toolkit.md) ---------- */
+
+/* Library: four steps before the results, activity chips with counts, title links, guide links, inline preview */
+.tk-how { list-style: none; padding: 0; margin: 0 0 var(--s5); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--fs-sm); }
+.tk-how li { display: inline-flex; align-items: baseline; gap: 6px; }
+.tk-how-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--olive-100); color: var(--olive-800); font-size: var(--fs-xs); font-weight: 700; }
+.tk-chip-n { font-size: var(--fs-xs); opacity: .8; }
+.chip:disabled, .side-list button:disabled { opacity: .55; cursor: not-allowed; }
+.tk-titlelink { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tk-titlelink:hover { color: var(--blue-900); text-decoration-thickness: 2px; }
+.tk-guide-link { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: var(--s2) 0 0; }
+.tk-inline-preview { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--sand-300); }
+html[data-view='simple'] .tk-refine-label { display: none; }
+html[data-view='simple'] .tk-refine-toggle { display: flex; justify-content: space-between; }
+html[data-view='simple'] .tk-refine-panel[data-open='false'] { display: none; }
+
+/* Detail and preview: "What would you like to do?" */
+.tk-decide-h { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-md); margin: 0 0 var(--s3); }
+.tk-decide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+.tk-decide-btn { display: grid; gap: 2px; width: 100%; min-height: var(--target); padding: var(--s3) var(--s4); text-align: left; border: 1.5px solid var(--sand-400); border-radius: var(--radius-sm); background: var(--sand-0); color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.tk-decide-btn:hover { border-color: var(--olive-700); background: var(--olive-50); }
+.tk-decide-title { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 700; }
+.tk-decide-out { font-size: var(--fs-xs); color: var(--ink-muted); }
+.tk-audience { margin: 0; }
+.tk-cost td, .tk-cost th { vertical-align: top; }
+.tk-cost tfoot th { text-align: left; }
+
+/* Resource Hub: the design a search is for */
+.tk-for { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
+.tk-for .row { gap: var(--s3); }
+
+/* Maya's story: layout study after M6 p48 and p34. Text is never clipped: rows are auto, no fixed heights,
+   one column when the story is narrower than 44rem (phones, 200% zoom) and in Simple View. */
+.tk-story { container-type: inline-size; }
+.tk-plate { margin: 0 0 var(--s7); border: 1px solid var(--headline); }
+.tk-plate-fig { margin: 0; min-height: 0; overflow: hidden; }
+.tk-plate-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tk-plate-text { background: var(--story-paper, var(--base-0)); color: var(--ink); padding: var(--s5) var(--s6); }
+.tk-plate-text h3 { margin: 0 0 var(--s3); color: var(--headline); }
+.tk-plate-text p { margin: 0 0 var(--s3); max-width: 60ch; line-height: 1.6; }
+.tk-plate-text p:last-child { margin-bottom: 0; }
+.tk-plate-no { display: block; font-family: var(--font-display); font-size: var(--fs-sm); letter-spacing: .2em; color: var(--olive-800); margin-bottom: var(--s2); }
+
+/* p48: about 3:2, picture left with the figure low on the left, text right */
+.tk-plate-p48 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: stretch; }
+.tk-plate-p48 .tk-plate-fig { min-height: 22rem; border-right: 1px solid var(--headline); }
+.tk-plate-p48 .tk-plate-fig img { object-position: left bottom; }
+.tk-plate-p48 .tk-plate-text { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
+
+/* p34: one picture behind the whole plate; two paper blocks step down at the lower right and share an edge */
+.tk-plate-p34 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(12rem, auto) auto auto minmax(var(--s6), auto); }
+.tk-plate-p34 .tk-plate-fig { grid-column: 1 / -1; grid-row: 1 / -1; }
+.tk-plate-p34 .tk-plate-fig img { object-position: left center; }
+.tk-plate-p34 .tk-plate-text { position: relative; border: 1px solid var(--headline); }
+.tk-p34-a { grid-column: 7 / 12; grid-row: 2; border-bottom: 0 !important; }
+.tk-p34-b { grid-column: 4 / 12; grid-row: 3; }
+
+.tk-story-full summary { cursor: pointer; font-weight: 700; min-height: var(--target); display: flex; align-items: center; }
+.tk-story-full ol { padding-left: 1.2em; max-width: 68ch; }
+.tk-story-full h3 { font-size: var(--fs-md); margin: var(--s4) 0 var(--s2); }
+
+@container (max-width: 44rem) {
+  .tk-plate-p48, .tk-plate-p34 { display: block; }
+  .tk-plate-p48 .tk-plate-fig, .tk-plate-p34 .tk-plate-fig { min-height: 0; aspect-ratio: 3 / 2; border-right: 0; border-bottom: 1px solid var(--headline); }
+  .tk-plate-p34 .tk-plate-text { border: 0; }
+  .tk-p34-b { padding-top: 0; }
+}
+html[data-view='simple'] .tk-plate { display: block; border: 0; }
+html[data-view='simple'] .tk-plate-fig { display: none; }
+html[data-view='simple'] .tk-plate-text { border: 0; padding-inline: 0; }
