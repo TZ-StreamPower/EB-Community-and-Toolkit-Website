@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, toolkitReview } from '../components/toolkit';
-import { gbp, Icon, Notice, Placeholder, Tabs } from '../components/ui';
+import { BodyDialog, CURRENT_USER_NAME, localMakerLink, makingSkill, materialsTotal, ResourceFeedbackDialog, resourceScene, sceneAlt, sentStatusLabel, toolkitReview } from '../components/toolkit';
+import { gbp, Icon, Notice, Placeholder, relDate, Tabs } from '../components/ui';
 import { activityLabel, resourceKicker, toolkitNo } from '../data/labels';
 import type { Resource } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
@@ -25,8 +25,9 @@ export default function ToolkitDetail() {
   const [tab, setTab] = useState<Tab>((params.get('tab') as Tab) || 'overview');
   const [view, setView] = useState(0);
   const [dlg, setDlg] = useState<null | 'feedback' | 'adaptation-request'>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
   useEffect(() => { setTab((params.get('tab') as Tab) || 'overview'); }, [id, params]);
-  useEffect(() => { setView(0); }, [id]);
+  useEffect(() => { setView(0); setZoom(null); }, [id]);
 
   if (!res) return <div className="container empty"><h1>Resource not found</h1><Link to="/toolkit">Back to the library</Link></div>;
   const c = preview && res.draft ? res.draft : res.public;
@@ -39,6 +40,10 @@ export default function ToolkitDetail() {
   );
   const author = res.authors.map((a) => memberById(a)).find((m) => m?.role === 'maker') ?? memberById(res.authors[0]);
   const total = materialsTotal(c.materials);
+  // Adaptation requests the current user sent for this record. They live in the store, so the state survives a refresh.
+  const myRequests = res.feedback.filter((f) => f.kind === 'adaptation-request' && f.authorName === CURRENT_USER_NAME);
+  const skill = makingSkill(c);
+  const zoomed = zoom !== null ? c.steps[zoom] : undefined;
   const gallery = galleryOf(res);
   const count = gallery.length;
   const shot = gallery[Math.min(view, count - 1)];
@@ -137,11 +142,15 @@ export default function ToolkitDetail() {
               <div className="stack" style={{ maxWidth: 760 }}>
                 <h2>Accessible making guide</h2>
                 <p className="muted">Plain-language steps. Every image has a text description, so the guide also works as text only.</p>
+                {c.steps.length === 0 && <Notice kind="info" title="No step-by-step guide in this record yet">Ask the authors under Adapt, or look at the related resources further down this page.</Notice>}
                 <ol style={{ listStyle: 'none', padding: 0 }} className="stack">
                   {c.steps.map((s, i) => (
                     <li key={s.id} className="card flat listing">
-                      <Placeholder label={s.imageAlt} tone="sea" />
-                      <div><span className="kicker">Step {i + 1}</span><h3 style={{ margin: '4px 0' }}>{s.title}</h3><p style={{ margin: 0 }}>{s.body}</p><p className="xs muted" style={{ margin: '6px 0 0' }}>Image: {s.imageAlt}</p></div>
+                      <div className="tk-step-pic">
+                        <Placeholder label={s.imageAlt} tone="sea" />
+                        <button className="btn btn-quiet btn-sm" onClick={() => setZoom(i)}><Icon name="search" size={14} /> Enlarge<span className="visually-hidden"> the picture for step {i + 1}: {s.title}</span></button>
+                      </div>
+                      <div><span className="kicker">Step {i + 1} of {c.steps.length}</span><h3 style={{ margin: '4px 0' }}>{s.title}</h3><p style={{ margin: 0 }}>{s.body}</p><p className="xs muted" style={{ margin: '6px 0 0' }}>Image: {s.imageAlt}</p></div>
                     </li>
                   ))}
                 </ol>
@@ -150,10 +159,23 @@ export default function ToolkitDetail() {
             )}
             {tab === 'adapt' && (
               <div className="grid-2">
-                <div><h2>What you can personalise</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p></div>
-                <div className="stack-sm">
-                  <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>Request adaptation</button>
-                  <Link className="btn btn-secondary" to="/resources?type=maker">Find a local maker</Link>
+                <div>
+                  <h2>What you can personalise</h2><p>{c.preferences}</p><p className="small muted">{c.consentScope}</p>
+                  {myRequests.length > 0 && (
+                    <div className="stack-sm" style={{ marginTop: 'var(--s5)' }}>
+                      <h3 style={{ margin: 0 }}>Your adaptation {myRequests.length === 1 ? 'request' : 'requests'}</h3>
+                      {myRequests.map((f) => (
+                        <Notice key={f.id} kind={f.status === 'new' ? 'info' : 'ok'} title={sentStatusLabel[f.status]}>
+                          <p style={{ margin: '4px 0' }}>“{f.body}”</p>
+                          <p className="xs muted">{relDate(f.createdAt)} · You decide what to share and who to work with.</p>
+                        </Notice>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="row" style={{ alignSelf: 'start' }}>
+                  <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
+                  <Link className="btn btn-secondary" to={localMakerLink(c)}>Find a local maker{skill ? ` for ${skill}` : ''}</Link>
                   <Link className="btn btn-secondary" to="/toolkit/r-4">Use the open adaptation template</Link>
                 </div>
               </div>
@@ -180,7 +202,8 @@ export default function ToolkitDetail() {
           <div>
             <h2>Make it work for you</h2>
             <p className="muted">Describe how you draw, what feels difficult and what you want to keep doing. You decide what to share and who to work with.</p>
-            <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>Request adaptation</button>
+            {myRequests.length > 0 && <p className="small bold" role="status"><Icon name="check" size={16} /> {sentStatusLabel[myRequests[0].status]}. <button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => setTab('adapt')}>See your {myRequests.length === 1 ? 'request' : `${myRequests.length} requests`} under Adapt</button></p>}
+            <button className="btn btn-primary" onClick={() => setDlg('adaptation-request')}>{myRequests.length ? 'Send another request' : 'Request adaptation'}</button>
           </div>
           <div>
             <h2>Version history</h2>
@@ -212,6 +235,19 @@ export default function ToolkitDetail() {
         )}
       </div>
       <ResourceFeedbackDialog res={res} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
+      <BodyDialog open={!!zoomed} onClose={() => setZoom(null)} title={zoomed ? `Step ${zoom! + 1} of ${c.steps.length}: ${zoomed.title}` : 'Step'} wide>
+        {zoomed && (
+          <div className="stack">
+            <Placeholder label={zoomed.imageAlt} tone="sea" ratio="16 / 9" icon="tool" />
+            <p style={{ margin: 0 }}>{zoomed.body}</p>
+            <p className="xs muted" style={{ margin: 0 }}>Image description: {zoomed.imageAlt}</p>
+            <div className="row between">
+              <button className="btn btn-secondary btn-sm" disabled={zoom === 0} onClick={() => setZoom(zoom! - 1)}><Icon name="back" size={14} /> Previous step</button>
+              <button className="btn btn-secondary btn-sm" disabled={zoom === c.steps.length - 1} onClick={() => setZoom(zoom! + 1)}>Next step <Icon name="arrow" size={14} /></button>
+            </div>
+          </div>
+        )}
+      </BodyDialog>
     </>
   );
 }

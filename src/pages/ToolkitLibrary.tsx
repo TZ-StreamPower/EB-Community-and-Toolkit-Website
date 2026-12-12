@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { includesFor, materialsTotal, ResourceFeedbackDialog, resourceScene, reviewGroup, SavedResourcesDrawer, sceneAlt, toolkitReview } from '../components/toolkit';
+import { includesFor, localMakerLink, materialsTotal, ResourceFeedbackDialog, resourceScene, reviewGroup, SavedResourcesDrawer, sceneAlt, toolkitReview } from '../components/toolkit';
 import { gbp, Icon, Notice, Placeholder } from '../components/ui';
 import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
 import type { Resource, ResourceType } from '../data/types';
@@ -197,7 +197,7 @@ export default function ToolkitLibrary() {
               <Link className="btn btn-blue btn-block" to={`/toolkit/${sel.id}?tab=making`}>Read accessible guide</Link>
               <Link className="btn btn-secondary btn-block" to={`/toolkit/${sel.id}#package`}>Download open files</Link>
               <button className="btn btn-secondary btn-block" onClick={() => setDlg('adaptation-request')}>Request personalised adaptation</button>
-              <Link className="btn btn-secondary btn-block" to="/resources?type=maker">Find a local maker</Link>
+              <Link className="btn btn-secondary btn-block" to={localMakerLink(sel.public)}>Find a local maker</Link>
               <button className="btn btn-quiet btn-block" onClick={() => setDlg('feedback')}>Give feedback on this resource</button>
             </div>
             <ResourceFeedbackDialog res={sel} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />

@@ -29,3 +29,6 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-gallery-status { margin: var(--s2) 0 0; }
 .tk-thumbs button { display: grid; gap: 4px; justify-items: stretch; align-content: center; padding: 6px; }
 .tk-thumbs img { width: 100%; height: 48px; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+
+/* Toolkit Detail (07): making steps with an Enlarge button under each picture */
+.tk-step-pic { display: grid; gap: var(--s2); justify-items: start; align-content: start; }
