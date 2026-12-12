@@ -1,0 +1,21 @@
+/* Motion system on the live site: the EB look for the shelf and the page transition.
+   Component mechanics are in src/motion/motion.css; this file only sets colours and type. */
+
+:root { --m-ink: var(--headline); --m-paper: var(--base-0); --m-focus: var(--blue-800); --m-shade: var(--base-100); --m-spine-ink: var(--headline); }
+
+/* the page transition covers the whole screen */
+#main > .m-matrix { position: fixed; inset: 0; z-index: 200; }
+
+.archive-head { display: grid; gap: 4px; margin-bottom: var(--s4); }
+.archive-head h2 { margin: 0; }
+.archive-head p { margin: 0; max-width: 60ch; }
+.archive-shelf { background: var(--base-100); border-radius: var(--radius-lg); padding: var(--s4) 0 var(--s5); }
+.archive-shelf .m-spine-clip { border-radius: 8px; background: var(--base-200); }
+.archive-shelf .m-spine-label { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.archive-shelf .m-spine-num { color: var(--base-0); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.archive-shelf .m-shelf-caption-title { font-family: var(--font-display); color: var(--headline); font-size: var(--fs-lg); }
+.archive-shelf .m-shelf-caption-num { color: var(--ink-muted); }
+.archive-shelf .m-shelf--list { padding: 0 var(--s4); }
+.archive-shelf .m-btn { font-family: var(--font-body); font-weight: 700; }
+
+html[data-view='simple'] .archive-shelf { background: transparent; padding: 0; }
