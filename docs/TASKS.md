@@ -58,6 +58,21 @@ Toolkit is the key design feature, so it is split screen by screen. Toolkit-only
 | ☐ B13 | Joint test of both flows with Tony | — | Sat 17:30–19:30 |
 | ☐ B14 | Fixes and rehearsal | own files | Sun 10:00–18:00 |
 
+## Motion Design System (Tony, from 12 Dec)
+
+Playground first, then the live site after Tony's go-ahead (12 Dec). See `docs/motion-system.md`.
+
+| # | Task | Files | Status |
+|---|---|---|---|
+| ☑ M0 | Frame-by-frame analysis of REF-01 and REF-02, observed vs inferred | `references/motion/` | done 12 Dec |
+| ☑ M1 | Motion tokens: A reference, B EB, C accessible, reduced motion | `src/motion/tokens.ts` | done 12 Dec |
+| ☑ M2 | Components: matrix transition, de-pixelation, masked type, fan cards, spine shelf | `src/motion/components/` | done 12 Dec |
+| ☑ M3 | Motion Playground with replay, pause, slow motion, tuning, device preview, reference clips | `motion-lab.html`, `src/motion/lab/` | done 12 Dec |
+| ☑ M4 | Accessibility and performance check | `scripts/motion-check.cjs` | done 12 Dec |
+| ☑ M5 | Tony reviews the playground and approves deployment | — | done 12 Dec |
+| ☑ M6 | P1 global page transition on the site (not in the work flows) | `Layout.tsx`, `src/motion/site.tsx` | done 12 Dec |
+| ◐ M7 | P2 archive shelf on Home done; P3 community stories, P4 components need page owners' agreement | page files | in progress |
+
 ## Mock data shapes (agreed)
 
 | Record | Key fields |

@@ -1,0 +1,80 @@
+{
+  "noAutoplay": {
+    "runningAnimations": 0,
+    "visibleCanvases": 0,
+    "videosPlaying": 0
+  },
+  "axe": [],
+  "keyboard": {
+    "activeIndex": 2,
+    "focusedIsActive": true,
+    "tabbable": 1,
+    "live": "Accessible desk organisation, 3 of 11"
+  },
+  "keyboardOpen": "Open pressed: Accessible desk organisation. The combined demo below shows where this leads.",
+  "targets": {
+    "minSpineWidth": 90,
+    "minHeight": 358
+  },
+  "combinedOpen": {
+    "focused": "lab-detail-title",
+    "heading": "Adjustable drawing-tool holderAdjustable drawing-tool holder"
+  },
+  "combinedBack": {
+    "focusedClass": "m-spine-clip",
+    "label": "Adjustable drawing-tool holder, Toolkit, 1 of 11. Press Enter to open"
+  },
+  "listItems": 11,
+  "shelfItems": 11,
+  "perf_matrix_cpu1x": {
+    "seconds": 2,
+    "minFps": 60,
+    "worstFrameMs": 17
+  },
+  "perf_depix_cpu1x": {
+    "seconds": 3,
+    "minFps": 60,
+    "worstFrameMs": 17
+  },
+  "perf_shelfDrag_cpu1x": {
+    "seconds": 4,
+    "minFps": 60,
+    "worstFrameMs": 17
+  },
+  "perf_fanScroll_cpu1x": {
+    "seconds": 2,
+    "minFps": 60,
+    "worstFrameMs": 17
+  },
+  "perf_matrix_cpu4x": {
+    "seconds": 2,
+    "minFps": 54,
+    "worstFrameMs": 50
+  },
+  "perf_depix_cpu4x": {
+    "seconds": 3,
+    "minFps": 59,
+    "worstFrameMs": 33
+  },
+  "perf_shelfDrag_cpu4x": {
+    "seconds": 4,
+    "minFps": 59,
+    "worstFrameMs": 33
+  },
+  "perf_fanScroll_cpu4x": {
+    "seconds": 2,
+    "minFps": 59,
+    "worstFrameMs": 33
+  },
+  "errors": [],
+  "reduced": {
+    "checkbox": true,
+    "titleBefore": "Community",
+    "titleAfter80ms": "Toolkit Library",
+    "visibleCanvases": 0,
+    "running": 0
+  },
+  "mobile": {
+    "overflowX": 0
+  }
+}
