@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { memberById, useDemo } from '../store/demo';
 import type { ReviewState } from '../data/types';
+import { NouveauIcon, glyphs } from '../icons';
 
 /* ---------- Icons (inline, 24px, stroke) ---------- */
 const paths: Record<string, ReactNode> = {
@@ -42,6 +43,8 @@ const paths: Record<string, ReactNode> = {
 
 /** `filled` paints the shape, for an active state (a liked heart, a saved bookmark). */
 export function Icon({ name, size = 20, label, filled }: { name: keyof typeof paths | string; size?: number; label?: string; filled?: boolean }) {
+  // Nouveau set first (src/icons, docs/icons.md); the old line icons stay as a fallback.
+  if (glyphs[name]) return <NouveauIcon name={name} size={size} label={label} filled={filled} />;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ flex: 'none' }}>
       {paths[name]}
