@@ -50,8 +50,13 @@ export default function ToolkitDetail() {
   const skill = makingSkill(c);
   // Public feedback on this record. Adaptation requests are personal: the sender sees them under Adapt, the authors in Contribute & manage.
   const publicFeedback = res.feedback.filter((f) => f.kind === 'feedback');
-  // Open a tab from a button further down the page and bring the tabs into view.
-  const openTab = (t: Tab) => { setTab(t); document.getElementById('toolkit-sections')?.scrollIntoView({ block: 'start' }); };
+  // Open a tab from a button further down the page and bring the tabs into view. The button that was used is in a block
+  // that is not shown on the Adapt and Version history tabs, so keyboard focus moves to the tab that was opened.
+  const openTab = (t: Tab) => {
+    setTab(t);
+    document.getElementById('toolkit-sections')?.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('#toolkit-sections [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
+  };
   const zoomed = zoom !== null ? c.steps[zoom] : undefined;
   const draftDiff = preview ? draftChanges(res.public, c) : [];
   const [versionTitle, versionDetail] = preview ? ['Working draft, not public', c.changeSummary] : firstSentence(res.history[0]?.summary ?? 'Initial concept');
@@ -68,6 +73,7 @@ export default function ToolkitDetail() {
     setView(next);
   };
   const related = res.related.map((rid) => resources.find((r) => r.id === rid)).filter((r) => r?.public);
+  const teasers = tab === 'overview' || tab === 'making';
 
   return (
     <>
@@ -239,6 +245,9 @@ export default function ToolkitDetail() {
       </section>
 
       <div className="container">
+        {/* The two blocks point to the Adapt and Version history tabs. On those two tabs they would repeat what is
+            already on the screen (a second "Request adaptation", a second "Version history"), so they are left out there. */}
+        {teasers && (
         <section className="grid-2 section">
           <div>
             <h2>Make it work for you</h2>
@@ -259,9 +268,10 @@ export default function ToolkitDetail() {
             </div>
           </div>
         </section>
+        )}
 
         {related.length > 0 && (
-          <section>
+          <section style={teasers ? undefined : { paddingTop: 'var(--s7)' }}>
             <div className="section-head"><h2>More related ideas</h2><Link to="/toolkit" className="btn btn-quiet">Browse all solutions <Icon name="arrow" size={16} /></Link></div>
             <div className="grid-3">
               {related.map((r, i) => r && (
