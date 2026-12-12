@@ -35,3 +35,24 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 
 /* Toolkit Detail (07): making steps with an Enlarge button under each picture */
 .tk-step-pic { display: grid; gap: var(--s2); justify-items: start; align-content: start; }
+
+/* Contribute & manage (06B): required fields, error notes, materials table */
+.tk-required { font-weight: 400; color: var(--ink-muted); }
+.tk-error { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--st-risk); }
+.tk-form .input[aria-invalid='true'] { border-color: var(--st-risk); background: var(--st-risk-bg); }
+.tk-form .field { align-content: start; }
+.tk-table-wrap { position: relative; overflow-x: auto; }
+.tk-table-wrap .table { min-width: 640px; }
+.tk-table-wrap th { white-space: nowrap; }
+/* The hint appears only while the materials card is too narrow for the whole table. */
+.tk-materials { container-type: inline-size; }
+.tk-scroll-hint { display: none; margin: var(--s2) 0 0; }
+@container (max-width: 639px) { .tk-scroll-hint { display: block; } }
+.tk-files { grid-template-columns: 220px minmax(0, 1fr); }
+.tk-versions { grid-template-columns: 260px minmax(0, 1fr); }
+.tk-file-name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .tk-files, .tk-versions { grid-template-columns: minmax(0, 1fr); }
+  .tk-file-row { flex-wrap: wrap; }
+  .tk-file-row .tk-file-name { flex: 1 1 100%; }
+}
