@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon, Placeholder, type Tone } from '../components/ui';
 import { sceneUrl, type Scene } from '../data/illustrations';
+import { Emblem } from '../icons';
 
 
-const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string; scene: Scene }[] = [
-  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users', scene: 'sofaChat' },
-  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark', scene: 'sketch' },
-  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool', scene: 'grip' },
-  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map', scene: 'ramp' },
-  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf', scene: 'artwork' },
-  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart', scene: 'kit' },
+const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string; emblem: string; scene: Scene }[] = [
+  { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users', scene: 'sofaChat', emblem: 'community' },
+  { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark', scene: 'sketch', emblem: 'cocreate' },
+  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool', scene: 'grip', emblem: 'toolkit' },
+  { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map', scene: 'ramp', emblem: 'resources' },
+  { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf', scene: 'artwork', emblem: 'showcase' },
+  { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart', scene: 'kit', emblem: 'support' },
 ];
 
 export default function Home() {
@@ -50,7 +51,7 @@ export default function Home() {
           <div className="grid-3" style={{ rowGap: 'var(--s6)' }}>
             {sessions.map((s) => (
               <Link key={s.n} to={s.to} className="tile">
-                <Placeholder label={`${s.kicker}: ${s.title}`} src={sceneUrl(s.scene)} />
+                <Placeholder label={`${s.kicker}: ${s.title}`} src={sceneUrl(s.scene)}><Emblem name={s.emblem} size={64} /></Placeholder>
                 <span className="kicker">{s.n} / {s.kicker}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
