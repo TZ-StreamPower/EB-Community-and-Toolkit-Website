@@ -6,6 +6,8 @@ import { memberById, useDemo } from '../store/demo';
 import { sceneUrl } from '../data/illustrations';
 
 const filters = ['all', 'artwork', 'handmade', 'project'] as const;
+/* one scene per kind, so the same picture is not shown twice on this page */
+const kindScene = { artwork: 'artworkAlt', project: 'table', handmade: 'kitAlt', writing: 'sofaChatAlt' } as const;
 const kindLabel: Record<string, string> = { artwork: 'Artwork', handmade: 'Handmade', project: 'Community project', writing: 'Writing' };
 
 export default function Showcase() {
@@ -19,11 +21,11 @@ export default function Showcase() {
         <div><h1>Made by our community</h1><p className="lede">Artwork, handmade pieces and projects, shared by the people who made them.</p></div>
         <div className="chips">{filters.map((x) => <button key={x} className="chip" aria-pressed={f === x} onClick={() => setF(x)}>{x === 'all' ? 'All creations' : kindLabel[x]}</button>)}</div>
       </header>
-      <div className="grid-3">
+      <div className="grid-4">
         {items.map((s, i) => (
           <article key={s.id} className="tile">
-            <Placeholder label={s.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} icon="leaf" src={sceneUrl((['artworkAlt', 'table', 'artwork', 'sofaChatAlt', 'kitAlt', 'gripAlt'] as const)[i % 6])} />
-            <span className="kicker">{kindLabel[s.kind]} · Creator profile example</span>
+            <Placeholder label={s.title} tone={(['meadow', 'sea', 'sand'] as const)[i % 3]} icon="leaf" src={sceneUrl(kindScene[s.kind])} />
+            <span className="kicker">{kindLabel[s.kind]} · Example</span>
             <h3>{s.title}</h3>
             <p>{s.description} <span className="xs">— {memberById(s.creatorId)?.name.replace(' (Maker)', '')}</span></p>
             <button className="btn btn-quiet btn-sm" style={{ paddingLeft: 0, marginTop: 6 }} onClick={() => toast('Creator profiles are a prototype placeholder')}>{s.kind === 'project' ? 'View project' : 'Meet the creator'} <Icon name="arrow" size={14} /></button>
