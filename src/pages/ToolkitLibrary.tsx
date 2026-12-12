@@ -16,7 +16,15 @@ const LAST_OPENED = 'eb-tk-last-opened';
 
 // Search, activity and Saved stay visible. Type and review status live in Refine, once each. All filters combine (AND).
 interface Filters { type: ResourceType | 'all'; activity: string; review: string; savedOnly: boolean; q: string }
-const searchText = (r: Resource) => `${r.title} ${r.public!.summary} ${resourceTypeLabel[r.type]} ${activityLabel[r.activity]} ${includesFor(r)} ${toolkitNo(r.id)} ${toolkitNo(r.id).replace('Toolkit ', '')}`.toLowerCase();
+// Everyday words people search with that are not in the title (from the Home search, e.g. "grip"). Keyed by record id.
+const keywords: Partial<Record<string, string>> = {
+  'r-1': 'grip pen pencil brush drawing holder sleeve hand art',
+  'r-2': 'organiser organizer supplies dressings storage tray shelf care',
+  'r-3': 'desk tray organiser organizer school study workspace laser',
+  'r-4': 'worksheet form goals plan request template',
+  'r-5': 'guide instructions how to make grip drawing large print screen reader',
+};
+const searchText = (r: Resource) => `${keywords[r.id] ?? ''} ${r.public!.goal} ${r.title} ${r.public!.summary} ${resourceTypeLabel[r.type]} ${activityLabel[r.activity]} ${includesFor(r)} ${toolkitNo(r.id)} ${toolkitNo(r.id).replace('Toolkit ', '')}`.toLowerCase();
 const matches = (r: Resource, f: Filters, saved: string[]) =>
   (f.type === 'all' || r.type === f.type)
   && (f.activity === 'all' || activityLabel[r.activity] === f.activity)

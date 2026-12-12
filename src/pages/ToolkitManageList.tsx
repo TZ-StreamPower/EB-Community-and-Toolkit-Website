@@ -46,7 +46,7 @@ export default function ToolkitManageList() {
   return (
     <div className="container">
       <header className="page-head tk-manage-head">
-        <h1>Solutions Library</h1>
+        <h1>Contribute & manage</h1>
         <div className="tk-manage-head-row">
           <ToolkitModeSwitch mode="manage" />
           <p className="small muted">Document, maintain and share the resources people use to adapt and make locally.</p>
