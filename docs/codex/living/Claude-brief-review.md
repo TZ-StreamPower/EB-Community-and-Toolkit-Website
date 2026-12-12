@@ -1,5 +1,8 @@
 # Claude Code 交接｜把转场、无障碍和 Toolkit 放回实际任务中评估
 
+> **下一轮首要任务 · D12**　Tony 要求按 [WCAG 2.2 AA 执行规范](wcag/README.md) 分批实施。先复现跳转、Simple View 与窄屏，再调整层级和 Toolkit。保留正文、插画、品牌字体。请在实现 PR 按批次回填证据，标明对应 SHA、残留问题及复测路径。Codex 据此追加日志并校准 Slide 6A。下文旧检查清单以 D12 细化要求为准。
+
+
 2026-12-12 · Tony 人工评审 + Codex 复测 · 基线 main 0766151（#29、#30 已合入）
 [设计日志](README.md) · [六条任务及资产](Delivery.md) · [答辩 04–06](Tony-04-06.md)
 
