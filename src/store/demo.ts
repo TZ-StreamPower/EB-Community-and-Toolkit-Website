@@ -45,6 +45,11 @@ interface State extends Data {
   settings: Settings;
   /** Toolkit records the current user saved in the Library (ids). */
   savedResourceIds: string[];
+  /** Community posts, comments and needs the current user liked or supports, and Resource Hub listings they saved (ids). */
+  likedPostIds: string[];
+  likedCommentIds: string[];
+  supportedNeedIds: string[];
+  savedHubIds: string[];
   toastMsg: string | null;
   toastKey: number;
   setSettings: (s: Partial<Settings>) => void;
@@ -90,10 +95,16 @@ interface State extends Data {
   publishDraft: (resId: string) => void;
   startNewDraft: (resId: string) => void;
   toggleSaveResource: (resId: string) => void;
+
+  toggleLikePost: (postId: string) => void;
+  toggleLikeComment: (commentId: string) => void;
+  toggleSupportNeed: (needId: string) => void;
+  toggleSaveHub: (hubId: string) => void;
 }
 
 const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 const today = () => new Date().toISOString().slice(0, 10);
+const toggleId = (list: string[], id: string) => list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 const initialData = (): Data => ({
@@ -123,12 +134,16 @@ export const useDemo = create<State>()(
         ...initialData(),
         settings: { view: 'standard', textScale: 1, reducedMotion: false },
         savedResourceIds: [],
+        likedPostIds: [],
+        likedCommentIds: [],
+        supportedNeedIds: [],
+        savedHubIds: [],
         toastMsg: null,
         toastKey: 0,
         setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
         toast: (msg) => set((s) => ({ toastMsg: msg, toastKey: s.toastKey + 1 })),
         clearToast: () => set({ toastMsg: null }),
-        resetDemo: () => set({ ...initialData(), savedResourceIds: [] }),
+        resetDemo: () => set({ ...initialData(), savedResourceIds: [], likedPostIds: [], likedCommentIds: [], supportedNeedIds: [], savedHubIds: [] }),
 
         addComment: (postId, body) => set((s) => ({
           posts: s.posts.map((p) => p.id === postId
@@ -339,15 +354,29 @@ export const useDemo = create<State>()(
         toggleSaveResource: (resId) => set((s) => ({
           savedResourceIds: s.savedResourceIds.includes(resId) ? s.savedResourceIds.filter((x) => x !== resId) : [...s.savedResourceIds, resId],
         })),
+
+        toggleLikePost: (postId) => set((s) => ({ likedPostIds: toggleId(s.likedPostIds, postId) })),
+        toggleLikeComment: (commentId) => set((s) => ({ likedCommentIds: toggleId(s.likedCommentIds, commentId) })),
+        // Support is a toggle: the count follows the current user's choice, so it can be taken back.
+        toggleSupportNeed: (needId) => set((s) => {
+          const on = !s.supportedNeedIds.includes(needId);
+          return {
+            supportedNeedIds: toggleId(s.supportedNeedIds, needId),
+            needs: s.needs.map((n) => n.id === needId ? { ...n, supporters: n.supporters + (on ? 1 : -1) } : n),
+          };
+        }),
+        toggleSaveHub: (hubId) => set((s) => ({ savedHubIds: toggleId(s.savedHubIds, hubId) })),
       };
     },
     {
       // v3: saved toolkit records are stored; suitability text of the seeded records r-3, r-4, r-5 changed.
       // v4: projects can have an unwritten goal (goalConfirmed); the seeded needs and records r-2 to r-5 have their own content.
-      name: 'eb-community-demo-v4',
+      // v5: likes, supported needs and saved Resource Hub listings are stored for the "My space" page.
+      name: 'eb-community-demo-v5',
       partialize: (s) => ({
         posts: s.posts, needs: s.needs, ideas: s.ideas, projects: s.projects, resources: s.resources, settings: s.settings,
-        savedResourceIds: s.savedResourceIds,
+        savedResourceIds: s.savedResourceIds, likedPostIds: s.likedPostIds, likedCommentIds: s.likedCommentIds,
+        supportedNeedIds: s.supportedNeedIds, savedHubIds: s.savedHubIds,
       }),
     },
   ),

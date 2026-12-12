@@ -142,3 +142,24 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
   .tk-refine-toggle .tk-count { margin-left: var(--s2); }
   .tk-refine-panel[data-open='false'] { display: none; }
 }
+
+/* Peer review round: support on the card, the dialog's support row apart from the maker's actions. */
+.cc-support-row { padding: var(--s3) var(--s4); background: var(--base-100); border-radius: var(--radius-sm); }
+.cc-support[aria-pressed='true'] { color: #a33a2c; border-color: #d9a49b; background: #f8e7e3; }
+.cc-maker-actions { border: 1px solid var(--sand-300); border-radius: var(--radius); padding: var(--s3) var(--s4) var(--s4); margin: 0; display: grid; gap: var(--s3); }
+.cc-maker-actions legend { padding: 0 6px; }
+
+/* Workspace progress: a stepper, not buttons. */
+.cc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); counter-reset: step; }
+.cc-steps li { position: relative; display: flex; align-items: center; gap: 8px; padding-top: 14px; font-size: var(--fs-sm); color: var(--ink-muted); font-weight: 700; }
+.cc-steps li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; border-radius: 999px; background: var(--sand-300); }
+.cc-steps li.done { color: var(--olive-800); }
+.cc-steps li.done::before { background: var(--olive-500); }
+.cc-steps li.current { color: var(--headline); }
+.cc-steps li.current::before { background: linear-gradient(90deg, var(--olive-500) 50%, var(--sand-300) 50%); }
+
+/* Toolkit: Contribute & manage overview */
+.tk-manage-list { display: grid; gap: var(--s3); }
+.tk-manage-row { display: grid; grid-template-columns: 72px 1fr auto; gap: var(--s4); align-items: center; }
+.tk-manage-row .thumb { width: 72px; }
+@media (max-width: 640px) { .tk-manage-row { grid-template-columns: 1fr; } .tk-manage-row .thumb { display: none; } }

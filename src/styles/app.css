@@ -345,3 +345,64 @@ html[data-view='simple'] .scenery { display: none; }
 .scenery-canopy > img:first-child { opacity: .18; }
 .botanical-vine { width: 150px; top: -8px; right: 1%; }
 .botanical-blossom { width: 220px; top: 8px; opacity: .42; }
+
+/* ---------- Account menu (avatar) ---------- */
+.account { position: relative; }
+.account-btn { display: inline-flex; align-items: center; gap: 4px; min-height: var(--target); padding: 0 6px 0 4px; border-radius: 999px; border: 1.5px solid var(--sand-300); background: var(--sand-0); cursor: pointer; color: var(--ink); }
+.account-btn:hover, .account-btn[aria-expanded='true'] { border-color: var(--olive-500); }
+.account-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--sand-0); border: 1px solid var(--sand-300); border-radius: var(--radius); box-shadow: 0 18px 40px -20px rgba(0,0,0,.35); padding: var(--s2); z-index: 70; display: grid; gap: 2px; }
+.account-menu a, .account-menu button { display: flex; align-items: center; gap: var(--s3); min-height: var(--target); padding: 0 var(--s3); border-radius: var(--radius-sm); border: 0; background: none; font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); text-decoration: none; cursor: pointer; text-align: left; }
+.account-menu a:hover, .account-menu button:hover { background: var(--olive-50); }
+.account-menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--sand-300); }
+.account-who { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3) var(--s3); border-bottom: 1px solid var(--sand-300); margin-bottom: 4px; font-size: var(--fs-sm); line-height: 1.3; }
+
+/* ---------- Toggle actions: like, save, support. The active state fills the icon. ---------- */
+.act { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 0 var(--s3); border-radius: 999px; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--ink-soft); text-decoration: none; }
+.act:hover { background: var(--olive-50); color: var(--ink); }
+.act[aria-pressed='true'] { color: var(--olive-800); background: var(--olive-50); }
+.act.heart[aria-pressed='true'] { color: #a33a2c; background: #f8e7e3; }
+.act[aria-expanded='true'] { background: var(--sand-200); color: var(--ink); }
+
+/* ---------- Text link that invites a click: underline grows and the arrow moves on hover ---------- */
+.cta-link { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; color: inherit; text-decoration: none; padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat; transition: background-size .2s ease, gap .2s ease; }
+.cta-link svg { transition: transform .2s ease; }
+.cta-link:hover, .cta-link:focus-visible { background-size: 100% 4px; }
+.cta-link:hover svg, .cta-link:focus-visible svg { transform: translateX(6px); }
+html[data-motion='reduced'] .cta-link, html[data-motion='reduced'] .cta-link svg { transition: none; }
+
+/* ---------- Underlined page tabs (Toolkit modes, My space) ---------- */
+.page-tabs { display: flex; gap: var(--s5); border-bottom: 1px solid var(--sand-300); flex-wrap: wrap; }
+.page-tabs a, .page-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 0 2px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: var(--fs-md); font-weight: 700; color: var(--ink-muted); text-decoration: none; cursor: pointer; }
+.page-tabs a:hover, .page-tabs button:hover { color: var(--ink); border-bottom-color: var(--sand-400); }
+.page-tabs [aria-current='page'], .page-tabs [aria-selected='true'] { color: var(--headline); border-bottom-color: var(--olive-500); }
+
+/* ---------- Cards that select on click ---------- */
+.card.pickable { cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.card.pickable:hover { border-color: var(--olive-500); box-shadow: var(--shadow); }
+.card.pickable.selected { box-shadow: 0 0 0 1px var(--olive-500), var(--shadow); }
+
+/* ---------- Sort select beside a search field ---------- */
+.sort-select { display: inline-flex; align-items: center; gap: var(--s2); }
+.sort-select label { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.sort-select select { min-width: 190px; }
+
+/* ---------- Comments with like and reply ---------- */
+.comment-actions { display: flex; gap: var(--s1); margin: 4px 0 0 36px; }
+.reply-form { margin-top: var(--s3); }
+.reply-form .row { justify-content: flex-end; }
+.form-actions { display: flex; justify-content: flex-end; gap: var(--s3); flex-wrap: wrap; }
+.create-form { max-width: 860px; }
+
+/* ---------- My space ---------- */
+.me-panel { margin-top: var(--s2); }
+.me-item { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--s4); align-items: center; padding: var(--s3) var(--s4); }
+.me-item:not(:has(.thumb)) { grid-template-columns: 1fr auto; }
+.me-item .thumb { width: 64px; }
+@media (max-width: 640px) { .me-item { grid-template-columns: 1fr auto; } .me-item .thumb { display: none; } }
+.me-panel .empty.small { padding: var(--s4); text-align: left; }
+.band-deep .cta-link, .band-deep .cta-link:hover, .band-deep .cta-link:focus-visible { color: #fff; }
+/* Narrow screens: Accessibility is also in the avatar menu, so its header icon and the chevron give way to the menu button. */
+@media (max-width: 600px) {
+  .header-tools .a11y-btn, .account-btn svg { display: none; }
+  .account-btn { padding: 0 2px; }
+}

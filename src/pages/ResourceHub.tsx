@@ -6,6 +6,7 @@ import { hubTypeLabel } from '../data/labels';
 import { hub } from '../data/seed';
 import type { HubEntry, HubType } from '../data/types';
 import { sceneUrl, type Scene } from '../data/illustrations';
+import { useDemo } from '../store/demo';
 
 const types: (HubType | 'all')[] = ['all', 'maker', 'organisation', 'supplier', 'professional'];
 const singular: Record<HubType, string> = { maker: 'Local maker', organisation: 'EB organisation', supplier: 'Material supplier', professional: 'Professional support' };
@@ -30,6 +31,17 @@ const matches = (h: HubEntry, f: Search) => {
 
 export default function ResourceHub() {
   const [params, setParams] = useSearchParams();
+  const savedHub = useDemo((s) => s.savedHubIds);
+  const toggleSaveHub = useDemo((s) => s.toggleSaveHub);
+  const toast = useDemo((s) => s.toast);
+  const saveBtn = (h: HubEntry, withName = false) => {
+    const on = savedHub.includes(h.id);
+    return (
+      <button className="act" aria-pressed={on} onClick={() => { toggleSaveHub(h.id); toast(on ? `Removed “${h.name}” from My space` : `Saved “${h.name}” to My space`); }}>
+        <Icon name="bookmark" size={20} filled={on} /> {on ? 'Saved' : 'Save'}{withName && <span className="visually-hidden"> {h.name}</span>}
+      </button>
+    );
+  };
   // The address holds the search (type, country, text), so a link from another page, such as "Find a local maker"
   // on a toolkit record, opens exactly that view, and the Back button returns to the previous search.
   const rawType = params.get('type') as HubType | null;
@@ -113,15 +125,16 @@ export default function ResourceHub() {
       <div className="with-rail tk-hub-layout">
         <div className="stack">
           {list.map((h, i) => (
-            <article key={h.id} className={`card flat listing ${sel?.id === h.id ? 'selected' : ''}`}>
+            // The whole card shows the listing in the details panel. The title button is the keyboard route to the same action.
+            <article key={h.id} className={`card flat listing pickable ${sel?.id === h.id ? 'selected' : ''}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('a, button')) select(h); }}>
               <Placeholder label={sceneAlt[sceneOf(h)] ?? h.name} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(sceneOf(h))} />
               <div>
                 <span className="kicker">{singular[h.type]} · Example listing</span>
-                <h3 style={{ margin: '4px 0' }}>{h.name}</h3>
+                <h3 style={{ margin: '4px 0' }}><button className="tk-titlebtn" onClick={() => select(h)} aria-pressed={sel?.id === h.id}>{h.name}<span className="visually-hidden">: show {profileWord[h.type]}</span></button></h3>
                 <p className="small muted" style={{ margin: 0 }}>{h.scope}</p>
                 <p className="xs" style={{ margin: '6px 0' }}>{h.region}, {h.country} · {h.skills.join(', ')}</p>
                 {h.type === 'professional' && <p className="xs bold tk-hub-safety"><Icon name="alert" size={14} /> Not medical advice. Ask your own care team first.</p>}
-                <button className="btn btn-secondary btn-sm" onClick={() => select(h)} aria-pressed={sel?.id === h.id}>View {profileWord[h.type]}<span className="visually-hidden"> of {h.name}</span></button>
+                <div style={{ marginLeft: -12 }}>{saveBtn(h, true)}</div>
               </div>
             </article>
           ))}
@@ -145,7 +158,7 @@ export default function ResourceHub() {
             <>
               <Placeholder label={stepFree(sel) ? 'Illustration of step-free entry: a wheelchair user on a ramp beside the building.' : sceneAlt[railScene] ?? sel.name} src={sceneUrl(railScene)} ratio="16 / 9" />
               {stepFree(sel) && <p className="xs muted" style={{ margin: 0 }}>Access preview: step-free entry. An illustration, not a photo of the place.</p>}
-              <div><h3 style={{ margin: 0 }}>{sel.name}</h3><p className="xs muted">{singular[sel.type]} · Example listing</p></div>
+              <div className="row between" style={{ alignItems: 'flex-start' }}><div><h3 style={{ margin: 0 }}>{sel.name}</h3><p className="xs muted">{singular[sel.type]} · Example listing</p></div>{saveBtn(sel)}</div>
               <p className="visually-hidden" role="status">Details shown for {sel.name}.</p>
               <dl className="kv"><dt>Skills</dt><dd>{sel.skills.join(', ')}</dd><dt>Area</dt><dd>{sel.region}, {sel.country}</dd><dt>Contact</dt><dd>{sel.contact}</dd><dt>Access</dt><dd>{sel.access.join(' · ')}</dd></dl>
               {sel.type === 'professional' && <Notice kind="safety" title="Not medical advice">Talk to your own care team before you act on anything in this directory.</Notice>}

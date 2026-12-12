@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useDemo } from '../store/demo';
-import { BrandMark, Dialog, Icon, Toast } from './ui';
+import { Avatar, BrandMark, Dialog, Icon, Toast } from './ui';
 import { backgrounds, botanicals, url } from '../data/illustrations';
 
 /* Scenery sits behind the top of each section, faded, so content stays first. */
@@ -12,6 +12,7 @@ const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] 
   [/^\/toolkit/, 'water'],
   [/^\/resources/, 'tiles', 'bouquet'],
   [/^\/showcase/, 'canopy', 'blossom'],
+  [/^\/me/, 'meadow'],
 ];
 
 const nav = [
@@ -28,7 +29,24 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  // Account menu behind the avatar: My space, Accessibility and Log out, so the header keeps only what is used often.
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
   const loc = useLocation();
+
+  useEffect(() => {
+    if (!accountOpen) return;
+    accountRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    const away = (e: MouseEvent) => { if (!accountRef.current?.contains(e.target as Node)) setAccountOpen(false); };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setAccountOpen(false);
+      accountRef.current?.querySelector<HTMLButtonElement>('.account-btn')?.focus();
+    };
+    document.addEventListener('mousedown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
+  }, [accountOpen]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -39,6 +57,7 @@ export function Layout() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setAccountOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [loc.pathname]);
@@ -71,8 +90,21 @@ export function Layout() {
                 <Icon name="eye" size={16} /> <span className="label-text">{settings.view === 'simple' ? 'Simple View on' : 'Simple View'}</span>
               </button>
             </div>
-            <button className="icon-btn" onClick={() => setA11yOpen(true)} aria-label="Accessibility settings"><Icon name="settings" /></button>
-            <button className="btn btn-secondary btn-sm simple-hide-sm" onClick={() => toast('Prototype: you are signed in as Maya (demo account). Log out is not active.')}>Log out</button>
+            <button className="icon-btn a11y-btn" onClick={() => setA11yOpen(true)} aria-label="Accessibility settings"><Icon name="settings" /></button>
+            <div className="account" ref={accountRef}>
+              <button className="account-btn" aria-haspopup="menu" aria-expanded={accountOpen} aria-controls="account-menu" onClick={() => setAccountOpen((v) => !v)}>
+                <Avatar id="m-maya" /><span className="visually-hidden">Your account: Maya</span><Icon name="chevron" size={16} />
+              </button>
+              {accountOpen && (
+                <div id="account-menu" className="account-menu" role="menu" aria-label="Your account">
+                  <div className="account-who"><Avatar id="m-maya" /><span><b>Maya</b><br /><span className="xs muted">Demo account</span></span></div>
+                  <Link role="menuitem" to="/me"><Icon name="user" size={18} /> My space</Link>
+                  <button role="menuitem" onClick={() => { setAccountOpen(false); setA11yOpen(true); }}><Icon name="settings" size={18} /> Accessibility</button>
+                  <hr />
+                  <button role="menuitem" onClick={() => { setAccountOpen(false); toast('Prototype: you are signed in as Maya (demo account). Log out is not active.'); }}><Icon name="logout" size={18} /> Log out</button>
+                </div>
+              )}
+            </div>
             <button className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
           </div>
         </div>

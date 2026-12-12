@@ -8,7 +8,7 @@ import { sceneUrl, type Scene } from '../data/illustrations';
 
 // The stage follows what has happened in the project. Each entry says what starts it.
 const stages: { id: ProjectStage; label: string; starts: string }[] = [
-  { id: 'needs', label: 'Needs', starts: 'the goal, written by the person it is for' },
+  { id: 'needs', label: 'Goal', starts: 'the goal, written by the person it is for' },
   { id: 'design', label: 'Design', starts: 'the maker adds a concept' },
   { id: 'review', label: 'Review', starts: 'the goal owner approves a concept, or a professional review is requested' },
   { id: 'share', label: 'Share', starts: 'the project is documented to the Toolkit' },
@@ -30,7 +30,6 @@ export default function Workspace() {
   // Flow B: the goal of a project started from a maker's idea, while the co-designer is writing it.
   const [goalText, setGoalText] = useState('');
   const [goalError, setGoalError] = useState(false);
-  const [stageNote, setStageNote] = useState<ProjectStage | null>(null);
   if (!p) return <div className="container empty"><h1>Project not found</h1><Link to="/co-create">Back to Co-create</Link></div>;
   const owner = memberById(p.goalOwnerId);
   const current = p.concepts[p.concepts.length - 1];
@@ -117,16 +116,15 @@ export default function Workspace() {
       <div className="with-rail">
         <div className="stack">
           <div className="card flat" style={{ background: 'var(--grad-shore)' }}>
-            {/* The stage is a result of what happened in the project, so the buttons explain a stage instead of setting it. */}
-            <div className="seg cc-stages" role="group" aria-label="Project stage">
+            {/* Progress, not tabs: the stage is a result of what happened in the project, so nothing here is clickable. */}
+            <ol className="cc-steps" aria-label="Project progress">
               {stages.map((st, i) => (
-                <button key={st.id} aria-current={p.stage === st.id ? 'step' : undefined} aria-expanded={stageNote === st.id} onClick={() => setStageNote(stageNote === st.id ? null : st.id)}>
+                <li key={st.id} className={i < stageAt ? 'done' : i === stageAt ? 'current' : ''} aria-current={i === stageAt ? 'step' : undefined} title={`${st.label} starts when ${st.starts}.`}>
                   {i < stageAt && <Icon name="check" size={14} />}{st.label}<span className="visually-hidden">{i < stageAt ? ', done' : i === stageAt ? ', current stage' : ', not started'}</span>
-                </button>
+                </li>
               ))}
-            </div>
+            </ol>
             <p className="small cc-next" role="status">
-              {stageNote && <><b>{stages.find((st) => st.id === stageNote)!.label}</b> starts when {stages.find((st) => st.id === stageNote)!.starts}.<br /></>}
               <b>Next:</b> {next}
             </p>
             {goalOpen ? (

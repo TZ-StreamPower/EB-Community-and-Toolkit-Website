@@ -77,17 +77,16 @@ export default function ToolkitManage() {
   });
   if (!res) return <div className="container empty"><h1>Resource not found</h1><Link to="/toolkit">Back to the library</Link></div>;
   const d = res.draft;
-  const manageId = res.id;
 
   // A shorter head than the library's (same order: breadcrumb, title, mode switch), so the form starts on the
   // first screen of a 1280 x 720 display. The line that explains the page sits beside the switch on wide screens.
   const head = (
     <header className="page-head tk-manage-head">
-      <p className="breadcrumb"><Link to="/toolkit">Toolkit</Link> / Resource library</p>
+      <p className="breadcrumb"><Link to="/toolkit">Toolkit</Link> / <Link to="/toolkit/manage">Contribute & manage</Link> / {res.title}</p>
       <h1>Solutions Library</h1>
       <div className="tk-manage-head-row">
-        <ToolkitModeSwitch mode="manage" manageId={manageId} />
-        <p className="small muted">Document, maintain and share the resources people use to adapt and make locally.</p>
+        <ToolkitModeSwitch mode="manage" />
+        <Link className="small" to="/toolkit/manage"><Icon name="back" size={14} /> All records in progress</Link>
       </div>
     </header>
   );

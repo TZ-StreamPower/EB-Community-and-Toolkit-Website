@@ -22,12 +22,14 @@ const matches = (r: Resource, f: Filters, saved: string[]) =>
   && f.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => searchText(r).includes(word));
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function ToolkitModeSwitch({ mode, manageId }: { mode: 'use' | 'manage'; manageId: string }) {
+// The two Toolkit modes are two pages, so they are shown as page tabs (underlined), not as buttons.
+// "Contribute & manage" opens the list of all records in progress; a record's editor sits one level below it.
+export function ToolkitModeSwitch({ mode }: { mode: 'use' | 'manage' }) {
   return (
-    <div className="seg" role="group" aria-label="Toolkit mode">
+    <nav className="page-tabs" aria-label="Toolkit mode">
       <Link to="/toolkit" aria-current={mode === 'use' ? 'page' : undefined}>Find & use resources</Link>
-      <Link to={`/toolkit/${manageId}/manage`} aria-current={mode === 'manage' ? 'page' : undefined}>Contribute & manage</Link>
-    </div>
+      <Link to="/toolkit/manage" aria-current={mode === 'manage' ? 'page' : undefined}>Contribute & manage</Link>
+    </nav>
   );
 }
 
@@ -70,17 +72,15 @@ export default function ToolkitLibrary() {
     toast(saved.includes(r.id) ? `Removed “${r.title}” from saved resources` : `Saved “${r.title}”. Open Saved resources to find it again.`);
     toggleSaveResource(r.id);
   };
-  const manageId = resources.find((r) => r.draft)?.id ?? 'r-1';
   const clear = () => { setType('all'); setActivity('all'); setReview('all'); setSavedOnly(false); setQ(''); };
   const refineOn = [activity !== 'all', type !== 'all', review !== 'all'].filter(Boolean).length;
 
   return (
     <div className="container">
       <header className="page-head">
-        <p className="breadcrumb">Toolkit / Shared resource library</p>
         <h1>Solutions Library</h1>
         <p className="lede">Solutions, making guides, open files and tools — ready to explore, personalise and share.</p>
-        <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="use" manageId={manageId} /></div>
+        <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="use" /></div>
       </header>
 
       {/* Voice input is one of the platform-wide access features: the search can be spoken as well as typed. */}
@@ -137,7 +137,8 @@ export default function ToolkitLibrary() {
               const pub = r.public!;
               const isSel = sel?.id === r.id;
               return (
-                <article key={r.id} className={`card flat ${isSel ? 'selected' : ''}`}>
+                // The whole card selects the record. Buttons and links inside it keep their own action.
+                <article key={r.id} className={`card flat pickable ${isSel ? 'selected' : ''}`} onClick={(e) => { if (!(e.target as HTMLElement).closest('a, button')) setSelId(r.id); }}>
                   <span className="kicker">{resourceKicker[r.type]}</span>
                   <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
                     <div className="thumb"><Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(resourceScene(r))} /></div>
@@ -190,31 +191,21 @@ export default function ToolkitLibrary() {
             </div>
             <div>
               <h4>Check suitability first</h4>
-              <p className="xs bold" style={{ margin: '0 0 4px' }}>May suit</p>
-              <ul className="tk-fit">{sel.public.suitableFor.slice(0, 3).map((t) => <li key={t}><Icon name="check" size={16} /><span>{t}</span></li>)}</ul>
-              <p className="xs bold" style={{ margin: '0 0 4px' }}>Not suitable for</p>
-              <ul className="tk-fit">{sel.public.notSuitableFor.slice(0, 3).map((t) => <li key={t}><Icon name="alert" size={16} /><span>{t}</span></li>)}</ul>
-              <Link className="xs" to={`/toolkit/${sel.id}`}>Read the full suitability notes and limits</Link>
+              <ul className="tk-fit">{sel.public.suitableFor.slice(0, 2).map((t) => <li key={t}><Icon name="check" size={16} /><span>{t}</span></li>)}</ul>
+              <ul className="tk-fit">{sel.public.notSuitableFor.slice(0, 2).map((t) => <li key={t}><Icon name="alert" size={16} /><span>Not for: {t}</span></li>)}</ul>
             </div>
-            <hr style={{ margin: 0 }} />
-            <div>
-              <h4>Resources in this package</h4>
-              <dl className="kv">
-                <dt>Design files</dt><dd>{sel.public.files.length ? `${sel.public.files.length} · ${[...new Set(sel.public.files.map((f) => f.kind))].join(', ')}` : 'None in this record'}</dd>
-                <dt>Materials</dt><dd>{sel.public.materials.length ? `${plural(sel.public.materials.length, 'item')} · about ${gbp(materialsTotal(sel.public.materials))}` : 'None needed'}</dd>
-                <dt>Making guide</dt><dd>{sel.public.steps.length ? `${plural(sel.public.steps.length, 'step')}, text and pictures` : 'Not included'}</dd>
-                <dt>Licence</dt><dd>{sel.licence}</dd>
-              </dl>
-              <p className="xs muted" style={{ marginTop: 6 }}>Example files. Costs are estimates.</p>
-            </div>
+            <p className="xs muted" style={{ margin: 0 }}>
+              <b>Package:</b> {[
+                sel.public.files.length ? plural(sel.public.files.length, 'design file') : '',
+                sel.public.materials.length ? `materials about ${gbp(materialsTotal(sel.public.materials))}` : '',
+                sel.public.steps.length ? `${plural(sel.public.steps.length, 'making step')}` : '',
+              ].filter(Boolean).join(' · ') || 'Guide only'} · {sel.licence}
+            </p>
             <div className="stack-sm">
-              <Link className="btn btn-blue btn-block" to={`/toolkit/${sel.id}?tab=making`}>Read accessible guide</Link>
-              <Link className="btn btn-secondary btn-block" to={`/toolkit/${sel.id}#package`}>Download open files</Link>
+              <Link className="btn btn-blue btn-block" to={`/toolkit/${sel.id}`}>View full toolkit</Link>
               <button className="btn btn-secondary btn-block" onClick={() => setDlg('adaptation-request')}>Request personalised adaptation</button>
-              <Link className="btn btn-secondary btn-block" to={localMakerLink(sel.public)}>Find a local maker</Link>
-              <button className="btn btn-quiet btn-block" onClick={() => setDlg('feedback')}>Give feedback on this resource</button>
-              <Link className="btn btn-quiet btn-block" to="/resources?type=professional">Find professional support</Link>
             </div>
+            <p className="xs" style={{ margin: 0 }}><Link to={localMakerLink(sel.public)}>Find a local maker</Link> · <Link to="/resources?type=professional">Professional support</Link></p>
             <ResourceFeedbackDialog res={sel} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
           </aside>
         )}

@@ -9,6 +9,8 @@ import Workspace from './pages/Workspace';
 import ToolkitLibrary from './pages/ToolkitLibrary';
 import ToolkitDetail from './pages/ToolkitDetail';
 import ToolkitManage from './pages/ToolkitManage';
+import ToolkitManageList from './pages/ToolkitManageList';
+import MySpace from './pages/MySpace';
 import ResourceHub from './pages/ResourceHub';
 import Showcase from './pages/Showcase';
 import NotFound from './pages/NotFound';
@@ -26,10 +28,12 @@ export default function App() {
           <Route path="co-create" element={<CoCreate />} />
           <Route path="co-create/projects/:id" element={<Workspace />} />
           <Route path="toolkit" element={<ToolkitLibrary />} />
+          <Route path="toolkit/manage" element={<ToolkitManageList />} />
           <Route path="toolkit/:id" element={<ToolkitDetail />} />
           <Route path="toolkit/:id/manage" element={<ToolkitManage />} />
           <Route path="resources" element={<ResourceHub />} />
           <Route path="showcase" element={<Showcase />} />
+          <Route path="me" element={<MySpace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
