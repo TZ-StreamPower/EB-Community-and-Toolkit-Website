@@ -90,10 +90,11 @@ export default function ToolkitDetail() {
         </div>
       )}
       {previewAsked && !preview && (
-        <div className="container" style={{ marginTop: 'var(--s4)' }}><Notice kind="info" title="There is no working draft to preview">This is the public record {res.public?.version}.</Notice></div>
+        <div className="container" style={{ paddingTop: 'var(--s4)' }}><Notice kind="info" title="There is no working draft to preview">This is the public record {res.public?.version}.</Notice></div>
       )}
       <div className="container">
-        <p className="breadcrumb" style={{ marginTop: 'var(--s6)' }}><Link to="/toolkit">Toolkit</Link> / {resourceKicker[res.type]}</p>
+        {/* Padding, not a margin: a top margin here collapses through the page and leaves a plain strip above the background picture. */}
+        <p className="breadcrumb tk-detail-top"><Link to="/toolkit">Toolkit</Link> / {resourceKicker[res.type]}</p>
         <section className="grid-2" style={{ marginTop: 'var(--s4)', alignItems: 'start' }}>
           {count < 2 ? (
             <div className="carousel">
@@ -133,7 +134,7 @@ export default function ToolkitDetail() {
         </section>
       </div>
 
-      <section id="toolkit-sections" className="band-sand section" style={{ marginTop: 'var(--s6)', scrollMarginTop: 96 }}>
+      <section id="toolkit-sections" className="band-sand section tk-sections" style={{ marginTop: 'var(--s5)', scrollMarginTop: 96 }}>
         <div className="container">
           <Tabs<Tab> label="Toolkit sections" value={tab} onChange={setTab} tabs={[{ id: 'overview', label: 'Overview' }, { id: 'making', label: 'Making' }, { id: 'adapt', label: 'Adapt' }, { id: 'history', label: 'Version history' }]} />
           <div role="tabpanel">

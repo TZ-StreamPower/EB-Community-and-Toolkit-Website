@@ -43,6 +43,9 @@ export default function ToolkitLibrary() {
   const [review, setReview] = useState<string>('all');
   const [savedOnly, setSavedOnly] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
+  // Below 1100 px the page is one column and the filter panel comes before the results. It starts closed there,
+  // so the first results are on the first screen. On wide screens the panel is always shown.
+  const [refineOpen, setRefineOpen] = useState(false);
   const order = ['r-1', 'r-5', 'r-4', 'r-2', 'r-3'];
   const rank = (id: string) => (order.indexOf(id) + 1) || 99;
   const published = resources.filter((r) => r.public).sort((a, b) => rank(a.id) - rank(b.id));
@@ -69,6 +72,7 @@ export default function ToolkitLibrary() {
   };
   const manageId = resources.find((r) => r.draft)?.id ?? 'r-1';
   const clear = () => { setType('all'); setActivity('all'); setReview('all'); setSavedOnly(false); setQ(''); };
+  const refineOn = [activity !== 'all', type !== 'all', review !== 'all'].filter(Boolean).length;
 
   return (
     <div className="container">
@@ -97,8 +101,14 @@ export default function ToolkitLibrary() {
 
       <div className="three-col">
         <aside aria-labelledby="refine-h">
-          <h2 id="refine-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>Refine results</h2>
-          <div className="panel stack" style={{ padding: 'var(--s4)' }}>
+          <h2 id="refine-h" style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'var(--fs-md)' }}>
+            <span className="tk-refine-label">Refine results</span>
+            <button type="button" className="btn btn-secondary btn-block tk-refine-toggle" aria-expanded={refineOpen} aria-controls="refine-panel" onClick={() => setRefineOpen(!refineOpen)}>
+              <span>Refine results{refineOn > 0 && <span className="tk-count"> {plural(refineOn, 'filter')} on</span>}</span>
+              <span className={refineOpen ? 'tk-rot-up' : 'tk-rot-down'}><Icon name="arrow" size={16} /></span>
+            </button>
+          </h2>
+          <div id="refine-panel" className="panel stack tk-refine-panel" data-open={refineOpen} style={{ padding: 'var(--s4)' }}>
             <div><h4>Activity</h4><ul className="side-list">
               {['all', ...activities].map((a) => <li key={a}><button aria-pressed={activity === a} onClick={() => setActivity(a)}>{a === 'all' ? 'All activities' : a}<span className="tk-count">{count({ activity: a })}</span></button></li>)}
             </ul></div>
