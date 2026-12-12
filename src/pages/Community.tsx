@@ -8,18 +8,24 @@ import { useDemo } from '../store/demo';
 
 const cats: (CommunityCategory | 'all')[] = ['all', 'daily', 'care', 'carers', 'school-work', 'art'];
 
-export function PostCard({ post }: { post: Post }) {
-  const { addComment, toggleSave, toast } = useDemo();
+/** A post with its actions. In the feed the comment box opens from the comment button.
+    On the post page (`onComment`) the comment button opens the one reply box in the comments section instead. */
+export function PostCard({ post, onComment, commentOpen }: { post: Post; onComment?: () => void; commentOpen?: boolean }) {
+  const { addComment, toggleSave, toggleLikePost, toast } = useDemo();
+  const liked = useDemo((s) => s.likedPostIds.includes(post.id));
+  const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const send = (e: React.FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return;
     addComment(post.id, text.trim());
     setText('');
+    setOpen(false);
     toast('Comment posted');
   };
   const label = post.type === 'need' || post.type === 'idea' ? postTypeLabel[post.type] : categoryLabel[post.category];
   const images = post.attachments?.length ?? (post.type === 'need' ? 1 : 0);
+  const likes = post.saves + 9 + (liked ? 1 : 0);
   return (
     <article className="card">
       <div className="row between">
@@ -39,17 +45,25 @@ export function PostCard({ post }: { post: Post }) {
       )}
       <div className="row between">
         <div className="post-actions">
-          <Link to={`/community/${post.id}`} className="btn btn-quiet btn-sm"><Icon name="comment" size={16} /> {post.comments.length}<span className="visually-hidden"> comments</span></Link>
-          <button className="btn btn-quiet btn-sm" onClick={() => toast('Thanks for the support (prototype)')}><Icon name="heart" size={16} /> {post.saves + 9}<span className="visually-hidden"> likes</span></button>
-          <button className="btn btn-quiet btn-sm" aria-pressed={!!post.saved} onClick={() => toggleSave(post.id)}><Icon name="bookmark" size={16} /> {post.saved ? 'Saved' : 'Save'}</button>
+          <button className="act" aria-expanded={onComment ? !!commentOpen : open} aria-controls={onComment ? 'reply' : `c-${post.id}`} onClick={() => (onComment ? onComment() : setOpen((v) => !v))}>
+            <Icon name="comment" size={20} filled={onComment ? commentOpen : open} /> {post.comments.length}<span className="visually-hidden"> comments. Write a comment</span>
+          </button>
+          <button className="act heart" aria-pressed={liked} onClick={() => toggleLikePost(post.id)}>
+            <Icon name="heart" size={20} filled={liked} /> {likes}<span className="visually-hidden"> likes{liked ? ', you like this' : ''}</span>
+          </button>
+          <button className="act" aria-pressed={!!post.saved} onClick={() => { toggleSave(post.id); toast(post.saved ? 'Removed from My space' : 'Saved to My space'); }}>
+            <Icon name="bookmark" size={20} filled={!!post.saved} /> {post.saved ? 'Saved' : 'Save'}
+          </button>
         </div>
-        <button className="btn btn-quiet btn-sm" onClick={() => toast('Shared link copied (prototype)')}>Share</button>
+        <button className="act" onClick={() => toast('Link to this post copied (prototype)')}><Icon name="share" size={20} /> Share</button>
       </div>
-      <form className="comment-box" onSubmit={send} style={{ marginTop: 'var(--s3)' }}>
-        <label className="visually-hidden" htmlFor={`c-${post.id}`}>Write a comment</label>
-        <input id={`c-${post.id}`} placeholder="Write down your comment." value={text} onChange={(e) => setText(e.target.value)} />
-        <button className="btn btn-primary btn-sm btn-pill" type="submit">Send</button>
-      </form>
+      {!onComment && open && (
+        <form className="comment-box" onSubmit={send} style={{ marginTop: 'var(--s3)' }}>
+          <label className="visually-hidden" htmlFor={`c-${post.id}`}>Write a comment</label>
+          <input id={`c-${post.id}`} autoFocus placeholder="Write down your comment." value={text} onChange={(e) => setText(e.target.value)} />
+          <button className="btn btn-primary btn-sm btn-pill" type="submit">Send</button>
+        </form>
+      )}
     </article>
   );
 }
@@ -77,9 +91,12 @@ export default function Community() {
           <label className="visually-hidden" htmlFor="cq">Search community</label>
           <input id="cq" className="input" placeholder="Search community stories and conversations" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <div className="seg" role="group" aria-label="Sort posts">
-          <button aria-pressed={sort === 'new'} onClick={() => setSort('new')}>Newest first</button>
-          <button aria-pressed={sort === 'popular'} onClick={() => setSort('popular')}>Most popular first</button>
+        <div className="sort-select">
+          <label htmlFor="sort">Sort by</label>
+          <select id="sort" className="input" value={sort} onChange={(e) => setSort(e.target.value as 'new' | 'popular')}>
+            <option value="new">Newest first</option>
+            <option value="popular">Most popular first</option>
+          </select>
         </div>
       </div>
       <div className="with-aside">

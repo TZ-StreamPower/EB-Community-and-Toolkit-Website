@@ -45,7 +45,7 @@ export default function CreatePost() {
         <h1>Create a post</h1>
         <p className="lede">Share in your own words. You choose who sees it, and whether makers can.</p>
       </header>
-      <div className="with-rail">
+      <div className="create-form">
         <form className="stack" onSubmit={(e) => { e.preventDefault(); submit(false); }}>
           <fieldset className="card flat" style={{ margin: 0 }}>
             <legend className="visually-hidden">Post type</legend>
@@ -81,44 +81,44 @@ export default function CreatePost() {
               {files.length > 0 && <span className="small muted">{files.length} attached</span>}
             </div>
           </div>
-          <div className="row between">
+          <section className="card flat stack" aria-labelledby="privacy-h">
+            <h2 id="privacy-h" className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">4.</span> Privacy settings</h2>
+            <p className="small muted" style={{ marginTop: -8 }}>You choose who sees your post, and whether makers can.</p>
+            <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack-sm">
+              <legend className="bold small">Who can see your post?</legend>
+              <label className="radio"><input type="radio" name="vis" checked={visibility === 'circle'} onChange={() => setVisibility('circle')} /> Only friends</label>
+              <label className="radio"><input type="radio" name="vis" checked={visibility === 'public'} onChange={() => setVisibility('public')} /> Everyone from the community</label>
+            </fieldset>
+            <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack-sm">
+              <legend className="bold small">What name will be displayed?</legend>
+              <label className="radio"><input type="radio" name="name" checked={pseudo} onChange={() => setPseudo(true)} /> Use a pseudonym</label>
+              <label className="radio"><input type="radio" name="name" checked={!pseudo} onChange={() => setPseudo(false)} /> Use your real name</label>
+            </fieldset>
+            <hr />
+            <div className="stack-sm">
+              <p className="bold small" style={{ margin: 0 }}>Permit maker collaboration?</p>
+              <label className="switch">
+                <input type="checkbox" checked={canCollab && makerConsent} disabled={!canCollab} onChange={(e) => setMakerConsent(e.target.checked)} />
+                <span><b className="small">Share this need with approved makers</b><br /><span className="xs muted">Off by default. Only the information you choose will be shared. You decide whether to collaborate.</span></span>
+              </label>
+              {!canCollab && <p className="xs muted">Available for adaptation needs and design ideas.</p>}
+              {canCollab && makerConsent && (
+                <fieldset style={{ border: 0, padding: 0, margin: 'var(--s2) 0 0' }} className="stack-sm">
+                  <legend className="xs bold">What makers can see</legend>
+                  {scopes.map((s) => (
+                    <label className="radio" key={s}><input type="checkbox" checked={scope.includes(s)} onChange={(e) => setScope((v) => e.target.checked ? [...v, s] : v.filter((x) => x !== s))} /> {s}</label>
+                  ))}
+                  <label className="radio" style={{ marginTop: 8 }}><input type="checkbox" checked={highRisk} onChange={(e) => setHighRisk(e.target.checked)} /> This involves skin contact, wounds or dressings</label>
+                  {highRisk && <Notice kind="safety">DIY making will be paused until a professional has looked at it. Makers can still discuss ideas.</Notice>}
+                </fieldset>
+              )}
+            </div>
+          </section>
+          <div className="form-actions">
             <button type="button" className="btn btn-secondary" onClick={() => submit(true)}>Save draft</button>
             <button type="submit" className="btn btn-primary">Publish</button>
           </div>
         </form>
-
-        <aside className="panel sticky stack" aria-labelledby="privacy-h">
-          <h2 id="privacy-h" className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">4.</span> Privacy settings</h2>
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack-sm">
-            <legend className="bold small">Who can see your post?</legend>
-            <label className="radio"><input type="radio" name="vis" checked={visibility === 'circle'} onChange={() => setVisibility('circle')} /> Only friends</label>
-            <label className="radio"><input type="radio" name="vis" checked={visibility === 'public'} onChange={() => setVisibility('public')} /> Everyone from the community</label>
-          </fieldset>
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack-sm">
-            <legend className="bold small">What name will be displayed?</legend>
-            <label className="radio"><input type="radio" name="name" checked={pseudo} onChange={() => setPseudo(true)} /> Use a pseudonym</label>
-            <label className="radio"><input type="radio" name="name" checked={!pseudo} onChange={() => setPseudo(false)} /> Use your real name</label>
-          </fieldset>
-          <hr />
-          <div className="stack-sm">
-            <p className="bold small" style={{ margin: 0 }}>Permit maker collaboration?</p>
-            <label className="switch">
-              <input type="checkbox" checked={canCollab && makerConsent} disabled={!canCollab} onChange={(e) => setMakerConsent(e.target.checked)} />
-              <span><b className="small">Share this need with approved makers</b><br /><span className="xs muted">Off by default. Only the information you choose will be shared. You decide whether to collaborate.</span></span>
-            </label>
-            {!canCollab && <p className="xs muted">Available for adaptation needs and design ideas.</p>}
-            {canCollab && makerConsent && (
-              <fieldset style={{ border: 0, padding: 0, margin: 'var(--s2) 0 0' }} className="stack-sm">
-                <legend className="xs bold">What makers can see</legend>
-                {scopes.map((s) => (
-                  <label className="radio" key={s}><input type="checkbox" checked={scope.includes(s)} onChange={(e) => setScope((v) => e.target.checked ? [...v, s] : v.filter((x) => x !== s))} /> {s}</label>
-                ))}
-                <label className="radio" style={{ marginTop: 8 }}><input type="checkbox" checked={highRisk} onChange={(e) => setHighRisk(e.target.checked)} /> This involves skin contact, wounds or dressings</label>
-                {highRisk && <Notice kind="safety">DIY making will be paused until a professional has looked at it. Makers can still discuss ideas.</Notice>}
-              </fieldset>
-            )}
-          </div>
-        </aside>
       </div>
 
       <Dialog open={!!done} onClose={() => nav(`/community/${done?.id}`)} title="Your post is live">

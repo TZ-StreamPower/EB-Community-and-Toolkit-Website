@@ -36,3 +36,13 @@ He supplied illustrations generated with GPT. The composite sheets were split in
 - **Landscapes and plants** were pushed into the background, as Tony asked. Each section has a landscape behind the page top at low opacity, fading out, with one small plant at reduced opacity. Simple View hides all of them.
 
 Slots without a fitting image keep the labelled placeholder (making-step images, some resources).
+
+## Iteration 5 · Peer review round 1 (branch `claude/project-thread-4u46jn`, 12 Dec)
+
+Built on James's stack (PRs #6 to #22, the version deployed to gh-pages), then 21 points from the peer review, item by item in [peer-review-round-1.md](peer-review-round-1.md).
+- **Global**: Log out moved into an avatar menu (My space, Accessibility, Log out). New **My space** page (`#/me`) gathers saved resources, local support and posts, liked posts, needs you have too, co-design projects and your own posts.
+- **Community**: sort is one dropdown; like, save and support fill their icon when on; larger action icons and labels; the comment box opens from the comment button, and the post page has one reply box; privacy settings are step 4 of the form; Save draft sits next to Publish.
+- **Co-create**: support (the heart) is on every need card and separate from the maker's actions in the dialog; ideas have a detail dialog; "Propose a design idea" is a large underlined link with a hover cue; the workspace stages are a progress bar (Goal, Design, Review, Share), not buttons.
+- **Toolkit**: no eyebrow; the two modes are underlined page tabs; the whole card selects a record; the preview panel is shorter; Contribute & manage opens a list of all records in progress (`#/toolkit/manage`).
+- **Resources**: the whole card shows a listing in the preview; listings can be saved.
+- Storage key is now `eb-community-demo-v5`, so demo data resets once.

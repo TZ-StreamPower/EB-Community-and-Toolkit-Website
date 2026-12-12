@@ -16,7 +16,7 @@ export const visibilityLabel: Record<Visibility, string> = {
   public: 'Everyone from the community', members: 'Signed-in members only', circle: 'Only friends',
 };
 export const activityLabel: Record<Activity, string> = {
-  drawing: 'Art & hobbies', dressing: 'Daily living', eating: 'Daily living', school: 'Education', home: 'Care organisation', mobility: 'Daily living', play: 'Art & hobbies',
+  drawing: 'Art & hobbies', dressing: 'Daily living', eating: 'Daily living', school: 'Education', home: 'Care organisation', mobility: 'Daily living', play: 'Art & hobbies', daily: 'Daily living',
 };
 export const boardStatusLabel: Record<BoardStatus, string> = {
   open: 'Open', matching: 'Makers interested', 'in-project': 'In a project', paused: 'Paused: needs professional input',
