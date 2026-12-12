@@ -15,6 +15,10 @@ const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] 
   [/^\/me/, 'meadow'],
 ];
 
+/* Section key for the v2 page-head ornament (src/styles/v2-nouveau.css). */
+const sectionOf = (path: string) =>
+  (['community', 'co-create', 'toolkit', 'resources', 'showcase', 'me'].find((k) => path.startsWith('/' + k)) ?? 'home').replace('-', '');
+
 const nav = [
   { to: '/', label: 'Home', end: true },
   { to: '/community', label: 'Community' },
@@ -110,7 +114,7 @@ export function Layout() {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} style={{ outline: 'none' }} className="has-scenery">
+      <main id="main" tabIndex={-1} style={{ outline: 'none' }} className="has-scenery" data-section={sectionOf(loc.pathname)}>
         {(() => {
           const hit = scenery.find(([re]) => re.test(loc.pathname));
           if (!hit) return null;

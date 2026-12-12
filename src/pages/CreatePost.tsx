@@ -49,7 +49,7 @@ export default function CreatePost() {
         <form className="stack" onSubmit={(e) => { e.preventDefault(); submit(false); }}>
           <fieldset className="card flat" style={{ margin: 0 }}>
             <legend className="visually-hidden">Post type</legend>
-            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">1.</span> What would you like to share?</h2>
+            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n" aria-hidden="true">1</span><span className="visually-hidden">Step 1:</span> What would you like to share?</h2>
             <div className="choice-grid">
               {types.map((t) => (
                 <label className="choice" key={t}>
@@ -60,7 +60,7 @@ export default function CreatePost() {
             </div>
           </fieldset>
           <div className="card flat">
-            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">2.</span> <label htmlFor="title">Give your post a title</label></h2>
+            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n" aria-hidden="true">2</span><span className="visually-hidden">Step 2:</span> <label htmlFor="title">Give your post a title</label></h2>
             <input id="title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} aria-invalid={!!err} aria-describedby={err ? 'title-err' : undefined} />
             {err && <p id="title-err" className="small" style={{ color: 'var(--st-risk)', margin: '6px 0 0' }}>{err}</p>}
             <div className="field" style={{ marginTop: 'var(--s4)' }}>
@@ -71,7 +71,7 @@ export default function CreatePost() {
             </div>
           </div>
           <div className="card flat">
-            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">3.</span> <label htmlFor="body">Tell us more</label></h2>
+            <h2 className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n" aria-hidden="true">3</span><span className="visually-hidden">Step 3:</span> <label htmlFor="body">Tell us more</label></h2>
             <p className="small muted">What would you like to do? What is difficult now? What have you tried?</p>
             <textarea id="body" className="input" value={body} onChange={(e) => setBody(e.target.value)} placeholder="My goals and preferences…" />
             <div className="row" style={{ marginTop: 'var(--s3)' }}>
@@ -82,7 +82,7 @@ export default function CreatePost() {
             </div>
           </div>
           <section className="card flat stack" aria-labelledby="privacy-h">
-            <h2 id="privacy-h" className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n">4.</span> Privacy settings</h2>
+            <h2 id="privacy-h" className="num-step" style={{ fontSize: 'var(--fs-lg)' }}><span className="n" aria-hidden="true">4</span><span className="visually-hidden">Step 4:</span> Privacy settings</h2>
             <p className="small muted" style={{ marginTop: -8 }}>You choose who sees your post, and whether makers can.</p>
             <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack-sm">
               <legend className="bold small">Who can see your post?</legend>
