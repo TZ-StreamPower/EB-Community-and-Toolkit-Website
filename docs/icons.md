@@ -38,3 +38,17 @@ Owner: Tony. One icon set for the whole site, drawn after Mucha's 1902 *Document
 | rose | olive-50 | green-800 | green-400, poppy `#ECD3C9` / `#E2B9AD` | olive-500 |
 
 After changing `glyphs.ts`, regenerate the standalone SVGs so Figma and slides stay in step.
+
+## Mackintosh layer: lettering and line skeleton
+
+Mucha supplies the ornament (icons, emblems). Charles Rennie Mackintosh supplies the structure: tall verticals, thin double rules, the 2×2 square cluster and the Glasgow rose. All of it lives in `src/styles/mackintosh.css`, imported once in `src/main.tsx`, so it can be switched off in one line.
+
+- **Lettering:** headings (h1–h3), the brand and kickers use **Federo** (OFL, `@fontsource/federo`), the closest open web font to Glasgow Style lettering. Body text stays Atkinson Hyperlegible for readability. The commercial *Rennie Mackintosh* fonts (CRM Font Co) can replace Federo by changing `--font-letter` only, once a webfont licence is bought.
+- **Lines:**
+  - Section headings end in a long rule and the square cluster.
+  - The header has a thin double rule.
+  - Cards have an inner hairline frame, like leaded glass.
+  - On wide screens the hero has three rose-topped stems.
+  - The footer has a lattice band.
+- **New glyph:** `rose` (Glasgow rose).
+- **Simple View:** headings switch back to Atkinson Hyperlegible, and all line ornament is hidden.

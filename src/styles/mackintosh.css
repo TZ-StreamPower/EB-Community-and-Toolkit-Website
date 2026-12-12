@@ -1,0 +1,47 @@
+/* Mackintosh layer: lettering and line skeleton. Owner: Tony. See docs/icons.md.
+   Mucha supplies the ornament (icons, emblems); Mackintosh supplies the structure:
+   tall verticals, thin double rules, the 2×2 square cluster and the Glasgow rose. */
+@import '@fontsource/federo/400.css';
+
+:root {
+  /* Federo (OFL), the closest open web font to Glasgow Style lettering. A licensed
+     Rennie Mackintosh webfont can replace it here with no other change. */
+  --font-letter: 'Federo', 'Newsreader Variable', Georgia, serif;
+  --mk-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='12' viewBox='0 0 180 12'%3E%3Cpath d='M0 6h150' stroke='%232a472f' stroke-width='1.2'/%3E%3Cpath d='M0 9h120' stroke='%2392ab76' stroke-width='1'/%3E%3Crect x='158' y='1' width='4' height='4' fill='%232a472f'/%3E%3Crect x='164' y='1' width='4' height='4' fill='%232a472f'/%3E%3Crect x='158' y='7' width='4' height='4' fill='%232a472f'/%3E%3Crect x='164' y='7' width='4' height='4' fill='%23839d45'/%3E%3C/svg%3E");
+  --mk-stems: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='420' viewBox='0 0 56 420'%3E%3Cpath d='M14 40V420M28 24V420M42 40V420' stroke='%232a472f' stroke-width='1.2'/%3E%3Cpath d='M21 70V420M35 70V420' stroke='%2392ab76' stroke-width='1'/%3E%3Ccircle cx='14' cy='34' r='7' fill='%23ecd3c9' stroke='%232a472f' stroke-width='1.2'/%3E%3Cpath d='M10.149999999999999 35.4a3.8500000000000005 3.8500000000000005 0 0 1 7.700000000000001 0M11.9 32.25a2.4499999999999997 2.4499999999999997 0 0 1 4.2 0' fill='none' stroke='%232a472f' stroke-width='1'/%3E%3Ccircle cx='28' cy='16' r='9' fill='%23ecd3c9' stroke='%232a472f' stroke-width='1.2'/%3E%3Cpath d='M23.05 17.8a4.95 4.95 0 0 1 9.9 0M25.3 13.75a3.15 3.15 0 0 1 5.3999999999999995 0' fill='none' stroke='%232a472f' stroke-width='1'/%3E%3Ccircle cx='42' cy='34' r='7' fill='%23ecd3c9' stroke='%232a472f' stroke-width='1.2'/%3E%3Cpath d='M38.15 35.4a3.8500000000000005 3.8500000000000005 0 0 1 7.700000000000001 0M39.9 32.25a2.4499999999999997 2.4499999999999997 0 0 1 4.2 0' fill='none' stroke='%232a472f' stroke-width='1'/%3E%3Crect x='19' y='96' width='4' height='4' fill='%232a472f'/%3E%3Crect x='33' y='96' width='4' height='4' fill='%232a472f'/%3E%3Crect x='19' y='102' width='4' height='4' fill='%23839d45'/%3E%3Crect x='33' y='102' width='4' height='4' fill='%232a472f'/%3E%3C/svg%3E");
+  --mk-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 .5h24M0 9.5h24' stroke='%23b3bfcb' stroke-width='1'/%3E%3Crect x='4' y='3' width='4' height='4' fill='none' stroke='%2392ab76' stroke-width='1'/%3E%3Crect x='16' y='3' width='4' height='4' fill='%2392ab76'/%3E%3C/svg%3E");
+}
+
+/* Lettering: headings, brand and kickers. Body text stays Atkinson Hyperlegible. */
+h1, h2, h3 { font-family: var(--font-letter); font-weight: 400; letter-spacing: 0.005em; }
+h1 { letter-spacing: -0.005em; }
+.brand { font-family: var(--font-letter); font-weight: 400; letter-spacing: 0.02em; }
+.kicker { font-family: var(--font-letter); font-weight: 400; letter-spacing: 0.14em; font-size: calc(var(--fs-xs) * 1.1); }
+
+/* Section headings end in a long rule and the 2×2 square cluster. */
+.section > .container > h2::after { content: ''; display: block; width: 180px; height: 12px; margin-top: 12px; background: var(--mk-rule) no-repeat left center; }
+
+/* Header: a thin double rule instead of a single border. */
+.site-header { box-shadow: 0 3px 0 -1px var(--base-0), 0 4px 0 -1px var(--base-300); }
+
+/* Cards: an inner hairline frame, like a leaded glass panel. */
+.card { box-shadow: var(--shadow), inset 0 0 0 5px var(--base-0), inset 0 0 0 6px var(--base-200); }
+
+/* Hero: three tall stems topped with Glasgow roses at the right edge. */
+.hero { position: relative; }
+.hero::after { content: ''; position: absolute; right: max(12px, calc((100vw - 1240px) / 2 - 76px)); top: 24px; bottom: 0; width: 56px; background: var(--mk-stems) no-repeat top center; pointer-events: none; opacity: 0.85; }
+
+/* Footer: a lattice band along the top edge. */
+.site-footer { position: relative; }
+.site-footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--mk-lattice) repeat-x; }
+
+@media (max-width: 1360px) { .hero::after { display: none; } }
+
+/* Simple View: plain, highly legible lettering and no ornament. */
+html[data-view='simple'] h1, html[data-view='simple'] h2, html[data-view='simple'] h3,
+html[data-view='simple'] .brand, html[data-view='simple'] .kicker { font-family: var(--font-body); letter-spacing: normal; }
+html[data-view='simple'] .kicker, html[data-view='simple'] .brand { font-weight: 700; letter-spacing: 0.06em; }
+html[data-view='simple'] .brand { letter-spacing: normal; }
+html[data-view='simple'] .section > .container > h2::after,
+html[data-view='simple'] .hero::after,
+html[data-view='simple'] .site-footer::before { display: none; }
