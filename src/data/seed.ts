@@ -66,8 +66,8 @@ export const posts: Post[] = [
 
 export const needs: Need[] = [
   { id: 'n-1', postId: 'p-1', title: 'Drawing tools that are easier to hold', summary: 'Help explore ways to keep drawing, with goals defined by the participant.', ownerId: 'm-maya', displayName: 'Maya', activity: 'drawing', region: 'UK', skills: ['3D printing', 'Soft materials'], status: 'in-project', supporters: 18, interestedMakerIds: ['m-alex'], projectId: 'pr-1', createdAt: '2026-11-02' },
-  { id: 'n-2', postId: 'p-6', title: 'Organising daily care supplies', summary: 'Looking for a simpler way to find and organise everyday materials.', ownerId: 'm-sam', displayName: 'Sam', activity: 'home', region: 'UK', skills: ['Woodwork', 'Organising'], status: 'matching', supporters: 9, interestedMakerIds: [], createdAt: '2026-11-10' },
-  { id: 'n-3', title: 'A desk that works around me', summary: 'Small adjustments to make a school or home workspace more comfortable.', ownerId: 'm-jo', displayName: 'Jo', activity: 'school', region: 'IE', skills: ['Product design', 'Woodwork'], status: 'matching', supporters: 12, interestedMakerIds: [], createdAt: '2026-11-21' },
+  { id: 'n-2', postId: 'p-6', title: 'Organising daily care supplies', summary: 'Looking for a simpler way to find and organise everyday materials.', ownerId: 'm-sam', displayName: 'Sam', activity: 'home', region: 'UK', skills: ['Woodwork', 'Organising'], status: 'matching', supporters: 9, interestedMakerIds: ['m-alex'], createdAt: '2026-11-10' },
+  { id: 'n-3', title: 'A desk that works around me', summary: 'Small adjustments to make a school or home workspace more comfortable.', ownerId: 'm-jo', displayName: 'Jo', activity: 'school', region: 'IE', skills: ['Product design', 'Woodwork'], status: 'open', supporters: 12, interestedMakerIds: [], createdAt: '2026-11-21' },
   { id: 'n-4', title: 'Softer seams for a child\'s school uniform', summary: 'Clothing touches skin directly, so this needs professional input before any making.', ownerId: 'm-lin', displayName: 'Lin\'s mum', activity: 'dressing', region: 'CN', skills: ['Textiles'], status: 'paused', highRisk: true, supporters: 15, interestedMakerIds: ['m-noor'], createdAt: '2026-11-28' },
 ];
 
@@ -162,28 +162,87 @@ export const resources: Resource[] = [
     ],
     related: ['r-2', 'r-3', 'r-4'],
   },
+  // Records r-2 to r-5 used to copy the holder's goal, materials, steps and notes. Each has its own content now.
   {
     id: 'r-2', title: 'Care supplies organiser', type: 'guide', activity: 'home', authors: ['m-sam'], origin: 'Community post by Sam', licence: 'CC BY 4.0 (demo)',
     public: {
-      ...holderPublic, version: 'v1.0', summary: 'Make space for your own routine. A labelled tray and shelf layout for seeing what is running low at a glance.', goal: 'See all supplies in one place.',
-      suitableFor: ['Any home with a shelf or drawer'], notSuitableFor: ['Clinical storage guidance'], files: [], risks: [], review: 'reviewed', reviewNote: 'No skin contact. Community reviewed.',
-      materials: [{ id: 'mt-9', name: 'Shallow trays', qty: '4', unitCost: 2.5, supplier: 'Any homeware shop' }], steps: holderPublic.steps.slice(0, 1),
+      version: 'v1.0',
+      summary: 'Make space for your own routine. A labelled tray and shelf layout for seeing what is running low at a glance.',
+      goal: 'See all supplies in one place.',
+      suitableFor: ['Any home with a shelf or drawer'], notSuitableFor: ['Clinical storage guidance'],
+      preferences: 'Tray sizes, labels and colours to fit your own routine.',
+      consentScope: 'Sam shared the layout and the labels. No photos of people or of the home are included.',
+      files: [],
+      materials: [{ id: 'mt-9', name: 'Shallow trays', qty: '4', unitCost: 2.5, supplier: 'Any homeware shop' }],
+      steps: [
+        { id: 'st-21', title: 'Sort what you use every day', body: 'Put the supplies you reach for daily together. Keep spares somewhere else.', imageAlt: 'Everyday supplies laid out in groups on a table' },
+        { id: 'st-22', title: 'Give each group a tray and a label', body: 'Use large, plain labels. A colour per tray helps when you are tired.', imageAlt: 'Four shallow trays with large labels' },
+        { id: 'st-23', title: 'Check once a week', body: 'Look at each tray on the same day every week and note what is running low.', imageAlt: 'A tray with a short shopping note beside it' },
+      ],
+      risks: [], review: 'reviewed', reviewNote: 'No skin contact. Community reviewed.',
+      changeSummary: 'Published after community review.',
     },
     history: [{ version: 'v1.0', date: '2026-10-15', summary: 'Published', reason: 'Community reviewed' }], feedback: [], related: ['r-3'],
   },
   {
     id: 'r-3', title: 'Accessible desk organisation', type: 'design-file', activity: 'school', authors: ['m-sam', 'm-alex'], origin: 'Ideas Board', licence: 'CC BY 4.0 (demo)',
-    public: { ...holderPublic, version: 'v0.3', summary: 'Arrange your workspace around you. Laser-cut desk trays with rounded edges and easy-lift handles.', review: 'concept', reviewNote: 'Concept. Not yet tested by the community.', risks: [], files: [{ id: 'df-9', name: 'tray-set.svg', kind: 'CAD', version: 'v0.3', source: 'Sam' }] },
+    public: {
+      version: 'v0.3',
+      summary: 'Arrange your workspace around you. Laser-cut desk trays with rounded edges and easy-lift handles.',
+      goal: 'Keep everyday tools within easy reach on a small or shared desk.',
+      suitableFor: ['Desks at school, university or home', 'Keeping everyday tools within easy reach', 'Lifting with the whole hand instead of a pinch grip'],
+      notSuitableFor: ['Heavy or sharp items', 'Use before the cut edges have been sanded smooth'],
+      preferences: 'Tray sizes, handle positions and a left- or right-hand layout.',
+      consentScope: 'Shared by the makers. Comments from testers are included without names.',
+      files: [{ id: 'df-9', name: 'tray-set.svg', kind: 'CAD', version: 'v0.3', source: 'Sam' }],
+      materials: [
+        { id: 'mt-31', name: 'Plywood sheet, 3 mm', qty: '1 sheet', unitCost: 4.5, supplier: 'Timber or craft supplier', localNote: 'A makerspace often sells offcuts.' },
+        { id: 'mt-32', name: 'Fine sandpaper', qty: '2 sheets', unitCost: 0.4, supplier: 'Any hardware shop' },
+        { id: 'mt-33', name: 'Wood glue', qty: '1 small bottle', unitCost: 2, supplier: 'Any hardware shop' },
+      ],
+      steps: [
+        { id: 'st-31', title: 'Cut the tray set', body: 'Send the file to a laser cutter, or ask a local maker to cut it for you.', imageAlt: 'Flat tray parts cut from a plywood sheet' },
+        { id: 'st-32', title: 'Sand every edge', body: 'Sand until no edge feels sharp. Take your time with the handles.', imageAlt: 'A tray handle being sanded smooth' },
+        { id: 'st-33', title: 'Glue and arrange', body: 'Glue the sides, let them dry, then place the trays where your hand naturally rests.', imageAlt: 'Three finished trays arranged on a desk' },
+      ],
+      risks: [{ id: 'rk-31', text: 'Cut edges are sharp until they are sanded', status: 'open' }],
+      review: 'concept', reviewNote: 'Concept. Not yet tested by the community.',
+      changeSummary: 'Concept files shared from the Ideas Board for testing.',
+    },
     history: [{ version: 'v0.3', date: '2026-11-01', summary: 'Concept files', reason: 'Shared from Ideas Board for testing' }], feedback: [], related: ['r-2'],
   },
   {
     id: 'r-4', title: 'Open adaptation template', type: 'template', activity: 'home', authors: ['m-alex'], origin: 'Platform team', licence: 'CC0 (demo)',
-    public: { ...holderPublic, version: 'v1.0', summary: 'Record your goals, preferences and adaptation needs. Use it on your own or with a maker.', review: 'reviewed', reviewNote: 'Template. No physical product.', risks: [], materials: [], files: [{ id: 'df-8', name: 'adaptation-template.pdf', kind: 'PDF', version: 'v1.0', source: 'Platform team' }] },
+    public: {
+      version: 'v1.0',
+      summary: 'Record your goals, preferences and adaptation needs. Use it on your own or with a maker.',
+      goal: 'Say what you want to do and what would help, in your own words.',
+      suitableFor: ['Preparing to talk with a maker, therapist or teacher', 'Writing down a goal together with a carer', 'Any activity, not only drawing'],
+      notSuitableFor: ['Replacing an individual clinical assessment'],
+      preferences: 'Add or remove sections. Fill it in on paper, on screen or by voice.',
+      consentScope: 'A blank template. It contains no personal information.',
+      files: [{ id: 'df-8', name: 'adaptation-template.pdf', kind: 'PDF', version: 'v1.0', source: 'Platform team' }],
+      materials: [],
+      steps: [
+        { id: 'st-41', title: 'Describe the activity', body: 'Write what you want to do, and when and where you do it.', imageAlt: 'The first section of the template, filled in by hand' },
+        { id: 'st-42', title: 'Say what gets in the way', body: 'Note what is uncomfortable or difficult now, and what you have already tried.', imageAlt: 'The second section of the template with short notes' },
+        { id: 'st-43', title: 'Choose what to share', body: 'Tick the parts a maker may see. You can keep the rest to yourself.', imageAlt: 'The sharing section of the template with two boxes ticked' },
+      ],
+      risks: [], review: 'reviewed', reviewNote: 'Template. No physical product.',
+      changeSummary: 'First published version of the template.',
+    },
     history: [{ version: 'v1.0', date: '2026-09-01', summary: 'Published', reason: 'Template' }], feedback: [], related: ['r-1'],
   },
   {
+    // The guide belongs to Toolkit 001, so it shares that record's materials, steps and risks on purpose.
     id: 'r-5', title: 'Accessible making guide', type: 'guide', activity: 'drawing', authors: ['m-alex', 'm-maya'], projectId: 'pr-1', origin: 'Toolkit 001', licence: 'CC BY-SA 4.0 (demo)',
-    public: { ...holderPublic, version: 'v0.1', summary: 'Text and illustrated instructions for Toolkit 001. Choose the format that works for you.', files: [{ id: 'df-7', name: 'making-guide-accessible.txt', kind: 'PDF', version: 'v0.1', source: 'Project team' }, { id: 'df-6', name: 'making-guide-illustrated.pdf', kind: 'PDF', version: 'v0.1', source: 'Project team' }], reviewNote: 'Example guide. Follows the review status of Toolkit 001.' },
+    public: { ...holderPublic, version: 'v0.1', summary: 'Text and illustrated instructions for Toolkit 001. Choose the format that works for you.',
+      goal: 'Follow the making steps for Toolkit 001 in the format that works for you.',
+      suitableFor: ['Making Toolkit 001 at home or with a local maker', 'Screen readers: a plain-text version is included', 'Printing in large type'],
+      notSuitableFor: ['Other designs: the steps are specific to Toolkit 001'],
+      preferences: 'Plain text, large print or illustrated steps.',
+      files: [{ id: 'df-7', name: 'making-guide-accessible.txt', kind: 'PDF', version: 'v0.1', source: 'Project team' }, { id: 'df-6', name: 'making-guide-illustrated.pdf', kind: 'PDF', version: 'v0.1', source: 'Project team' }], reviewNote: 'Example guide. Follows the review status of Toolkit 001.',
+      changeSummary: 'Example guide written alongside Toolkit 001.' },
     history: [{ version: 'v0.1', date: '2026-11-28', summary: 'Example guide', reason: 'Written alongside Toolkit 001' }], feedback: [], related: ['r-1'],
   },
 ];
@@ -194,7 +253,7 @@ export const hub: HubEntry[] = [
   { id: 'h-3', name: 'EB community organisation (example)', type: 'organisation', country: 'United Kingdom', region: 'National', skills: ['Peer support', 'Signposting'], scope: 'Peer support, community activities and signposting to local services. Placeholder, not a confirmed partner.', contact: 'example.org', access: ['Phone', 'Email'] },
   { id: 'h-4', name: 'Local materials network (example)', type: 'supplier', country: 'United Kingdom', region: 'National', skills: ['Foam', 'Silicone'], scope: 'Explore material availability and small-batch making supplies in your area.', contact: 'example.com', access: ['Online ordering'] },
   { id: 'h-5', name: 'Specialist EB clinic (placeholder)', type: 'professional', country: 'United Kingdom', region: 'National', skills: ['Wound care', 'OT'], scope: 'Clinical questions belong with your own care team. Placeholder only.', contact: 'Your GP or care team', access: ['Referral'] },
-  { id: 'h-6', name: '蝴蝶宝贝 community group (placeholder)', type: 'organisation', country: 'China', region: 'Shanghai', skills: ['Peer support', 'Carers'], scope: 'Placeholder for a local carers network.', contact: 'example.cn', access: ['WeChat (demo)'] },
+  { id: 'h-6', name: 'Butterfly Children community group (placeholder)', type: 'organisation', country: 'China', region: 'Shanghai', skills: ['Peer support', 'Carers'], scope: 'Placeholder for a local carers network.', contact: 'example.cn', access: ['WeChat (demo)'] },
   { id: 'h-7', name: 'Toronto Textile Lab (demo)', type: 'maker', country: 'Canada', region: 'Ontario', skills: ['Textiles', 'Sewing'], scope: 'Seam-free garment prototyping.', contact: 'hello@example.ca', access: ['Step-free entry'] },
   { id: 'h-8', name: 'Occupational therapy service (placeholder)', type: 'professional', country: 'Ireland', region: 'Dublin', skills: ['OT', 'Assistive tech'], scope: 'Placeholder for assessment of assistive devices.', contact: 'Your care team', access: ['Referral'] },
 ];
