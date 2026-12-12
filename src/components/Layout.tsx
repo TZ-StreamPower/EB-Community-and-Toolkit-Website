@@ -69,6 +69,13 @@ export function Layout() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
+      {/* v3 Glasgow frame: the page sits inside a fixed frame with stem pillars at both sides (decoration only). */}
+      <div className="gs-frame" aria-hidden="true">
+        <span className="gs-pillar gs-left" /><span className="gs-pillar gs-right" />
+        <span className="gs-corner gs-tl" /><span className="gs-corner gs-tr" /><span className="gs-corner gs-bl" /><span className="gs-corner gs-br" />
+      </div>
+      {/* Page change: two cabinet doors open on each new page. Hidden when Reduce motion is on. */}
+      <div className="gs-doors" key={`doors-${loc.pathname}`} aria-hidden="true"><i /><i /></div>
       <div className="prototype-strip">
         <div className="container">
           <span><b>Prototype</b> · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.</span>
@@ -126,7 +133,7 @@ export function Layout() {
             </div>
           );
         })()}
-        <Outlet />
+        <div className="gs-page" key={loc.pathname}><Outlet /></div>
       </main>
 
       <footer className="site-footer">

@@ -12,7 +12,9 @@
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/federant": "^5.3.1",
     "@fontsource/federo": "^5.3.1",
+    "@fontsource/smythe": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
