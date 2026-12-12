@@ -1,5 +1,6 @@
 # Claude Code 接手说明 · Toolkit 001 与插画故事版
 
+当前出图请先读 [Midjourney v2 · 对齐 Claude PR #29](../docs/codex/EB-Midjourney-v2.md)，其中 A1、A2 的比例与接入路径优先。
 基线为合入 PR #23 的 3dcac6c。开始前核对当前 main、进行中的 PR 和 [协作约定](../AGENTS.md)。[英文验收清单](../docs/peer-review-round-2-toolkit.md) · [中文走查](../docs/EB-Toolkit-Review-ZH.txt) · [M6 九张原图](references/m6_2156_jugendstil-layout/README.md)
 
 ## 先解决一个真实任务
