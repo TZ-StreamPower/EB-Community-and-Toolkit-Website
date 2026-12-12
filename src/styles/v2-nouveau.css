@@ -1,0 +1,160 @@
+/* v2 Nouveau: the reworked UI layer. Owner: Tony. Loaded last (main.tsx).
+   Tone from the Midjourney round (Mucha ornament, Mackintosh structure), applied with restraint:
+   - Ornament sits only at edges and thresholds: page heads, dialogs, the footer. Content areas stay plain.
+   - Structure is drawn with hairlines: double rules, thin inner frames, the 2×2 square cluster.
+   - One warm paper surface for content, on the existing grey-blue page. Colour stays the current palette,
+     plus a dusty rose used only as a small accent.
+   - Simple View removes every ornament and keeps the plain surfaces. */
+
+:root {
+  --paper: #fbfaf5;          /* content surfaces: cards, dialogs, inputs */
+  --paper-2: #f5f3ea;        /* quiet panels */
+  --hair: #d8dccf;           /* hairline frames on paper */
+  --rose-100: #f3e3de;
+  --rose-300: #e2b9ad;
+  --rose-700: #8f4f45;       /* 6.1:1 on paper */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 0 rgba(42, 71, 47, 0.04), 0 10px 28px -22px rgba(31, 42, 43, 0.28);
+  --ring: inset 0 0 0 1px var(--paper), inset 0 0 0 2px var(--hair); /* the inner hairline of a double frame */
+}
+html[data-view='simple'] { --shadow: none; }
+
+/* ---------- Surfaces ---------- */
+.card, .dialog, .drawer, .account-menu, .input, select.input, textarea.input, .choice span, .comment-box { background: var(--paper); }
+.card { border-color: var(--hair); box-shadow: var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px #e9ebe1; }
+.card.flat { box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px #e9ebe1; }
+.card.quiet, .panel, .band-steps, .consent-bar, .file-row, .step-row { background: var(--paper-2); }
+.card.quiet { box-shadow: none; }
+a.card:hover { transform: none; border-color: var(--green-400); }
+.card.selected, .card.pickable.selected { border: 1px solid var(--olive-700); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--olive-500), var(--shadow); }
+.card.pickable:hover { border-color: var(--green-400); }
+.card-foot, .panel hr, .card hr, .comment + .comment { border-color: var(--hair); }
+
+/* ---------- Header and navigation ---------- */
+.site-header { background: rgba(251, 250, 245, 0.96); }
+.main-nav a { border-bottom-width: 3px; }
+.main-nav a.active { border-bottom: 3px double var(--olive-500); font-weight: 700; }
+.account-btn, .icon-btn { border-color: var(--hair); background: var(--paper); }
+.avatar { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--hair); }
+
+/* ---------- Page head: title, Mackintosh rule, one section frieze at the right edge ---------- */
+.page-head { position: relative; padding-block: var(--s7) var(--s6); }
+.page-head h1::after { width: 180px; height: 12px; border-radius: 0; margin-top: var(--s3); background: var(--mk-rule) no-repeat left center; }
+.page-head .lede { max-width: 58ch; }
+@media (min-width: 1100px) {
+  .page-head::after { content: ''; position: absolute; right: 0; top: calc(var(--s7) - 8px); width: 300px; height: 132px; background: no-repeat right bottom / contain; pointer-events: none; opacity: 0.9; }
+  .page-head:has(.chips)::after { display: none; } /* the head already carries filters at the right */
+  main[data-section='community'] .page-head::after { background-image: url('../assets/ornaments/frieze-community.svg'); }
+  main[data-section='cocreate'] .page-head::after { background-image: url('../assets/ornaments/frieze-cocreate.svg'); }
+  main[data-section='toolkit'] .page-head::after { background-image: url('../assets/ornaments/frieze-toolkit.svg'); }
+  main[data-section='resources'] .page-head::after { background-image: url('../assets/ornaments/frieze-resources.svg'); }
+  main[data-section='showcase'] .page-head::after { background-image: url('../assets/ornaments/frieze-showcase.svg'); }
+  main[data-section='me'] .page-head::after { background-image: url('../assets/ornaments/frieze-me.svg'); }
+}
+.breadcrumb { letter-spacing: 0.12em; }
+
+/* Scenery steps back: the frieze now marks the section, so the photo wash is lighter and the PNG plants go. */
+.scenery > img:first-child { opacity: 0.14; }
+.scenery-clouds > img:first-child { opacity: 0.2; }
+.scenery-water > img:first-child, .scenery-tiles > img:first-child, .scenery-canopy > img:first-child { opacity: 0.1; }
+main:not([data-section='home']) .botanical { display: none; }
+
+/* ---------- Home hero and tiles: arched windows ---------- */
+.hero .media { border-radius: 46% 46% var(--radius) var(--radius) / 16% 16% var(--radius) var(--radius); border-color: var(--hair); box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--hair); }
+.tile .media { border-radius: 40% 40% var(--radius-sm) var(--radius-sm) / 14% 14% var(--radius-sm) var(--radius-sm); }
+.tile .kicker::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; background: var(--rose-300); vertical-align: middle; }
+.section > .container > h2 { margin-bottom: var(--s5); }
+
+/* ---------- Buttons: pill with an inner double ring ---------- */
+.btn { border-radius: 999px; }
+.btn-primary { background: var(--olive-700); box-shadow: inset 0 0 0 2px var(--olive-700), inset 0 0 0 3px rgba(255, 255, 255, 0.5); }
+.btn-primary:hover { box-shadow: inset 0 0 0 2px var(--olive-800), inset 0 0 0 3px rgba(255, 255, 255, 0.6); }
+.btn-secondary { background: var(--paper); border-color: var(--green-400); color: var(--headline); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--hair); }
+.btn-secondary:hover { border-color: var(--headline); color: var(--headline); }
+.btn-quiet { border-radius: 999px; }
+.band-deep .btn-secondary { box-shadow: none; }
+.seg a, .seg button { border-radius: 999px; background: var(--paper); }
+.seg [aria-current='page'], .seg [aria-pressed='true'], .seg [aria-selected='true'] { box-shadow: inset 0 0 0 2px var(--olive-700), inset 0 0 0 3px rgba(255, 255, 255, 0.5); }
+
+/* ---------- Chips, tabs, lists ---------- */
+.chip { background: var(--paper); border-color: var(--hair); }
+.chip:hover { border-color: var(--green-400); }
+.chip[aria-pressed='true'] { background: var(--olive-700); border-color: var(--olive-700); box-shadow: inset 0 0 0 2px var(--olive-700), inset 0 0 0 3px rgba(255, 255, 255, 0.45); }
+.tag { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--hair); }
+.tag.green { box-shadow: none; }
+.tabs button { border-radius: 999px; }
+.tabs button[aria-selected='true'] { background: var(--paper); border-color: var(--green-400); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--hair); }
+.page-tabs { border-bottom-color: var(--hair); }
+.page-tabs [aria-current='page'], .page-tabs [aria-selected='true'] { border-bottom: 3px double var(--olive-500); }
+.side-list button, .side-list a { border-radius: 0; }
+.side-list { border-left: 1px solid var(--hair); }
+.side-list button:hover, .side-list a:hover { background: var(--paper-2); }
+.side-list [aria-pressed='true'], .side-list [aria-current='true'] { background: transparent; box-shadow: inset 2px 0 0 var(--olive-500); position: relative; }
+.side-list [aria-pressed='true']::after, .side-list [aria-current='true']::after { content: ''; margin-left: auto; width: 10px; height: 10px; background: url('../assets/ornaments/squares.svg') no-repeat center / contain; }
+
+/* ---------- Status: growth glyph in place of the dot ---------- */
+.status { gap: 6px; padding: 3px 12px 3px 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.status::before { width: 15px; height: 15px; border-radius: 0; background: currentColor; -webkit-mask: var(--stage) no-repeat center / contain; mask: var(--stage) no-repeat center / contain; }
+.status.concept { --stage: url('../assets/ornaments/status-seed.svg'); }
+.status.review-pending { --stage: url('../assets/ornaments/status-bud.svg'); }
+.status.professional-review { --stage: url('../assets/ornaments/status-opening.svg'); }
+.status.reviewed { --stage: url('../assets/ornaments/status-bloom.svg'); }
+.status.risk { --stage: none; }
+.status.risk::before { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---------- Notices: a left double rule instead of a box ---------- */
+.notice { border: 0; border-left: 4px double currentColor; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--ink); }
+.notice.info { border-left-color: var(--blue-400); }
+.notice.safety { border-left-color: #c4766a; }
+.notice.ok { border-left-color: var(--green-400); }
+.notice, .notice.proto { border-left-color: var(--base-400); }
+.notice.proto { border: 1px dashed var(--base-400); border-radius: var(--radius-sm); background: transparent; }
+
+/* ---------- Forms ---------- */
+.input, select.input, textarea.input { border-color: #c9cfc0; }
+.input:focus { border-color: var(--olive-700); box-shadow: 0 0 0 3px var(--olive-50); }
+.choice span { border-color: #c9cfc0; }
+.choice input:checked + span { background: var(--paper); border-color: var(--olive-700); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--olive-500); }
+.drop-zone { border: 1px dashed var(--green-400); background: var(--paper); box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--hair); }
+
+/* Create a post: numbered seals. */
+.num-step { align-items: center; }
+.num-step .n { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; font-family: var(--font-letter); font-size: var(--fs-md); line-height: 1; color: var(--headline); background: var(--olive-50); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--green-400); }
+
+/* Co-create workspace progress: hairline stem, square marker at the current step. */
+.cc-steps li::before { height: 3px; border-radius: 0; }
+.cc-steps li.current::after { content: ''; position: absolute; top: -3px; left: calc(50% - 4px); width: 9px; height: 9px; background: var(--olive-500); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--olive-500); }
+.timeline { border-left: 1px solid var(--green-400); }
+.timeline li::before { border-radius: 0; width: 9px; height: 9px; left: -5px; border-width: 1.5px; background: var(--paper); }
+
+/* ---------- Dialogs and drawer: double frame, lily crest above the title ---------- */
+.dialog { border-radius: var(--radius-lg); padding-top: calc(var(--s6) + 22px); position: relative; box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--hair), 0 30px 80px -30px rgba(0, 0, 0, 0.4); }
+.dialog::before { content: ''; position: absolute; top: 12px; left: 50%; width: 220px; height: 40px; transform: translateX(-50%); background: url('../assets/ornaments/crest.svg') no-repeat center / contain; pointer-events: none; }
+.drawer { box-shadow: inset 6px 0 0 var(--paper), inset 7px 0 0 var(--hair), -20px 0 60px -30px rgba(0, 0, 0, 0.4); }
+.dialog .icon-btn, .drawer .icon-btn { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--hair); }
+.dialog-backdrop { background: rgba(31, 42, 43, 0.3); }
+
+/* ---------- Toast: deep green pill with a light inner ring ---------- */
+.toast { box-shadow: inset 0 0 0 3px var(--green-900), inset 0 0 0 4px rgba(232, 233, 192, 0.45), var(--shadow); }
+
+/* ---------- Actions ---------- */
+.act.heart[aria-pressed='true'] { color: var(--rose-700); background: var(--rose-100); }
+.cta-link { font-family: var(--font-letter); font-weight: 400; }
+
+/* ---------- Deep bands: thin inner frame ---------- */
+.band-deep { box-shadow: inset 0 0 0 8px var(--green-900), inset 0 0 0 9px rgba(232, 233, 192, 0.35); }
+
+/* ---------- Simple View: no ornament, plain shapes, same functions ---------- */
+html[data-view='simple'] .page-head::after,
+html[data-view='simple'] .dialog::before,
+html[data-view='simple'] .side-list [aria-pressed='true']::after,
+html[data-view='simple'] .side-list [aria-current='true']::after,
+html[data-view='simple'] .tile .kicker::before { display: none; }
+html[data-view='simple'] .page-head h1::after { background: var(--olive-500); width: 48px; height: 4px; }
+html[data-view='simple'] .dialog { padding-top: var(--s6); }
+html[data-view='simple'] .card, html[data-view='simple'] .btn, html[data-view='simple'] .chip,
+html[data-view='simple'] .tabs button, html[data-view='simple'] .dialog, html[data-view='simple'] .band-deep,
+html[data-view='simple'] .drop-zone, html[data-view='simple'] .avatar { box-shadow: none; }
+html[data-view='simple'] .card.selected { box-shadow: 0 0 0 1px var(--olive-700); }
