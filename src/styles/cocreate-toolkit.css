@@ -7,3 +7,12 @@
 .cc-review-img { margin-top: var(--s3); }
 /* Simple View hides images, so the text takes the full width */
 html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
+
+/* Toolkit Library (06A): result counts on filter options, active filters, empty state */
+.tk-count { margin-left: auto; padding-left: var(--s2); font-size: var(--fs-xs); font-weight: 400; color: var(--ink-muted); }
+.tk-active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.tk-active .chip { background: var(--olive-100); border-color: var(--olive-500); }
+.tk-empty { border: 1px dashed var(--sand-400); border-radius: var(--radius); background: var(--sand-50); }
+.tk-empty h3 { margin: 0 0 var(--s2); color: var(--ink); }
+.tk-empty p { max-width: 52ch; margin-inline: auto; }
+.tk-empty .row { justify-content: center; margin-block: var(--s4); }
