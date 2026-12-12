@@ -1,10 +1,11 @@
-/* Content for the playground. It reuses the site's own seed data and illustrations, so
-   every motion is tried on real EB content (read only: nothing here changes the site). */
+/* "A Living Archive": toolkit records, showcase pieces and community stories as one list,
+   each with its own picture and the page it opens. Used by the home page shelf and the
+   playground. Read only: it reuses the site's seed data and illustrations. */
 
-import { resources, showcase, posts } from '../../data/seed';
-import { url, sceneFor, scenes } from '../../data/illustrations';
-import type { ShelfItem } from '../components/SpineShelf';
-import type { FanItem } from '../components/FanStack';
+import { resources, showcase, posts } from '../data/seed';
+import { url, sceneFor, scenes } from '../data/illustrations';
+import type { ShelfItem } from './components/SpineShelf';
+import type { FanItem } from './components/FanStack';
 
 /* Each record gets its own picture, so cards on the shelf are told apart at a glance:
    the best keyword match first, then any scene not used yet. */
@@ -26,6 +27,8 @@ const extra = (text: string, i: number, alt = false) => sceneFor(text, alt) ?? u
 export interface ArchiveRecord extends ShelfItem {
   summary: string;
   meta: string;
+  /** the page this record opens */
+  href: string;
   versions: { label: string; src: string }[];
 }
 
@@ -38,6 +41,7 @@ export const archive: ArchiveRecord[] = [
     alt: `Illustration for ${r.title}`,
     summary: r.public?.summary ?? r.draft?.summary ?? '',
     meta: `${r.licence} · ${r.origin}`,
+    href: `/toolkit/${r.id}`,
     versions: [
       { label: r.public?.version ?? 'v0.1', src: extra(r.title, i + 1, true) },
       { label: r.draft?.version ?? 'Concept', src: extra('concept sketch', i + 2) },
@@ -51,6 +55,7 @@ export const archive: ArchiveRecord[] = [
     alt: `Illustration for ${s.title}`,
     summary: s.description,
     meta: `Showcase · ${s.kind}`,
+    href: '/showcase',
     versions: [
       { label: 'Story', src: extra(s.title, i + 4, true) },
       { label: 'Process', src: extra(s.kind, i + 5) },
@@ -64,6 +69,7 @@ export const archive: ArchiveRecord[] = [
     alt: `Illustration for ${p.title}`,
     summary: p.body ?? '',
     meta: 'Community',
+    href: `/community/${p.id}`,
     versions: [
       { label: 'Post', src: extra(p.title, i + 7, true) },
       { label: 'Reply', src: extra('community chat', i) },

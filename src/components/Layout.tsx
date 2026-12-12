@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useDemo } from '../store/demo';
 import { Avatar, BrandMark, Dialog, Icon, Toast } from './ui';
 import { backgrounds, botanicals, url } from '../data/illustrations';
+import { TransitionOutlet, useSiteMotion } from '../motion/site';
 
 /* Scenery sits behind the top of each section, faded, so content stays first. */
 const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] = [
@@ -33,6 +34,9 @@ export function Layout() {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const loc = useLocation();
+  const motion = useSiteMotion(settings);
+  // the path whose page is on screen; it trails loc.pathname while a transition covers the screen
+  const [shownPath, setShownPath] = useState(loc.pathname);
 
   useEffect(() => {
     if (!accountOpen) return;
@@ -58,9 +62,13 @@ export function Layout() {
   useEffect(() => {
     setMenuOpen(false);
     setAccountOpen(false);
+  }, [loc.pathname]);
+
+  // scroll and focus move when the new page is actually shown (under the transition's cover)
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     document.getElementById('main')?.focus({ preventScroll: true });
-  }, [loc.pathname]);
+  }, [shownPath]);
 
   return (
     <>
@@ -112,7 +120,7 @@ export function Layout() {
 
       <main id="main" tabIndex={-1} style={{ outline: 'none' }} className="has-scenery">
         {(() => {
-          const hit = scenery.find(([re]) => re.test(loc.pathname));
+          const hit = scenery.find(([re]) => re.test(shownPath));
           if (!hit) return null;
           const [, bg, plant] = hit;
           return (
@@ -122,7 +130,7 @@ export function Layout() {
             </div>
           );
         })()}
-        <Outlet />
+        <TransitionOutlet tokens={motion} onSwap={setShownPath} />
       </main>
 
       <footer className="site-footer">

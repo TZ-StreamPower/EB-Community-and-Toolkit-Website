@@ -42,6 +42,11 @@ export class Spring {
     this.velocity = 0;
   }
 
+  /** close enough that the eye sees it as arrived (used for state and announcements) */
+  settled() {
+    return Math.abs(this.value - this.target) < 0.01 && Math.abs(this.velocity) < 0.05;
+  }
+
   moving() {
     return Math.abs(this.value - this.target) > 1e-4 || Math.abs(this.velocity) > 1e-4;
   }

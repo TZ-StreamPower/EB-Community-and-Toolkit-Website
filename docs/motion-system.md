@@ -1,6 +1,12 @@
 # EB Motion Design System
 
-Status: **playground only**. Nothing in this system is used by the site's pages yet. It goes into production only after Tony confirms the look in the playground.
+Status: **on the live site since 12 Dec** (Tony approved). The playground stays as the place to try changes first.
+
+What is live:
+- **P1, page transition** (`src/motion/site.tsx`, used in `Layout.tsx`). Every route change runs the matrix: tiles cover the screen, the page is swapped, scrolled to the top and focused underneath, the tiles open onto the new page, and its main heading rises through a mask. It uses variation B, and variation C in Simple View. There is no motion when the site's "Reduce motion" setting or the OS setting is on. The work flows stay instant: create a post, the project workspace, and toolkit editing.
+- **P2, "A living archive" shelf on the home page** (`Home.tsx`). This is the REF-02 shelf with toolkit records, showcase pieces and community stories. Open goes to the record's page. Arrow keys, buttons and the list view all work.
+
+Not yet: de-pixelated images and the card fan on content pages (P3, P4). Those pages belong to other owners and need their agreement first.
 
 Order of work, as agreed: reference fidelity first, EB adaptation second, production integration last.
 
@@ -70,9 +76,9 @@ Measured in headless Chromium at 1360 × 900 (details in `references/motion/test
 
 Headless frame timing is a guide, not a guarantee. Before production, check the same demos on a real phone with the playground's frame counter.
 
-## How to put a component on a page later
+## How it was put on the site, and what comes next
 
-Not done yet. When the look is confirmed:
+Steps 1 to 3 and the home page part of step 4 are done:
 
 1. Import `motion.css` once in `src/main.tsx`.
 2. Use `variants.B` (or the tuned values) with `reducedMotion: prefersReducedMotion()`.

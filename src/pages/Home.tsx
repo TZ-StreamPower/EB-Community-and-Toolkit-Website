@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon, Placeholder, type Tone } from '../components/ui';
 import { sceneUrl, type Scene } from '../data/illustrations';
+import { useDemo } from '../store/demo';
+import { SpineShelf } from '../motion/components/SpineShelf';
+import { archive } from '../motion/archive';
+import { useSiteMotion } from '../motion/site';
 
 
 const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string; scene: Scene }[] = [
@@ -16,6 +20,8 @@ const sessions: { n: string; kicker: string; title: string; text: string; to: st
 export default function Home() {
   const [q, setQ] = useState('');
   const nav = useNavigate();
+  const { settings } = useDemo();
+  const motion = useSiteMotion(settings);
   const go = (e: React.FormEvent) => {
     e.preventDefault();
     nav(`/toolkit?q=${encodeURIComponent(q)}`);
@@ -56,6 +62,18 @@ export default function Home() {
                 <p>{s.text}</p>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section archive-section" aria-labelledby="archive-h" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="archive-head">
+            <h2 id="archive-h">A living archive</h2>
+            <p className="muted">Open toolkits, creative work and stories from the community. Drag or swipe the shelf, use the arrow keys, or show it as a list.</p>
+          </div>
+          <div className="archive-shelf">
+            <SpineShelf items={archive} tokens={motion} label="A living archive" anchor={0.36} onOpen={(it) => nav(archive.find((a) => a.id === it.id)?.href ?? '/toolkit')} />
           </div>
         </div>
       </section>

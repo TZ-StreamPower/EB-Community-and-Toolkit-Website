@@ -8,7 +8,7 @@ import { Depixelate } from '../components/Depixelate';
 import { MaskedText } from '../components/MaskedText';
 import { FanStack } from '../components/FanStack';
 import { SpineShelf, type ShelfItem } from '../components/SpineShelf';
-import { archive, fanItems, heroImages } from './data';
+import { archive, fanItems, heroImages } from '../archive';
 import type { MotionTokens } from '../tokens';
 
 export interface DemoProps {

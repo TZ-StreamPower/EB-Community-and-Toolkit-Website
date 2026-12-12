@@ -60,7 +60,7 @@ Toolkit is the key design feature, so it is split screen by screen. Toolkit-only
 
 ## Motion Design System (Tony, from 12 Dec)
 
-Playground first. Nothing goes on the live pages until Tony confirms the look. See `docs/motion-system.md`.
+Playground first, then the live site after Tony's go-ahead (12 Dec). See `docs/motion-system.md`.
 
 | # | Task | Files | Status |
 |---|---|---|---|
@@ -69,9 +69,9 @@ Playground first. Nothing goes on the live pages until Tony confirms the look. S
 | ☑ M2 | Components: matrix transition, de-pixelation, masked type, fan cards, spine shelf | `src/motion/components/` | done 12 Dec |
 | ☑ M3 | Motion Playground with replay, pause, slow motion, tuning, device preview, reference clips | `motion-lab.html`, `src/motion/lab/` | done 12 Dec |
 | ☑ M4 | Accessibility and performance check | `scripts/motion-check.cjs` | done 12 Dec |
-| ☐ M5 | Tony reviews the playground and picks values | — | waiting |
-| ☐ M6 | P1 global page transition on the site | `Layout.tsx` | after M5 |
-| ☐ M7 | P2 Toolkit Library / archive shelf, P3 community stories, P4 components | page files | after M6 |
+| ☑ M5 | Tony reviews the playground and approves deployment | — | done 12 Dec |
+| ☑ M6 | P1 global page transition on the site (not in the work flows) | `Layout.tsx`, `src/motion/site.tsx` | done 12 Dec |
+| ◐ M7 | P2 archive shelf on Home done; P3 community stories, P4 components need page owners' agreement | page files | in progress |
 
 ## Mock data shapes (agreed)
 

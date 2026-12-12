@@ -158,7 +158,7 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
         captionTitle.current.textContent = items[idx].title;
         captionNum.current.textContent = pad(idx + 1);
       }
-      const resting = !s.moving() && !d.on;
+      const resting = s.settled() && !d.on;
       if (resting && settledAt !== idx) {
         settledAt = idx;
         setActive(idx);
@@ -238,7 +238,7 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
 
   const onCardClick = (i: number) => {
     if (suppressClick.current) return;
-    if (i === Math.round(spring.current.target) && !spring.current.moving()) onOpen?.(items[i], i);
+    if (i === Math.round(spring.current.target) && spring.current.settled()) onOpen?.(items[i], i);
     else goTo(i);
   };
 
