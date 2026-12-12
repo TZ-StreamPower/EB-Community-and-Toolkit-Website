@@ -22,8 +22,8 @@
 
 | # | 发现 | 建议 | 归属 |
 |---|---|---|---|
-| A | 首页搜 “grip” 返回 0 条，而 Toolkit 001 正是握套。`searchText` 不含 tags 或同义词 | 把 tags 和常用词（grip、holder、pen、organiser）加进搜索文本；零结果时给 “Did you mean” 或回到全部 | ToolkitLibrary.tsx，PR 29 / James，已转告 |
-| B | 同一版块三种叫法：导航 “Toolkit”、页脚 “Solutions & Toolkit”、页面 h1 “Solutions Library”；`/toolkit/manage` 的 h1 也是 “Solutions Library” | 统一为一个名字，manage 页 h1 改为 “Manage toolkits” | Tony + James |
+| A | 首页搜 “grip” 返回 0 条，而 Toolkit 001 正是握套。`searchText` 不含 tags 或同义词 | 把 tags 和常用词（grip、holder、pen、organiser）加进搜索文本；零结果时给 “Did you mean” 或回到全部 | 已在 PR 29 `aeee448` 修复：按记录加关键词，“grip” 返回 001 和 005 |
+| B | 同一版块三种叫法：导航 “Toolkit”、页脚 “Solutions & Toolkit”、页面 h1 “Solutions Library”；`/toolkit/manage` 的 h1 也是 “Solutions Library” | 统一为一个名字，manage 页 h1 改为 “Manage toolkits” | manage 页 h1 已在 PR 29 `aeee448` 改为 “Contribute & manage”；导航与页脚的叫法仍待 Tony + James 统一 |
 | C | 页面转场：每次点顶层导航都整屏方块覆盖，约 0.5 秒后才换页，总长约 1 秒。来回切换时偏重，对手部操作成本高的用户尤其明显 | 只在一次会话里首次进入某版块时播放，或总时长压到 ~400ms；Reduce motion 已能关闭 | Tony（动效设计决定） |
 | D | Showcase 的 4 个 “Meet the creator / View project” 都只弹 “prototype placeholder” 提示，是死胡同 | 链到对应的社区帖或 Co-create 项目 | Tony |
 | E | 插画库只有 8 个场景 × 2 版，同一张图在首页、社区、Showcase 反复出现（hang-artwork 共 4 次） | 见下方补图清单 | Tony 出图，Claude 接入 |
