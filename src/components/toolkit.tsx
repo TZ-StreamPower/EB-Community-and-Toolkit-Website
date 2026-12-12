@@ -46,6 +46,13 @@ export const sentStatusLabel: Record<ResourceFeedback['status'], string> = {
   'revision-requested': 'Being used in the next revision',
 };
 
+// How a piece of public feedback is labelled on the record's page.
+export const feedbackStatusLabel: Record<ResourceFeedback['status'], string> = {
+  new: 'New',
+  recorded: 'Recorded by the authors',
+  'revision-requested': 'Being used in the next revision',
+};
+
 // The making skill a record needs, read from its design files, so "Find a local maker" can carry it to the Resource Hub.
 export const makingSkill = (c: ResourceContent) =>
   c.files.some((f) => f.kind === 'STL') ? '3D printing' : c.files.some((f) => /\.svg$/i.test(f.name)) ? 'laser cutting' : undefined;
