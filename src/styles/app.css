@@ -406,3 +406,23 @@ html[data-motion='reduced'] .cta-link, html[data-motion='reduced'] .cta-link svg
   .header-tools .a11y-btn, .account-btn svg { display: none; }
   .account-btn { padding: 0 2px; }
 }
+
+/* ---------- Site audit 12 Dec (Claude): small fixes ---------- */
+/* footer links and buttons get a 44 px target, as CONTRIBUTING.md asks */
+.site-footer ul { gap: 0; }
+.site-footer ul a, .site-footer ul button { display: inline-flex; align-items: center; min-height: 44px; }
+/* prototype strip: short text on phones so the page starts higher */
+.prototype-strip .strip-short { display: none; }
+.prototype-strip button { min-height: 32px; }
+/* Simple View hides pictures, so the updates column takes the full width */
+html[data-view='simple'] .updates-grid { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
+@media (max-width: 600px) {
+  .prototype-strip .strip-long { display: none; }
+  .prototype-strip .strip-short { display: inline; }
+  .prototype-strip button { min-height: 36px; }
+  /* home entry points: picture beside the text, so all six fit in about two screens */
+  .session-grid { row-gap: var(--s4) !important; }
+  .session-grid .tile { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--s4); align-items: start; }
+  .session-grid .tile .media { grid-row: 1 / span 3; aspect-ratio: 1; margin: 0; border-radius: var(--radius); }
+  .session-grid .tile h3 { margin-top: 2px; }
+}

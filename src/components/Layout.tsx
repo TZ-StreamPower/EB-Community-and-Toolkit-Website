@@ -16,6 +16,23 @@ const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] 
   [/^\/me/, 'meadow'],
 ];
 
+/* One title per page, so a tab, history entry or screen reader says where you are. */
+const titles: [RegExp, string][] = [
+  [/^\/$/, 'Home'],
+  [/^\/community\/new/, 'Create a post'],
+  [/^\/community\/./, 'Community post'],
+  [/^\/community/, 'Community'],
+  [/^\/co-create\/projects\//, 'Project workspace'],
+  [/^\/co-create/, 'Co-create'],
+  [/^\/toolkit\/manage/, 'Manage toolkits'],
+  [/^\/toolkit\/[^/]+\/manage/, 'Edit toolkit'],
+  [/^\/toolkit\/./, 'Toolkit'],
+  [/^\/toolkit/, 'Solutions Library'],
+  [/^\/resources/, 'Resources'],
+  [/^\/showcase/, 'Showcase & Support'],
+  [/^\/me/, 'My space'],
+];
+
 const nav = [
   { to: '/', label: 'Home', end: true },
   { to: '/community', label: 'Community' },
@@ -64,18 +81,29 @@ export function Layout() {
     setAccountOpen(false);
   }, [loc.pathname]);
 
-  // scroll and focus move when the new page is actually shown (under the transition's cover)
+  // scroll and focus move when the new page is actually shown (under the transition's cover).
+  // A link with an anchor (e.g. /showcase#partner) lands on that section instead of the top.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    document.getElementById('main')?.focus({ preventScroll: true });
-  }, [shownPath]);
+    if (shownPath !== loc.pathname) return;
+    const title = titles.find(([re]) => re.test(shownPath))?.[1] ?? 'Page not found';
+    document.title = `${title} · EB Community (prototype)`;
+    const target = loc.hash.length > 1 ? document.getElementById(decodeURIComponent(loc.hash.slice(1))) : null;
+    if (target) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+  }, [shownPath, loc.pathname, loc.hash]);
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
       <div className="prototype-strip">
         <div className="container">
-          <span><b>Prototype</b> · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.</span>
+          <span><b>Prototype</b><span className="strip-long"> · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.</span><span className="strip-short"> · mock data, not medical advice</span></span>
           <span className="row" style={{ gap: 8 }}>
             <button onClick={() => setAboutOpen(true)}>About this demo</button>
             <button onClick={() => { resetDemo(); toast('Demo data reset'); }}>Reset demo</button>
@@ -160,9 +188,9 @@ export function Layout() {
             <div>
               <h3>Your community</h3>
               <ul>
-                <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, minHeight: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setA11yOpen(true)}>Accessibility</button></li>
-                <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, minHeight: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setAboutOpen(true)}>Privacy & consent</button></li>
-                <li><Link to="/community">Community guidelines</Link></li>
+                <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setA11yOpen(true)}>Accessibility</button></li>
+                <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setAboutOpen(true)}>Privacy & consent</button></li>
+                <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setAboutOpen(true)}>Community guidelines</button></li>
               </ul>
             </div>
           </div>
@@ -209,7 +237,7 @@ export function Layout() {
         </>
       )}
 
-      <Dialog open={aboutOpen} onClose={() => setAboutOpen(false)} title="About this demo">
+      <Dialog open={aboutOpen} onClose={() => setAboutOpen(false)} title="About this demo, privacy and consent">
         <div className="stack small">
           <p>This is a high-fidelity prototype for the UCL FGTDD group project <i>An Inclusive Global–Local Maker Community for People Living with EB</i>.</p>
           <p><b>Privacy & consent:</b> nothing is shared with makers unless the author switches on maker collaboration for that post. It is off by default.</p>
