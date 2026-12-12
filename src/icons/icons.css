@@ -1,0 +1,18 @@
+/* Nouveau icon set. Owner: Tony. See docs/icons.md. */
+.ni { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; overflow: visible; }
+.ni .t { fill: currentColor; fill-opacity: var(--ni-tint, .16); }
+.ni .f { fill: currentColor; stroke: none; }
+/* Active state (saved, liked): the tint layer goes solid, inner detail turns light. */
+.ni.is-filled { --ni-tint: 1; }
+.ni.is-filled .o { stroke: var(--base-0); }
+.ni.is-filled .o.f { fill: var(--base-0); stroke: none; }
+/* Simple View: drop the tint so only the line drawing remains. */
+html[data-view='simple'] .ni:not(.is-filled) { --ni-tint: 0; }
+
+.ne { flex: none; display: block; }
+/* Emblem pinned to the lower-left corner of a section tile's image. */
+.tile .media .ne { position: absolute; left: 12px; bottom: -18px; width: 64px; height: 64px; filter: drop-shadow(0 2px 3px rgb(30 42 51 / .14)); }
+.tile .media { overflow: visible; }
+.tile .media.has-img img { border-radius: inherit; }
+.tile .media + .kicker { margin-top: 26px; }
+html[data-view='simple'] .tile .media .ne { display: none; }
