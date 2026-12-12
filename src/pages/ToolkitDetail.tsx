@@ -284,8 +284,8 @@ export default function ToolkitDetail() {
             <p className="xs muted" style={{ margin: 0 }}>Image description: {zoomed.imageAlt}</p>
             <div className="row between">
               {/* aria-disabled, not disabled: a disabled button drops keyboard focus when the last step is reached. */}
-              <button className="btn btn-secondary btn-sm" aria-disabled={zoom === 0} onClick={() => { if (zoom! > 0) setZoom(zoom! - 1); }}><Icon name="back" size={14} /> Previous step</button>
-              <button className="btn btn-secondary btn-sm" aria-disabled={zoom === c.steps.length - 1} onClick={() => { if (zoom! < c.steps.length - 1) setZoom(zoom! + 1); }}>Next step <Icon name="arrow" size={14} /></button>
+              <button className="btn btn-secondary btn-sm tk-guard" aria-disabled={zoom === 0} onClick={() => { if (zoom! > 0) setZoom(zoom! - 1); }}><Icon name="back" size={14} /> Previous step</button>
+              <button className="btn btn-secondary btn-sm tk-guard" aria-disabled={zoom === c.steps.length - 1} onClick={() => { if (zoom! < c.steps.length - 1) setZoom(zoom! + 1); }}>Next step <Icon name="arrow" size={14} /></button>
             </div>
           </div>
         )}

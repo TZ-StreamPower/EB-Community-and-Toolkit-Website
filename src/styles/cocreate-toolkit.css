@@ -86,8 +86,8 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-narrow-only { display: none; }
 @media (max-width: 860px) { .tk-narrow-only { display: block; } }
 .tk-changes ul { margin: var(--s2) 0 0; padding-left: 18px; font-size: var(--fs-sm); }
-/* Buttons in dialogs that cannot act right now stay focusable (aria-disabled) and are dimmed. */
-.dialog .btn[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+/* Buttons that cannot act yet stay focusable (aria-disabled), are dimmed, and say why when used. */
+.tk-guard[aria-disabled='true'] { opacity: 0.55; cursor: default; }
 
 /* Toolkit Detail (07): banner shown while an author previews the working draft */
 .tk-preview-bar { background: var(--blue-900); color: #fff; padding-block: 10px; }
@@ -105,3 +105,12 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 760px) { .tk-hub-search { grid-template-columns: minmax(0, 1fr); } }
 /* One-column cards: a wide picture instead of a square one, so a listing fits on a phone screen. */
 @media (max-width: 860px) { .tk-hub-layout .listing .media { aspect-ratio: 16 / 9; } }
+
+/* Workspace (05): the stage bar shows progress, and the line under it says what happens next */
+.cc-stages [aria-current='step'] { background: var(--olive-700); color: #fff; border-color: var(--olive-700); }
+.cc-stages button { gap: 6px; }
+.cc-next { margin: var(--s3) 0 0; }
+/* Name, version tag and decision tag wrap on a narrow screen or with large text. */
+.cc-byline { flex-wrap: wrap; }
+.cc-error { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--st-risk); }
+.cc-goal-form .input[aria-invalid='true'] { border-color: var(--st-risk); background: var(--st-risk-bg); }
