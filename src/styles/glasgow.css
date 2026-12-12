@@ -1,0 +1,381 @@
+/* v3 Glasgow: the radical Art Nouveau layer. Owner: Tony. Loaded last (main.tsx).
+   Replaces every colour and surface of v1/v2 and keeps the UX (peer review round 1).
+   Ground: warm yellow paper. Accents: Mackintosh deep red, deep purple-grey, ink green.
+   Lettering: Smythe (tall, narrow Glasgow-style capitals) and Federant (Jugend poster).
+   Body text stays Atkinson Hyperlegible for people with low vision.
+   Decoration is loud on purpose (frame, pillars, friezes, arches) and is removed in Simple View.
+   Motion is strong (cabinet doors, rising cards, scroll reveals) and is removed by Reduce motion. */
+@import '@fontsource/smythe/400.css';
+@import '@fontsource/federant/400.css';
+
+:root {
+  --font-letter: 'Smythe', 'Federant', Georgia, serif;
+  --font-poster: 'Federant', 'Smythe', Georgia, serif;
+  --font-display: var(--font-poster);
+
+  /* warm yellow ground */
+  --gs-y50: #f8efd6;
+  --gs-y100: #efe0b4;
+  --gs-y200: #e5cf93;
+  --gs-gold: #c9a24a;
+  --gs-cream: #fbf4df;
+  /* accents */
+  --gs-red: #7d2430;      /* 9.0:1 on cream */
+  --gs-red-2: #a8424a;
+  --gs-rose: #e3a39a;
+  --gs-rose-l: #f2cfc4;
+  --gs-plum: #4a3f55;     /* 9.4:1 on cream */
+  --gs-plum-2: #6f6280;
+  --gs-lav: #c4bad0;
+  --gs-green: #233b2c;    /* 11:1 on cream */
+  --gs-green-2: #3f5a3a;
+  --gs-sage: #8ea47a;
+  --gs-sage-l: #c9d3a8;
+
+  /* remap the base tokens so every page takes the new palette */
+  --base-0: var(--gs-cream);
+  --base-50: var(--gs-y100);
+  --base-100: #f4e7c2;
+  --base-200: #eadaa6;
+  --base-300: #d2b878;
+  --base-400: #a98d4f;
+  --ink: #2b2420;
+  --ink-soft: #45382f;
+  --ink-muted: #625141;   /* 5.6:1 on y100 */
+  --headline: var(--gs-green);
+  --olive-500: var(--gs-red-2);
+  --olive-700: var(--gs-red);
+  --olive-800: #6b1f2a;
+  --olive-100: var(--gs-rose-l);
+  --olive-50: #f8e6da;
+  --green-900: var(--gs-green);
+  --green-800: var(--gs-green-2);
+  --green-400: var(--gs-sage);
+  --blue-900: var(--gs-plum);
+  --blue-800: #5d5068;
+  --blue-400: var(--gs-plum-2);
+  --blue-200: #d3c9d8;
+  --blue-100: #e6dee3;
+  --blue-50: #f1e9e6;
+  --st-concept: var(--gs-plum); --st-concept-bg: #e6dee6;
+  --st-pending: #6b4a12;        --st-pending-bg: #f1dca0;
+  --st-review: #2f4157;         --st-review-bg: #d6dde6;
+  --st-ok: var(--gs-green);     --st-ok-bg: #d4dcb4;
+  --st-risk: var(--gs-red);     --st-risk-bg: #f2d2c8;
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --shadow: 5px 5px 0 rgba(35, 59, 44, 0.16);
+  --focus: 3px solid var(--gs-plum);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-door: cubic-bezier(.77, 0, .18, 1);
+  --content: 1160px;
+}
+
+/* ================= Ground, type ================= */
+body { background: var(--gs-y100) url('../assets/glasgow/paper.svg'); color: var(--ink); }
+h1, h2, h3, .brand, .kicker, .eyebrow, .breadcrumb, .main-nav a, .page-tabs a, .page-tabs button { font-family: var(--font-letter); font-weight: 400; }
+h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); line-height: 1; letter-spacing: 0.01em; color: var(--gs-green); }
+h2 { font-size: calc(var(--fs-2xl) * 1.05); color: var(--gs-green); letter-spacing: 0.01em; }
+h3 { font-family: var(--font-poster); font-size: var(--fs-xl); color: var(--gs-green); }
+h4 { font-family: var(--font-poster); font-weight: 400; color: var(--gs-green); }
+.kicker, .eyebrow { color: var(--gs-red); letter-spacing: 0.2em; text-transform: uppercase; font-size: calc(var(--fs-xs) * 1.25); font-weight: 400; }
+.breadcrumb { letter-spacing: 0.2em; font-size: var(--fs-sm); color: var(--gs-plum); }
+.breadcrumb a { color: var(--gs-red); }
+a { color: var(--gs-plum); }
+a:hover { color: var(--gs-red); }
+.manifesto { font-family: var(--font-poster); font-style: normal; }
+.goal-quote { font-family: var(--font-poster); color: var(--gs-plum); }
+.num-step .n, .sec-num { font-family: var(--font-letter); color: var(--gs-red); }
+.cta-link { font-family: var(--font-letter); font-weight: 400; color: var(--gs-red); background-image: linear-gradient(var(--gs-red), var(--gs-red)); }
+
+/* ================= The frame (fixed, decoration only) ================= */
+.gs-frame { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+.gs-frame::before { content: ''; position: absolute; inset: 6px; border: 3px solid var(--gs-green); box-shadow: inset 0 0 0 3px var(--gs-y100), inset 0 0 0 4px var(--gs-red); }
+.gs-corner { position: absolute; width: 96px; height: 96px; background: url('../assets/glasgow/corner.svg') no-repeat 0 0 / 120px; }
+.gs-tl { top: 0; left: 0; }
+.gs-tr { top: 0; right: 0; transform: scaleX(-1); }
+.gs-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.gs-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+.gs-pillar { position: absolute; top: 14px; bottom: 14px; width: 96px; background: url('../assets/glasgow/pillar-top.svg') no-repeat top center, url('../assets/glasgow/pillar-stems.svg') repeat-y 0 300px; }
+.gs-left { left: 16px; }
+.gs-right { right: 16px; transform: scaleX(-1); }
+@media (max-width: 1420px) { .gs-pillar { display: none; } }
+@media (max-width: 700px) { .gs-corner { width: 56px; height: 56px; background-size: 70px; } }
+body { padding: 10px; }
+
+/* ================= Prototype strip and header ================= */
+.prototype-strip { background: var(--gs-plum); color: #efe6f0; }
+.prototype-strip button { border-color: rgba(255, 255, 255, .5); }
+.site-header { background: rgba(251, 244, 223, .97); border-bottom: 0; box-shadow: 0 3px 0 var(--gs-green), 0 6px 0 var(--gs-y100), 0 7px 0 var(--gs-red); }
+.site-header .container { min-height: 84px; }
+.brand { font-size: 2rem; color: var(--gs-red); letter-spacing: 0.04em; }
+.brand svg { width: 34px; height: 34px; }
+.main-nav a { position: relative; font-size: 1.22rem; letter-spacing: 0.05em; color: var(--gs-green); border-bottom: 0; padding: 0 14px; }
+.main-nav a::before { content: ''; position: absolute; left: 50%; top: -2px; width: 18px; height: 18px; margin-left: -9px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; transform: scale(0) rotate(-120deg); transition: transform .45s var(--ease); }
+.main-nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: var(--gs-red); transform: scaleX(0); transition: transform .35s var(--ease); }
+.main-nav a:hover::after { transform: scaleX(1); }
+.main-nav a:hover::before { transform: scale(.7) rotate(0); }
+.main-nav a.active { color: var(--gs-red); font-weight: 400; border-bottom: 0; }
+.main-nav a.active::before { transform: scale(1) rotate(0); }
+.main-nav a.active::after { transform: scaleX(1); height: 3px; box-shadow: 0 4px 0 -1px var(--gs-y100), 0 5px 0 -1px var(--gs-green); }
+.icon-btn, .account-btn { border: 2px solid var(--gs-green); background: var(--gs-cream); color: var(--gs-green); }
+.icon-btn:hover, .account-btn:hover { border-color: var(--gs-red); color: var(--gs-red); transform: rotate(-8deg); }
+.avatar { box-shadow: 0 0 0 2px var(--gs-cream), 0 0 0 4px var(--gs-green); }
+.account-menu, .drawer { background: var(--gs-cream); border: 2px solid var(--gs-green); }
+
+/* ================= Page head: Mucha plate frieze + framed title ================= */
+main { position: relative; }
+.scenery, .botanical { display: none !important; }
+.page-head { position: relative; padding-top: 220px; padding-bottom: var(--s6); }
+.page-head::before { content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 170px; border: 3px solid var(--gs-green); box-shadow: inset 0 0 0 3px var(--gs-cream), inset 0 0 0 4px var(--gs-red), var(--shadow); background: var(--frieze, url('../assets/glasgow/frieze-lily.svg')) repeat-x 0 0 / auto 100%; animation: gs-drift 90s linear infinite; }
+.page-head::after { content: ''; position: absolute; top: 14px; right: -10px; width: 40px; height: 40px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; animation: gs-spin-in .9s var(--ease) both .6s; }
+.page-head h1 { position: relative; display: inline-block; margin-bottom: var(--s3); }
+.page-head h1::after { content: ''; display: block; width: min(420px, 100%); height: 44px; margin-top: 6px; border-radius: 0; background: url('../assets/glasgow/vine-rule.svg') no-repeat left center / contain; }
+.page-head .lede { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 60ch; }
+main[data-section='community'] { --frieze: url('../assets/glasgow/frieze-rose.svg'); }
+main[data-section='cocreate'] { --frieze: url('../assets/glasgow/frieze-tulip.svg'); }
+main[data-section='toolkit'] { --frieze: url('../assets/glasgow/frieze-sunflower.svg'); }
+main[data-section='resources'] { --frieze: url('../assets/glasgow/frieze-poppy.svg'); }
+main[data-section='showcase'] { --frieze: url('../assets/glasgow/frieze-sweetpea.svg'); }
+main[data-section='me'] { --frieze: url('../assets/glasgow/frieze-lily.svg'); }
+@keyframes gs-drift { to { background-position: -1800px 0; } }
+@keyframes gs-spin-in { from { opacity: 0; transform: scale(.2) rotate(-180deg); } }
+
+/* section headings */
+.section > .container > h2 { position: relative; padding-left: 34px; }
+.section > .container > h2::before { content: ''; position: absolute; left: 0; top: .2em; width: 24px; height: 24px; background: url('../assets/glasgow/squares.svg') no-repeat center / 18px; }
+.section > .container > h2::after { content: ''; display: block; width: 420px; max-width: 100%; height: 44px; margin: 4px 0 var(--s4) -34px; background: url('../assets/glasgow/vine-rule.svg') no-repeat left center / contain; }
+.section-head h2 { font-family: var(--font-letter); font-size: var(--fs-xl); }
+
+/* ================= Home hero: a stained-glass triptych ================= */
+.hero { position: relative; background: transparent !important; border: 0 !important; padding-block: var(--s6) var(--s8); }
+.hero::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 150px; background: url('../assets/glasgow/frieze-lily.svg') repeat-x 0 0 / auto 100%; border-block: 3px solid var(--gs-green); box-shadow: inset 0 3px 0 var(--gs-cream), inset 0 4px 0 var(--gs-red); animation: gs-drift 90s linear infinite; z-index: -1; }
+.hero .search { margin-top: 170px; }
+.hero-grid { grid-template-columns: 1fr 1.05fr; gap: var(--s6); }
+.hero h1 { font-size: clamp(3rem, 6.4vw, 5.4rem); color: var(--gs-red); }
+.hero .media { border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px; border: 4px solid var(--gs-green); box-shadow: 0 0 0 6px var(--gs-cream), 0 0 0 8px var(--gs-red), 0 0 0 14px var(--gs-cream), 0 0 0 17px var(--gs-green), 14px 14px 0 17px rgba(35, 59, 44, .18); }
+.hero-grid > div:first-child { position: relative; padding: var(--s6) var(--s6) var(--s6) 0; }
+
+/* ================= Cards: leaded panels ================= */
+.card { background: var(--gs-cream); border: 2px solid var(--gs-green); border-radius: var(--radius); box-shadow: inset 0 0 0 4px var(--gs-cream), inset 0 0 0 5px var(--gs-red), var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+.card::after { content: ''; position: absolute; top: -7px; right: -7px; width: 14px; height: 14px; background: url('../assets/glasgow/squares.svg') no-repeat center / contain; }
+.card.flat { box-shadow: inset 0 0 0 4px var(--gs-cream), inset 0 0 0 5px var(--gs-red); }
+.card.quiet, .panel, .band-steps, .consent-bar, .file-row, .step-row { background: #f4e5bd; border: 1px solid var(--base-300); }
+.panel.blue { background: #ece2e6; border: 2px solid var(--gs-plum); box-shadow: inset 0 0 0 4px #ece2e6, inset 0 0 0 5px var(--gs-plum-2); }
+a.card:hover, .card.pickable:hover, .tk-card:hover { transform: translate(-3px, -5px) rotate(-.3deg); border-color: var(--gs-red); box-shadow: inset 0 0 0 4px var(--gs-cream), inset 0 0 0 5px var(--gs-green), 10px 12px 0 rgba(125, 36, 48, .2); }
+.card.selected, .card.pickable.selected { border: 2px solid var(--gs-red); box-shadow: inset 0 0 0 4px var(--gs-cream), inset 0 0 0 6px var(--gs-red), 0 0 0 4px var(--gs-y100), 0 0 0 6px var(--gs-green), var(--shadow); }
+.card-foot, .panel hr, .card hr, .comment + .comment { border-color: var(--base-300); }
+
+/* images: arched windows, warmed to the palette */
+.media { border: 2px solid var(--gs-green); border-radius: var(--radius-sm); background: var(--gs-y200); }
+.media.has-img img { filter: sepia(.2) saturate(.92) contrast(1.03); transition: transform .8s var(--ease), filter .5s; }
+.tile .media { border-radius: 50% 50% 3px 3px / 26% 26% 3px 3px; border-width: 3px; box-shadow: 0 0 0 4px var(--gs-cream), 0 0 0 6px var(--gs-red); margin: 6px 6px var(--s4); width: calc(100% - 12px); }
+.tile:hover .media img, a.card:hover .media img, .card.pickable:hover .media img { transform: scale(1.07); filter: sepia(0) saturate(1.05); }
+.tile .kicker { display: inline-flex; align-items: center; gap: 8px; }
+.tile .kicker::before { content: ''; width: 16px; height: 16px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; transition: transform .5s var(--ease); }
+.tile:hover .kicker::before { transform: rotate(180deg) scale(1.3); }
+.tile h3 { font-size: var(--fs-xl); }
+.tile:hover h3 { color: var(--gs-red); text-decoration: none; }
+/* Home section tiles: Tony's Midjourney botanical icons replace the emblems */
+.tile .media .ne { display: none; }
+.tile .media::after { content: ''; position: absolute; left: 10px; bottom: 10px; width: 78px; height: 78px; border-radius: 50%; background: var(--gs-cream) var(--tile-icon, none) no-repeat center / 64px; border: 2px solid var(--gs-green); box-shadow: 0 0 0 3px var(--gs-cream), 0 0 0 4px var(--gs-red); transition: transform .5s var(--ease); }
+.tile:hover .media::after { transform: rotate(-12deg) scale(1.12); }
+.grid-3 > .tile:nth-child(1) { --tile-icon: url('../assets/glasgow/img/icon-ivy-knot.webp'); }
+.grid-3 > .tile:nth-child(2) { --tile-icon: url('../assets/glasgow/img/icon-tulip-bud.webp'); }
+.grid-3 > .tile:nth-child(3) { --tile-icon: url('../assets/glasgow/img/icon-thistle.webp'); }
+.grid-3 > .tile:nth-child(4) { --tile-icon: url('../assets/glasgow/img/icon-lotus.webp'); }
+.grid-3 > .tile:nth-child(5) { --tile-icon: url('../assets/glasgow/img/icon-peony.webp'); }
+.grid-3 > .tile:nth-child(6) { --tile-icon: url('../assets/glasgow/img/icon-leaf-heart.webp'); }
+.grid-3 > .tile:nth-child(n+7) .media::after { display: none; }
+main:not([data-section='home']) .tile .media::after { display: none; }
+
+/* ================= Buttons and controls ================= */
+.btn { border-radius: 999px; letter-spacing: .04em; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s, color .3s; }
+.btn:active { transform: scale(.96); }
+.btn-primary { background: var(--gs-red); color: var(--gs-cream); border: 2px solid var(--gs-red); box-shadow: inset 0 0 0 2px var(--gs-red), inset 0 0 0 3px var(--gs-gold), 4px 4px 0 var(--gs-green); }
+.btn-primary:hover { background: #8f2b38; color: #fff; transform: translate(-2px, -2px); box-shadow: inset 0 0 0 2px #8f2b38, inset 0 0 0 3px var(--gs-gold), 7px 7px 0 var(--gs-green); }
+.btn-blue { background: var(--gs-plum); color: var(--gs-cream); border: 2px solid var(--gs-plum); box-shadow: inset 0 0 0 2px var(--gs-plum), inset 0 0 0 3px var(--gs-lav), 4px 4px 0 var(--gs-green); }
+.btn-blue:hover { background: #5a4d67; transform: translate(-2px, -2px); box-shadow: inset 0 0 0 2px #5a4d67, inset 0 0 0 3px var(--gs-lav), 7px 7px 0 var(--gs-green); }
+.btn-secondary { background: var(--gs-cream); color: var(--gs-green); border: 2px solid var(--gs-green); box-shadow: inset 0 0 0 2px var(--gs-cream), inset 0 0 0 3px var(--gs-red); }
+.btn-secondary:hover { background: var(--gs-green); color: var(--gs-cream); border-color: var(--gs-green); box-shadow: inset 0 0 0 2px var(--gs-green), inset 0 0 0 3px var(--gs-gold), 4px 4px 0 var(--gs-red); transform: translate(-2px, -2px); }
+.btn-quiet { color: var(--gs-plum); }
+.btn-quiet:hover { background: #efe2c2; }
+.band-deep .btn-secondary { background: transparent; color: var(--gs-cream); border-color: var(--gs-gold); box-shadow: none; }
+.seg a, .seg button { border-radius: 999px; border: 2px solid var(--gs-green); background: var(--gs-cream); color: var(--gs-green); font-family: var(--font-poster); font-weight: 400; font-size: var(--fs-md); }
+.seg [aria-current='page'], .seg [aria-pressed='true'], .seg [aria-selected='true'] { background: var(--gs-green); color: var(--gs-cream); border-color: var(--gs-green); box-shadow: inset 0 0 0 2px var(--gs-green), inset 0 0 0 3px var(--gs-gold); }
+.chip { background: var(--gs-cream); border: 1.5px solid var(--gs-green); color: var(--gs-green); transition: background-color .25s, color .25s, transform .25s var(--ease); }
+.chip:hover { transform: translateY(-2px); border-color: var(--gs-red); }
+.chip[aria-pressed='true'] { background: var(--gs-green); color: var(--gs-cream); box-shadow: inset 0 0 0 2px var(--gs-green), inset 0 0 0 3px var(--gs-gold); }
+.chip[aria-pressed='true']::before { content: ''; width: 12px; height: 12px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; }
+.tag { background: #efe0b8; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--base-300); border-radius: 2px; }
+.tag.green { background: var(--gs-sage-l); color: var(--gs-green); }
+.tag.blue { background: #e3dbe6; color: var(--gs-plum); }
+.tabs button { border-radius: 999px; font-family: var(--font-poster); font-weight: 400; font-size: var(--fs-md); color: var(--gs-green); }
+.tabs button[aria-selected='true'] { background: var(--gs-cream); border: 2px solid var(--gs-red); color: var(--gs-red); box-shadow: inset 0 0 0 2px var(--gs-cream), inset 0 0 0 3px var(--gs-gold); }
+.page-tabs { border-bottom: 3px double var(--gs-green); }
+.page-tabs a, .page-tabs button { font-size: 1.3rem; letter-spacing: .04em; color: var(--gs-green-2); border-bottom-width: 4px; transition: color .3s; }
+.page-tabs [aria-current='page'], .page-tabs [aria-selected='true'] { color: var(--gs-red); border-bottom: 4px solid var(--gs-red); }
+.side-list { border-left: 3px double var(--gs-green); }
+.side-list button, .side-list a { border-radius: 0; color: var(--ink-soft); transition: padding-left .3s var(--ease), background-color .3s; }
+.side-list button:hover, .side-list a:hover { background: #f4e5bd; padding-left: 20px; }
+.side-list [aria-pressed='true'], .side-list [aria-current='true'] { background: var(--gs-cream); color: var(--gs-red); box-shadow: inset 4px 0 0 var(--gs-red); padding-left: 36px; position: relative; }
+.side-list [aria-pressed='true']::before, .side-list [aria-current='true']::before { content: ''; position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; animation: gs-spin-in .5s var(--ease) both; }
+
+/* forms */
+.input, select.input, textarea.input { background: var(--gs-cream); border: 2px solid var(--base-400); border-radius: 3px; }
+.input:focus { border-color: var(--gs-plum); box-shadow: 0 0 0 3px var(--gs-lav); }
+.search .input { border: 2px solid var(--gs-green); box-shadow: inset 0 0 0 3px var(--gs-cream), inset 0 0 0 4px var(--gs-red), var(--shadow); min-height: 58px; }
+.choice span { background: var(--gs-cream); border: 2px solid var(--base-400); border-radius: 3px; transition: transform .3s var(--ease), border-color .3s; }
+.choice span:hover { transform: translateY(-3px); border-color: var(--gs-green); }
+.choice input:checked + span { background: #fbe9dd; border-color: var(--gs-red); box-shadow: inset 0 0 0 2px #fbe9dd, inset 0 0 0 3px var(--gs-red), 4px 4px 0 var(--gs-green); }
+.switch input { background: var(--base-400); }
+.switch input:checked { background: var(--gs-green); }
+.switch input::after { background: var(--gs-cream); }
+.radio input, .consent-bar input { accent-color: var(--gs-red); }
+.drop-zone { background: var(--gs-cream); border: 2px dashed var(--gs-green); }
+.comment-box { background: var(--gs-cream); border: 2px solid var(--gs-green); }
+.num-step { align-items: center; }
+.num-step .n { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--gs-cream); background: var(--gs-green); box-shadow: 0 0 0 3px var(--gs-cream), 0 0 0 5px var(--gs-red); }
+
+/* status: growth glyph pill */
+.status { border-radius: 2px; gap: 6px; padding: 3px 12px 3px 8px; box-shadow: inset 0 0 0 1px currentColor; }
+.status::before { width: 15px; height: 15px; border-radius: 0; background: currentColor; -webkit-mask: var(--stage) no-repeat center / contain; mask: var(--stage) no-repeat center / contain; }
+.status.concept { --stage: url('../assets/ornaments/status-seed.svg'); }
+.status.review-pending { --stage: url('../assets/ornaments/status-bud.svg'); }
+.status.professional-review { --stage: url('../assets/ornaments/status-opening.svg'); }
+.status.reviewed { --stage: url('../assets/ornaments/status-bloom.svg'); }
+.status.risk::before { -webkit-mask: none; mask: none; width: 8px; height: 8px; border-radius: 50%; }
+
+/* notices: the leaf cluster from the Midjourney banner set */
+.notice { position: relative; border: 2px solid var(--gs-green); border-radius: 999px 4px 4px 999px; padding-left: 74px; background: var(--gs-cream); box-shadow: inset 0 0 0 3px var(--gs-cream), inset 0 0 0 4px var(--gs-sage); }
+.notice::before { content: ''; position: absolute; left: -16px; top: 50%; width: 80px; height: 66px; margin-top: -33px; background: url('../assets/glasgow/img/leaf-cluster.webp') no-repeat center / contain; }
+.notice > svg { color: var(--gs-green); }
+.notice.info { background: #ebe3e8; box-shadow: inset 0 0 0 3px #ebe3e8, inset 0 0 0 4px var(--gs-plum-2); }
+.notice.safety { background: #f6dcd2; border-color: var(--gs-red); box-shadow: inset 0 0 0 3px #f6dcd2, inset 0 0 0 4px var(--gs-red-2); }
+.notice.ok { background: #e2e6c6; }
+.notice.proto { background: transparent; border-style: dashed; border-radius: 4px; padding-left: var(--s4); box-shadow: none; }
+.notice.proto::before { display: none; }
+
+/* dialog: an arched window that unfurls; drawer slides with a pillar edge */
+.dialog-backdrop { background: rgba(74, 63, 85, .55); backdrop-filter: blur(3px); animation: gs-fade .35s ease both; }
+.dialog { background: var(--gs-cream); border: 3px solid var(--gs-green); border-radius: 50% 50% 6px 6px / 110px 110px 6px 6px; padding-top: 96px; box-shadow: inset 0 0 0 5px var(--gs-cream), inset 0 0 0 6px var(--gs-red), 12px 14px 0 rgba(35, 59, 44, .3); position: relative; animation: gs-unfurl .6s var(--ease) both; }
+.dialog::before { content: ''; position: absolute; top: 22px; left: 50%; width: 120px; height: 60px; margin-left: -60px; background: url('../assets/glasgow/rose.svg') no-repeat center / 44px, url('../assets/glasgow/squares.svg') no-repeat 8px 70% / 14px, url('../assets/glasgow/squares.svg') no-repeat calc(100% - 8px) 70% / 14px; }
+.drawer { border-left: 4px solid var(--gs-green); box-shadow: inset 4px 0 0 var(--gs-cream), inset 5px 0 0 var(--gs-red), -16px 0 0 rgba(35, 59, 44, .15); animation: gs-slide-in .5s var(--ease) both; }
+@keyframes gs-fade { from { opacity: 0; } }
+@keyframes gs-unfurl { from { opacity: 0; transform: translateY(40px) scale(.92); clip-path: inset(100% 0 0 0 round 50% 50% 0 0); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes gs-slide-in { from { transform: translateX(100%); } }
+.toast { background: var(--gs-green); color: var(--gs-cream); border: 2px solid var(--gs-gold); padding-left: 52px; animation: gs-toast .6s var(--ease) both; }
+.toast::before { content: ''; position: absolute; left: 14px; top: 50%; width: 26px; height: 26px; margin-top: -13px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; animation: gs-spin-in .8s var(--ease) both .2s; }
+@keyframes gs-toast { from { opacity: 0; transform: translate(-50%, 60px) scale(.8); } 70% { transform: translate(-50%, -6px) scale(1.02); } }
+
+/* progress, timeline, deep bands */
+.cc-steps li::before { height: 6px; border-radius: 0; background: var(--base-300); box-shadow: 0 0 0 1px var(--gs-green); }
+.cc-steps li.done::before { background: var(--gs-green); }
+.cc-steps li.current::before { background: linear-gradient(90deg, var(--gs-red) 50%, var(--base-300) 50%); }
+.cc-steps li.current::after { content: ''; position: absolute; top: -9px; left: calc(50% - 12px); width: 24px; height: 24px; background: url('../assets/glasgow/rose.svg') no-repeat center / contain; animation: gs-pulse 2.4s ease-in-out infinite; }
+@keyframes gs-pulse { 50% { transform: scale(1.2) rotate(30deg); } }
+.timeline { border-left: 3px double var(--gs-green); }
+.timeline li::before { border-radius: 0; background: var(--gs-cream); border-color: var(--gs-red); }
+.timeline li.current::before { background: var(--gs-red); }
+.band-deep { position: relative; background: var(--gs-green) url('../assets/glasgow/pillar-stems.svg') repeat-y right 24px top / 96px; color: #f3ead0; border-radius: 4px; box-shadow: inset 0 0 0 6px var(--gs-green), inset 0 0 0 7px var(--gs-gold), 8px 8px 0 rgba(125, 36, 48, .25); }
+.band-deep h2, .band-deep h3 { color: var(--gs-cream); }
+.band-deep .kicker { color: var(--gs-gold); }
+.band-deep .cta-link { color: var(--gs-cream); background-image: linear-gradient(var(--gs-gold), var(--gs-gold)); }
+
+/* empty states: the sprout arch */
+.empty { position: relative; padding-top: 170px; }
+.empty::before { content: ''; position: absolute; top: 16px; left: 50%; width: 110px; height: 150px; margin-left: -55px; background: url('../assets/glasgow/img/sprout-arch.webp') no-repeat center / contain; }
+.empty.small { padding-top: var(--s4); }
+.empty.small::before { display: none; }
+
+/* footer: deep green with a rose frieze and two stained-glass windows */
+.site-footer { position: relative; background: var(--gs-green); color: #e9dfc2; border-top: 0; padding-top: 220px; margin-top: var(--s8); }
+.site-footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: url('../assets/glasgow/frieze-rose.svg') repeat-x 0 0 / auto 100%; border-bottom: 3px solid var(--gs-gold); animation: gs-drift 120s linear infinite reverse; }
+.site-footer h3 { color: var(--gs-gold); font-family: var(--font-letter); font-size: 1.3rem; letter-spacing: .08em; }
+.site-footer a, .site-footer .btn-quiet { color: #f1e8cc !important; }
+.site-footer a:hover { color: #fff !important; }
+.site-footer .brand { color: var(--gs-cream); }
+.site-footer .manifesto { color: var(--gs-gold); font-size: 1.5rem; }
+.site-footer .muted { color: #cfc4a6; }
+.site-footer .container { position: relative; }
+@media (min-width: 1100px) {
+  .site-footer .container::after { content: ''; position: absolute; right: 0; bottom: 0; width: 130px; height: 250px; background: url('../assets/glasgow/img/window-friends.webp') no-repeat center / contain; }
+  .site-footer .container::before { content: ''; position: absolute; left: 0; bottom: 0; width: 130px; height: 250px; background: url('../assets/glasgow/img/window-lilies.webp') no-repeat center / contain; }
+  .site-footer .grid { padding-inline: 160px; }
+  .site-footer .container > p { padding-inline: 160px; }
+}
+
+/* ================= Motion ================= */
+/* 1. Cabinet doors open on every page change. */
+.gs-doors { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: flex; }
+.gs-doors i { flex: 1; background: var(--gs-y100) url('../assets/glasgow/door.svg') no-repeat right center / cover; border-right: 3px solid var(--gs-green); animation: gs-door-l 1.05s var(--ease-door) .1s both; }
+.gs-doors i + i { transform: scaleX(-1); border-right: 3px solid var(--gs-green); animation-name: gs-door-r; }
+@keyframes gs-door-l { from { transform: translateX(0); } to { transform: translateX(-102%); } }
+@keyframes gs-door-r { from { transform: scaleX(-1) translateX(0); } to { transform: scaleX(-1) translateX(-102%); } }
+/* 2. The page rises through an arch as the doors open. */
+.gs-page { animation: gs-page-in .9s var(--ease) .3s both; }
+@keyframes gs-page-in { from { opacity: 0; transform: translateY(28px); } }
+.page-head h1, .hero h1 { animation: gs-letter-in 1s var(--ease) .55s both; }
+@keyframes gs-letter-in { from { opacity: 0; letter-spacing: .35em; filter: blur(4px); } }
+/* 3. Cards and tiles rise one after another. */
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack, .me-panel, .tk-manage-list) > :is(.card, .tile, article, a) { animation: gs-rise .7s var(--ease) both; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(1) { animation-delay: .55s; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(2) { animation-delay: .65s; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(3) { animation-delay: .75s; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(4) { animation-delay: .85s; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(5) { animation-delay: .95s; }
+.gs-page :is(.grid-2, .grid-3, .grid-4, .stack) > :nth-child(n+6) { animation-delay: 1.05s; }
+@keyframes gs-rise { from { opacity: 0; transform: translateY(36px) rotate(.6deg); } }
+/* 4. Below the fold, panels grow in as they scroll into view (Chromium, Safari 26+). */
+@supports (animation-timeline: view()) {
+  .gs-page .section, .gs-page .band-deep, .gs-page .band-steps { animation: gs-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  @keyframes gs-reveal { from { opacity: 0; transform: translateY(60px) scale(.97); clip-path: inset(0 0 30% 0 round 120px 120px 0 0); } to { clip-path: inset(0 0 0 0 round 0); } }
+}
+
+/* Reduce motion: everything still, doors gone. */
+html[data-motion='reduced'] .gs-doors { display: none; }
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .gs-doors { display: none; }
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* ================= Simple View: plain and calm, same functions ================= */
+html[data-view='simple'] body { background: var(--gs-y50); padding: 0; }
+html[data-view='simple'] .gs-frame, html[data-view='simple'] .gs-doors,
+html[data-view='simple'] .page-head::before, html[data-view='simple'] .page-head::after, html[data-view='simple'] .hero::before,
+html[data-view='simple'] .site-footer::before, html[data-view='simple'] .site-footer .container::after, html[data-view='simple'] .site-footer .container::before,
+html[data-view='simple'] .card::after, html[data-view='simple'] .notice::before, html[data-view='simple'] .empty::before,
+html[data-view='simple'] .main-nav a::before, html[data-view='simple'] .tile .media::after,
+html[data-view='simple'] .section > .container > h2::before, html[data-view='simple'] .section > .container > h2::after { display: none !important; }
+html[data-view='simple'] .page-head { padding-top: var(--s6); }
+html[data-view='simple'] .page-head h1::after { background: var(--gs-red); width: 48px; height: 4px; }
+html[data-view='simple'] .hero .search { margin-top: 0; }
+html[data-view='simple'] .site-footer { padding-top: var(--s7); }
+html[data-view='simple'] .notice { padding-left: var(--s4); border-radius: 4px; }
+html[data-view='simple'] .empty { padding-top: var(--s7); }
+html[data-view='simple'] .section > .container > h2 { padding-left: 0; }
+html[data-view='simple'] h1, html[data-view='simple'] h2, html[data-view='simple'] h3, html[data-view='simple'] h4,
+html[data-view='simple'] .brand, html[data-view='simple'] .kicker, html[data-view='simple'] .main-nav a, html[data-view='simple'] .page-tabs a,
+html[data-view='simple'] .page-tabs button, html[data-view='simple'] .tabs button, html[data-view='simple'] .seg a, html[data-view='simple'] .seg button { font-family: var(--font-body); font-weight: 700; letter-spacing: normal; }
+html[data-view='simple'] .dialog { border-radius: 6px; padding-top: var(--s6); }
+html[data-view='simple'] .dialog::before { display: none; }
+html[data-view='simple'] *, html[data-view='simple'] *::before, html[data-view='simple'] *::after { animation: none !important; }
+
+/* small screens */
+@media (max-width: 860px) {
+  .page-head { padding-top: 160px; }
+  .page-head::before { height: 120px; }
+  .hero::before { height: 110px; }
+  .hero .search { margin-top: 124px; }
+  .hero-grid > div:first-child { padding: 0; }
+  .site-footer { padding-top: 160px; }
+  .site-footer::before { height: 120px; }
+  body { padding: 6px; }
+}
+@media (max-width: 1100px) { .main-nav { background: var(--gs-cream); border-bottom: 3px solid var(--gs-green); } }
+html[data-view='simple'] .main-nav a { font-size: var(--fs-sm); padding: 0 var(--s3); }
+html[data-view='simple'] .breadcrumb, html[data-view='simple'] .num-step .n, html[data-view='simple'] .eyebrow,
+html[data-view='simple'] .cta-link, html[data-view='simple'] .manifesto, html[data-view='simple'] .goal-quote { font-family: var(--font-body); letter-spacing: normal; }
+@media (max-width: 600px) { .brand { font-size: 1.45rem; } .site-header .container { gap: var(--s2); } .gs-corner { width: 40px; height: 40px; background-size: 50px; } }
