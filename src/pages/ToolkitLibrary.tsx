@@ -134,7 +134,7 @@ export default function ToolkitLibrary() {
                     </div>
                   </div>
                   <div className="card-foot">
-                    <span className="xs muted">{toolkitNo(r.id)} · {pub.version} · {toolkitReview[pub.review]}{r.draft ? ` · draft ${r.draft.version} in progress` : ''}</span>
+                    <span className="xs muted">{toolkitNo(r.id)} · {pub.version} · {toolkitReview[pub.review]}</span>
                     <div className="row">
                       <button className="btn btn-quiet btn-sm" aria-pressed={saved.includes(r.id)} onClick={() => toggleSave(r)}><Icon name="bookmark" size={16} /> {saved.includes(r.id) ? 'Saved' : 'Save'}<span className="visually-hidden"> {r.title}</span></button>
                       <Link className="btn btn-secondary btn-sm" to={`/toolkit/${r.id}`}>View toolkit</Link>
