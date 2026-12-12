@@ -33,11 +33,13 @@ interface Props {
   onOpen?: (item: ShelfItem, index: number) => void;
   /** where the open card sits, as a share of the shelf width (0.5 = centre) */
   anchor?: number;
+  /** start as the plain list (used in Simple View); the person can still switch */
+  startAsList?: boolean;
 }
 
 const pad = (n: number) => String(n).padStart(3, '0');
 
-export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor = 0.5 }: Props) {
+export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor = 0.5, startAsList = false }: Props) {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const caption = useRef<HTMLParagraphElement>(null);
@@ -48,7 +50,8 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
   const spring = useRef(new Spring(initial, tokens.duration.shelfStep));
   const [active, setActive] = useState(initial);
   const [announce, setAnnounce] = useState('');
-  const [list, setList] = useState(false);
+  const [list, setList] = useState(startAsList);
+  useEffect(() => setList(startAsList), [startAsList]);
   const drag = useRef({ on: false, id: -1, x0: 0, p0: 0, moved: false, lastX: 0, lastT: 0, v: 0 });
   const suppressClick = useRef(false);
   const geom = useRef({ openW: 240, openH: 360, spineW: 72, gap: 6, vw: 800 });
