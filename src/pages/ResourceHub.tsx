@@ -64,6 +64,11 @@ export default function ResourceHub() {
       if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ block: 'start' });
     });
   };
+  // The clear buttons disappear with the search. Focus moves to the results heading instead of being dropped.
+  const clearSearch = () => {
+    setParams({});
+    requestAnimationFrame(() => results.current?.focus({ preventScroll: true }));
+  };
   const showProfessional = () => {
     go({ type: 'professional', q: '' });
     requestAnimationFrame(() => { results.current?.scrollIntoView({ block: 'center' }); results.current?.focus({ preventScroll: true }); });
@@ -103,7 +108,7 @@ export default function ResourceHub() {
       <div className="section-head"><h2 id="hub-results" tabIndex={-1} ref={results}>Support near you</h2><ProtoTag>Example listings</ProtoTag></div>
       <p className="small muted" role="status" style={{ margin: '0 0 var(--s4)' }}>
         {plural(list.length, 'listing')}{filterWords.length > 0 ? ` for ${filterWords.join(' · ')}` : ' in all countries'}.
-        {filterWords.length > 0 && <> <button className="tk-linkbtn" onClick={() => setParams({})}>Clear the search</button></>}
+        {filterWords.length > 0 && <> <button className="tk-linkbtn" onClick={clearSearch}>Clear the search</button></>}
       </p>
       <div className="with-rail tk-hub-layout">
         <div className="stack">
@@ -129,7 +134,7 @@ export default function ResourceHub() {
                 {appliedCountry && count({ country: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ country: '' })}>All countries ({count({ country: '' })})</button>}
                 {appliedQ && count({ q: '' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ q: '' })}>Without “{appliedQ}” ({count({ q: '' })})</button>}
                 {type !== 'all' && count({ type: 'all' }) > 0 && <button className="btn btn-secondary" onClick={() => go({ type: 'all' })}>All resource types ({count({ type: 'all' })})</button>}
-                {filterWords.length > 1 && <button className="btn btn-secondary" onClick={() => setParams({})}>Clear the whole search ({hub.length})</button>}
+                {filterWords.length > 1 && <button className="btn btn-secondary" onClick={clearSearch}>Clear the whole search ({hub.length})</button>}
                 <Link className="btn btn-primary" to="/community">Ask the community</Link>
               </div>
             </div>
