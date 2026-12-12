@@ -1,2 +1,9 @@
 /* Co-create and Toolkit styles. Owner: James (Jinwen Liu).
    Use existing tokens from tokens.css (no hard-coded colours) and prefix classes with tk- or cc-. */
+
+/* Workspace (05): version thumbnails in the Version activity timeline, review image */
+.cc-version { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.cc-version .media { border-radius: var(--radius-sm); }
+.cc-review-img { margin-top: var(--s3); }
+/* Simple View hides images, so the text takes the full width */
+html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
