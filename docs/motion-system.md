@@ -1,14 +1,14 @@
 # EB Motion Design System
 
-Status: **on the live site since 12 Dec** (Tony approved). The playground stays as the place to try changes first.
+Status: **second pass, preview only** (Tony, 12 Dec 23:31). Tony found the matrix page transition odd on the site and asked for the other mechanisms to be part of the pages instead.
 
-What is live:
-- **P1, page transition** (`src/motion/site.tsx`, used in `Layout.tsx`). Every route change runs the matrix: tiles cover the screen, the page is swapped, scrolled to the top and focused underneath, the tiles open onto the new page, and its main heading rises through a mask. It uses variation B, and variation C in Simple View. There is no motion when the site's "Reduce motion" setting or the OS setting is on. The work flows stay instant: create a post, the project workspace, and toolkit editing.
-- **P2, "A living archive" shelf on the home page** (`Home.tsx`). This is the REF-02 shelf with toolkit records, showcase pieces and community stories. Open goes to the record's page. Arrow keys, buttons and the list view all work.
-
-Not yet: de-pixelated images and the card fan on content pages (P3, P4). Those pages belong to other owners and need their agreement first.
-
-Order of work, as agreed: reference fidelity first, EB adaptation second, production integration last.
+What the preview build does:
+- **No matrix page transition** on the site. Pages change at once. The matrix stays in the playground.
+- **Masked typography** (`src/motion/site.tsx`, `maskReveal`). On every page the main heading rises letter by letter from its own line mask. Section headings below the first screen do the same the first time they scroll into view. The letters are drawn on a copy laid over the real heading, which is hidden from screen readers, so no page's markup changes. The work flows get no heading motion: create a post, the project workspace, and toolkit editing.
+- **Toolkit as "A living archive"** (`ToolkitLibrary.tsx`). The results are the REF-02 shelf, and the open card is the previewed record. The preview sits in the right rail on wide screens and under the shelf on narrow ones. Search, filters and the selected record stay in the address. Back from a record returns focus to its card. Simple View starts as a list.
+- **Layered cards on scroll** (`Showcase.tsx`). Each piece is a main card with process and story pictures behind it. They fan out while you scroll and on hover or focus.
+- **Home** keeps the archive shelf.
+- **Name:** the section is called "Toolkit" again, in the navigation, footer, home, My space and page headings.
 
 ## Where things are
 

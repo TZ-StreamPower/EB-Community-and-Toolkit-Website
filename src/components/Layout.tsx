@@ -27,7 +27,7 @@ const titles: [RegExp, string][] = [
   [/^\/toolkit\/manage/, 'Manage toolkits'],
   [/^\/toolkit\/[^/]+\/manage/, 'Edit toolkit'],
   [/^\/toolkit\/./, 'Toolkit'],
-  [/^\/toolkit/, 'Solutions Library'],
+  [/^\/toolkit/, 'Toolkit'],
   [/^\/resources/, 'Resources'],
   [/^\/showcase/, 'Showcase & Support'],
   [/^\/me/, 'My space'],
@@ -37,7 +37,7 @@ const nav = [
   { to: '/', label: 'Home', end: true },
   { to: '/community', label: 'Community' },
   { to: '/co-create', label: 'Co-create' },
-  { to: '/toolkit', label: 'Solutions Library' },
+  { to: '/toolkit', label: 'Toolkit' },
   { to: '/resources', label: 'Resources' },
   { to: '/showcase', label: 'Showcase & Support' },
 ];
@@ -174,7 +174,7 @@ export function Layout() {
               <ul>
                 <li><Link to="/community">Community</Link></li>
                 <li><Link to="/co-create">Co-create</Link></li>
-                <li><Link to="/toolkit">Solutions Library</Link></li>
+                <li><Link to="/toolkit">Toolkit</Link></li>
               </ul>
             </div>
             <div>

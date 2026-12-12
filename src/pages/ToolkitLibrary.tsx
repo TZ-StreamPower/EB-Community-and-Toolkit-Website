@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { DecisionActions, guideParentId, guidesOf, includesFor, materialsEstimate, PendingReviewNote, ResourceFeedbackDialog, resourceScene, reviewGroup, SavedResourcesDrawer, sceneAlt, toolkitReview } from '../components/toolkit';
-import { gbp, Icon, Notice, Placeholder, VoiceButton } from '../components/ui';
+import { gbp, Icon, Notice, VoiceButton } from '../components/ui';
 import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
 import type { Resource, ResourceType } from '../data/types';
 import { useDemo } from '../store/demo';
 import { sceneUrl } from '../data/illustrations';
+import { SpineShelf, type ShelfItem } from '../motion/components/SpineShelf';
+import { useSiteMotion } from '../motion/site';
 
 const types: ResourceType[] = ['solution', 'guide', 'design-file', 'template'];
 const activities = ['Daily living', 'Education', 'Art & hobbies', 'Care organisation'];
@@ -58,7 +60,7 @@ export function ToolkitModeSwitch({ mode }: { mode: 'use' | 'manage' }) {
 }
 
 /** Quick preview: fit first, then the same three routes as the record page. Shared by the rail and the inline narrow-screen version. */
-function Preview({ r, onAsk, onOpen }: { r: Resource; onAsk: () => void; onOpen: () => void }) {
+function Preview({ r, onAsk, onOpen, extra }: { r: Resource; onAsk: () => void; onOpen: () => void; extra?: React.ReactNode }) {
   const pub = r.public!;
   const est = materialsEstimate(pub.materials);
   return (
@@ -67,7 +69,9 @@ function Preview({ r, onAsk, onOpen }: { r: Resource; onAsk: () => void; onOpen:
         <h3 style={{ margin: '0 0 4px' }}>{r.title}</h3>
         <p className="xs muted" style={{ margin: 0 }}>{toolkitNo(r.id)} · Public record {pub.version}</p>
         <p style={{ margin: '8px 0 0' }}><span className={`status ${pub.review}`}>{pub.review === 'concept' ? 'Concept' : `Concept · ${toolkitReview[pub.review]}`}</span></p>
+        <p className="small muted" style={{ margin: '8px 0 0' }}>{pub.summary}</p>
       </div>
+      {extra}
       <div>
         <h4>Does it fit?</h4>
         <ul className="tk-fit">{pub.suitableFor.slice(0, 2).map((t) => <li key={t}><Icon name="check" size={16} /><span>{t}</span></li>)}</ul>
@@ -113,7 +117,9 @@ export default function ToolkitLibrary() {
   // Refine starts closed on narrow screens and in Simple View, so the first results are on the first screen.
   const [refineOpen, setRefineOpen] = useState(false);
   const narrow = useNarrow();
-  const [inlineOpen, setInlineOpen] = useState<string | null>(null);
+  const settings = useDemo((s) => s.settings);
+  const motion = useSiteMotion(settings);
+  const navigate = useNavigate();
   const order = ['r-1', 'r-5', 'r-4', 'r-2', 'r-3'];
   const rank = (id: string) => (order.indexOf(id) + 1) || 99;
   const published = resources.filter((r) => r.public).sort((a, b) => rank(a.id) - rank(b.id));
@@ -142,9 +148,32 @@ export default function ToolkitLibrary() {
   const clear = () => { setParams(new URLSearchParams(), { replace: true }); requestAnimationFrame(() => searchRef.current?.focus()); };
   const refineOn = [type !== 'all', review !== 'all'].filter(Boolean).length;
   const remember = (id: string) => { try { sessionStorage.setItem(LAST_OPENED, id); } catch { /* private mode */ } };
-  const preview = (r: Resource) => {
-    if (narrow) setInlineOpen(inlineOpen === r.id ? null : r.id);
-    set({ sel: r.id });
+  // "A living archive" (REF-02): the results are a shelf of cards. The open card is the previewed record.
+  const ids = list.map((r) => r.id).join(',');
+  const shelfItems: ShelfItem[] = useMemo(
+    () => list.map((r) => ({ id: r.id, title: r.title, kind: resourceKicker[r.type], src: sceneUrl(resourceScene(r)), alt: sceneAlt[resourceScene(r)] ?? r.title, num: toolkitNo(r.id) })),
+    // the shelf only needs new items when the set of results changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ids],
+  );
+  const selIndex = Math.max(0, list.findIndex((r) => r.id === sel?.id));
+  const onActive = (i: number) => { const id = list[i]?.id; if (id && id !== selId) set({ sel: id }); };
+  const openRecord = (id: string) => { remember(id); navigate(`/toolkit/${id}`); };
+  // Save and the guide links for the record on the shelf, shown with its preview
+  const recordExtra = (r: Resource) => {
+    const parent = byId(guideParentId(r));
+    const guides = guidesOf(published, r.id);
+    return (
+      <div className="stack" style={{ gap: 'var(--s2)' }}>
+        <p className="xs" style={{ margin: 0 }}><b>Includes:</b> {includesFor(r)}</p>
+        {guides.map((g) => <p key={g.id} className="small tk-guide-link" style={{ margin: 0 }}><Icon name="file" size={14} /> <Link to={`/toolkit/${g.id}`} onClick={() => remember(g.id)}>Read the illustrated guide</Link> <span className="xs muted">· {toolkitNo(g.id)}, reviewed separately</span></p>)}
+        {parent && <p className="small tk-guide-link" style={{ margin: 0 }}><Icon name="back" size={14} /> Guide for <Link to={`/toolkit/${parent.id}`} onClick={() => remember(parent.id)}>{toolkitNo(parent.id)} · {parent.title}</Link></p>}
+        <div className="row">
+          <button className="btn btn-quiet btn-sm" aria-pressed={saved.includes(r.id)} onClick={() => toggleSave(r)}><Icon name="bookmark" size={16} /> {saved.includes(r.id) ? 'Saved' : 'Save'}<span className="visually-hidden"> {r.title}</span></button>
+          {ctaLabel[r.id] && <Link className="btn btn-primary btn-sm" to={`/toolkit/${r.id}`} onClick={() => remember(r.id)}>{ctaLabel[r.id]}</Link>}
+        </div>
+      </div>
+    );
   };
 
   // Coming back from a record (Back button), focus returns to the link that opened it.
@@ -157,7 +186,7 @@ export default function ToolkitLibrary() {
   return (
     <div className="container">
       <header className="page-head">
-        <h1>Solutions Library</h1>
+        <h1>Toolkit</h1>
         <p className="lede">Find something that helps with an activity, check whether it fits you, then ask for a change, find a maker nearby or make it yourself.</p>
         <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="use" /></div>
       </header>
@@ -218,40 +247,28 @@ export default function ToolkitLibrary() {
             </div>
           )}
           <div className="stack">
-            {list.map((r, i) => {
-              const pub = r.public!;
-              const isSel = !narrow && sel?.id === r.id;
-              const parent = byId(guideParentId(r));
-              const guides = guidesOf(published, r.id);
-              const open = narrow && inlineOpen === r.id;
-              return (
-                // Only the links and buttons act. A click elsewhere on the card does nothing, so the destination is always predictable.
-                <article key={r.id} className={`card flat ${isSel ? 'selected' : ''}`} aria-current={isSel ? 'true' : undefined}>
-                  <span className="kicker">{resourceKicker[r.type]}</span>
-                  <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
-                    <div className="thumb"><Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(resourceScene(r))} /></div>
-                    <div style={{ minWidth: 0 }}>
-                      <h3 style={{ margin: '0 0 4px' }}><Link id={`tk-open-${r.id}`} className="tk-titlelink" to={`/toolkit/${r.id}`} onClick={() => remember(r.id)}>{r.title}</Link></h3>
-                      <p className="small muted" style={{ margin: '0 0 6px' }}>{pub.summary}</p>
-                      <p className="xs" style={{ margin: 0 }}><b>Includes:</b> {includesFor(r)}</p>
-                      {guides.map((g) => <p key={g.id} className="small tk-guide-link"><Icon name="file" size={14} /> <Link to={`/toolkit/${g.id}`} onClick={() => remember(g.id)}>Read the illustrated guide</Link> <span className="xs muted">· {toolkitNo(g.id)}, reviewed separately</span></p>)}
-                      {parent && <p className="small tk-guide-link"><Icon name="back" size={14} /> Guide for <Link to={`/toolkit/${parent.id}`} onClick={() => remember(parent.id)}>{toolkitNo(parent.id)} · {parent.title}</Link></p>}
-                    </div>
-                  </div>
-                  <div className="card-foot">
-                    <span className="xs muted">{toolkitNo(r.id)} · {pub.version} · {toolkitReview[pub.review]}</span>
-                    <div className="row">
-                      <button className="btn btn-quiet btn-sm" aria-pressed={saved.includes(r.id)} onClick={() => toggleSave(r)}><Icon name="bookmark" size={16} /> {saved.includes(r.id) ? 'Saved' : 'Save'}<span className="visually-hidden"> {r.title}</span></button>
-                      {narrow
-                        ? <button className="btn btn-secondary btn-sm" aria-expanded={open} aria-controls={`pv-${r.id}`} onClick={() => preview(r)}>Quick preview<span className="visually-hidden"> of {r.title}</span></button>
-                        : <button className="btn btn-secondary btn-sm" aria-pressed={isSel} aria-controls="tk-preview" onClick={() => preview(r)}>Quick preview<span className="visually-hidden"> of {r.title}</span></button>}
-                      {ctaLabel[r.id] && <Link className="btn btn-primary btn-sm" to={`/toolkit/${r.id}`} onClick={() => remember(r.id)}>{ctaLabel[r.id]}</Link>}
-                    </div>
-                  </div>
-                  {narrow && <div id={`pv-${r.id}`} className="tk-inline-preview" hidden={!open}>{open && <Preview r={r} onAsk={() => setDlg('adaptation-request')} onOpen={() => remember(r.id)} />}</div>}
-                </article>
-              );
-            })}
+            {list.length > 0 && (
+              <div className="archive-shelf tk-archive">
+                <SpineShelf
+                  key={ids}
+                  items={shelfItems}
+                  tokens={motion}
+                  label="Toolkit records"
+                  initial={selIndex}
+                  anchor={narrow ? 0.5 : 0.4}
+                  startAsList={view === 'simple'}
+                  idPrefix="tk-open-"
+                  onActiveChange={onActive}
+                  onOpen={(it) => openRecord(it.id)}
+                />
+              </div>
+            )}
+            {narrow && sel && sel.public && (
+              <div id="tk-preview" className="panel blue stack tk-shelf-preview" aria-label="Quick preview">
+                <span className="kicker">Quick preview</span>
+                <Preview r={sel} onAsk={() => setDlg('adaptation-request')} onOpen={() => remember(sel.id)} extra={recordExtra(sel)} />
+              </div>
+            )}
             {list.length === 0 && (
               <div className="empty tk-empty">
                 <h3>No resources match yet</h3>
@@ -271,8 +288,8 @@ export default function ToolkitLibrary() {
             <span className="kicker">Quick preview</span>
             <p className="visually-hidden" role="status">{sel ? `Preview shows ${sel.title}` : 'Nothing to preview'}</p>
             {sel && sel.public
-              ? <Preview r={sel} onAsk={() => setDlg('adaptation-request')} onOpen={() => remember(sel.id)} />
-              : <p className="small" style={{ margin: 0 }}>Nothing to preview. When results are listed, choose Quick preview on one to see who it suits and what you can do next.</p>}
+              ? <Preview r={sel} onAsk={() => setDlg('adaptation-request')} onOpen={() => remember(sel.id)} extra={recordExtra(sel)} />
+              : <p className="small" style={{ margin: 0 }}>Nothing to preview. When results are on the shelf, the open card is previewed here.</p>}
           </aside>
         )}
       </div>

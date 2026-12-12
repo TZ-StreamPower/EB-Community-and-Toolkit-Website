@@ -93,7 +93,7 @@ export default function MySpace() {
       <div id="me-panel" role="tabpanel" aria-labelledby={`me-tab-${focusTab ?? tab}`} className="me-panel">
         {tab === 'saved' && (
           <>
-            <Group title="Solutions Library" count={savedResources.length} empty={<>Nothing saved yet. Use <b>Save</b> on a resource in the <Link to="/toolkit">Solutions Library</Link>.</>}>
+            <Group title="Toolkit resources" count={savedResources.length} empty={<>Nothing saved yet. Use <b>Save</b> on a resource in the <Link to="/toolkit">Toolkit</Link>.</>}>
               {savedResources.map((r) => <Item key={r.id} to={`/toolkit/${r.id}`} kicker={resourceKicker[r.type]} title={r.title} meta={`${toolkitNo(r.id)} · ${r.public!.version} · ${toolkitReview[r.public!.review]}`} img={{ src: sceneUrl(resourceScene(r)), label: sceneAlt[resourceScene(r)] ?? r.title }} action={unsave(r.title, () => s.toggleSaveResource(r.id))} />)}
             </Group>
             <Group title="Local support" count={savedHub.length} empty={<>Nothing saved yet. Save makers, organisations or services in <Link to="/resources">Resources</Link>.</>}>

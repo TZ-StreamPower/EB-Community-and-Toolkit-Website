@@ -19,3 +19,23 @@
 .archive-shelf .m-btn { font-family: var(--font-body); font-weight: 700; }
 
 html[data-view='simple'] .archive-shelf { background: transparent; padding: 0; }
+
+/* ---------- Toolkit: the results as "A living archive" shelf ---------- */
+.tk-archive { padding: var(--s3) 0 var(--s4); }
+.tk-archive .m-shelf-caption-num { font-size: var(--fs-sm); }
+.tk-shelf-preview { margin-top: var(--s4); }
+
+/* ---------- Showcase: layered cards on scroll ---------- */
+.showcase-fan { padding: var(--s4) 0 var(--s7); }
+.showcase-fan .m-fan { gap: clamp(56px, 9vh, 110px); }
+.showcase-fan .m-fan-head { font-size: var(--fs-sm); color: var(--ink-muted); }
+.showcase-fan .m-fan-title { font-family: var(--font-display); color: var(--headline); font-size: var(--fs-xl); font-weight: 500; line-height: 1.2; }
+.showcase-fan .m-fan-head { align-items: baseline; }
+.showcase-fan .m-fan-main, .showcase-fan .m-fan-back { border-radius: var(--radius); }
+.showcase-fan .m-fan-main { box-shadow: var(--shadow); }
+.showcase-fan .m-fan-main:focus-visible { outline: var(--focus); outline-offset: 4px; }
+.showcase-fan .m-fan-text { position: relative; z-index: 3; margin: var(--s6) 0 0; color: var(--ink-soft); max-width: 60ch; }
+@media (max-width: 720px) {
+  .showcase-fan .m-fan-item { width: 86%; margin-left: 0; margin-right: 0; justify-self: center; }
+}
+html[data-view='simple'] .showcase-fan .m-fan-item { width: min(100%, 560px); justify-self: start; margin: 0; }

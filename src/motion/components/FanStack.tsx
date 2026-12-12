@@ -16,6 +16,10 @@ export interface FanItem {
   main: { src: string; alt: string };
   back: [{ src: string; label: string }, { src: string; label: string }];
   href?: string;
+  /** a line under the cards */
+  text?: string;
+  /** label of the main card's button; defaults to "Open <title>" */
+  action?: string;
 }
 
 interface Props {
@@ -115,10 +119,11 @@ export function FanStack({ items, tokens, scroller, onOpen }: Props) {
                 <span>{b.label}</span>
               </div>
             ))}
-            <button type="button" className="m-fan-main" onClick={() => onOpen?.(it.id)} aria-label={`Open ${it.title}`}>
+            <button type="button" className="m-fan-main" onClick={() => onOpen?.(it.id)} aria-label={it.action ?? `Open ${it.title}`}>
               <img src={it.main.src} alt={it.main.alt} draggable={false} />
             </button>
           </div>
+          {it.text ? <p className="m-fan-text">{it.text}</p> : null}
         </li>
       ))}
     </ol>
