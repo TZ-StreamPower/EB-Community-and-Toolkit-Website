@@ -3,6 +3,8 @@
      motion at all when the site's "Reduce motion" setting or the OS asks for it.
    - Page transition (L1): the matrix covers the screen, the page is swapped and scrolled to
      the top underneath it, then tiles open onto the new page and its heading rises.
+     On the site it plays only the first time a section is entered in a visit, and runs about
+     0.4 s (Tony, 12 Dec). Later moves between sections are an instant change.
    - The core design flows (create a post, the project workspace, toolkit editing) keep a
      plain instant change, so they stay quick to work in. */
 
@@ -15,6 +17,10 @@ import { variants, type MotionTokens } from './tokens';
 /** Routes where work happens: no page transition into, out of or inside them. */
 const workflow = [/^\/community\/new/, /^\/co-create\/projects\//, /^\/toolkit\/manage/, /^\/toolkit\/[^/]+\/manage/];
 const isWorkflow = (path: string) => workflow.some((re) => re.test(path));
+/** the top-level section of a path: "/", "/community", "/toolkit" … */
+const sectionOf = (path: string) => `/${path.split('/')[1] ?? ''}`;
+/** the site's matrix runs about 0.4 s in total (the playground keeps the full timing) */
+const SITE_MATRIX_MS = 340;
 
 export function useSiteMotion(settings: { view: string; reducedMotion: boolean }): MotionTokens {
   const [osReduced, setOsReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -26,7 +32,11 @@ export function useSiteMotion(settings: { view: string; reducedMotion: boolean }
   }, []);
   return useMemo(() => {
     const base = settings.view === 'simple' ? variants.C : variants.B;
-    return { ...base, reducedMotion: settings.reducedMotion || osReduced };
+    return {
+      ...base,
+      duration: { ...base.duration, matrix: Math.min(base.duration.matrix, SITE_MATRIX_MS) },
+      reducedMotion: settings.reducedMotion || osReduced,
+    };
   }, [settings.view, settings.reducedMotion, osReduced]);
 }
 
@@ -42,7 +52,7 @@ function revealHeading(t: MotionTokens) {
       { transform: `translateY(${rise}%)`, clipPath: `inset(0 0 ${rise}% 0)`, opacity: t.variant === 'C' ? 0 : 1 },
       { transform: 'none', clipPath: 'inset(0 0 0 0)', opacity: 1 },
     ],
-    { duration: t.duration.typeLetter + 200, easing: t.easing.type },
+    { duration: Math.min(t.duration.typeLetter + 200, 280), easing: t.easing.type },
   );
 }
 
@@ -58,6 +68,7 @@ export function TransitionOutlet({ tokens, onSwap }: { tokens: MotionTokens; onS
   const frozen = useRef(outlet);
   const matrix = useRef<MatrixHandle>(null);
   const running = useRef(false);
+  const visited = useRef(new Set([sectionOf(loc.pathname)]));
   const latest = useRef(loc.pathname);
   latest.current = loc.pathname;
   const tok = useRef(tokens);
@@ -71,7 +82,9 @@ export function TransitionOutlet({ tokens, onSwap }: { tokens: MotionTokens; onS
     const to = loc.pathname;
     if (to === shown || running.current) return;
     const t = tok.current;
-    if (t.reducedMotion || isWorkflow(shown) || isWorkflow(to) || !matrix.current) {
+    const firstVisit = !visited.current.has(sectionOf(to));
+    visited.current.add(sectionOf(to));
+    if (!firstVisit || t.reducedMotion || isWorkflow(shown) || isWorkflow(to) || !matrix.current) {
       setShown(to);
       swap.current(to);
       return;

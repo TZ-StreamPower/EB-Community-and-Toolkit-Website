@@ -23,8 +23,8 @@
 | # | 发现 | 建议 | 归属 |
 |---|---|---|---|
 | A | 首页搜 “grip” 返回 0 条，而 Toolkit 001 正是握套。`searchText` 不含 tags 或同义词 | 把 tags 和常用词（grip、holder、pen、organiser）加进搜索文本；零结果时给 “Did you mean” 或回到全部 | 已在 PR 29 `aeee448` 修复：按记录加关键词，“grip” 返回 001 和 005 |
-| B | 同一版块三种叫法：导航 “Toolkit”、页脚 “Solutions & Toolkit”、页面 h1 “Solutions Library”；`/toolkit/manage` 的 h1 也是 “Solutions Library” | 统一为一个名字，manage 页 h1 改为 “Manage toolkits” | manage 页 h1 已在 PR 29 `aeee448` 改为 “Contribute & manage”；导航与页脚的叫法仍待 Tony + James 统一 |
-| C | 页面转场：每次点顶层导航都整屏方块覆盖，约 0.5 秒后才换页，总长约 1 秒。来回切换时偏重，对手部操作成本高的用户尤其明显 | 只在一次会话里首次进入某版块时播放，或总时长压到 ~400ms；Reduce motion 已能关闭 | Tony（动效设计决定） |
+| B | 同一版块三种叫法：导航 “Toolkit”、页脚 “Solutions & Toolkit”、页面 h1 “Solutions Library”；`/toolkit/manage` 的 h1 也是 “Solutions Library” | 统一为一个名字，manage 页 h1 改为 “Manage toolkits” | Tony 定名 Solutions Library：导航、页脚、首页入口、My space 已统一（本 PR）；manage 页 h1 在 PR 29 改为 “Contribute & manage” |
+| C | 页面转场：每次点顶层导航都整屏方块覆盖，约 0.5 秒后才换页，总长约 1 秒。来回切换时偏重，对手部操作成本高的用户尤其明显 | Tony 采纳：本 PR 改为每次访问中首次进入某版块才播放，总时长约 0.4 秒；之后切换为即时 | 已修 |
 | D | Showcase 的 4 个 “Meet the creator / View project” 都只弹 “prototype placeholder” 提示，是死胡同 | 链到对应的社区帖或 Co-create 项目 | Tony |
 | E | 插画库只有 8 个场景 × 2 版，同一张图在首页、社区、Showcase 反复出现（hang-artwork 共 4 次） | 见下方补图清单 | Tony 出图，Claude 接入 |
 | F | Standard 视图下原型条按钮 32px、筛选 chip 36–38px、Create a post 单选 20px，低于 44px（Simple View 已放大） | 统一在 tokens 里定一个最小点击高度 | Tony |
@@ -33,7 +33,7 @@
 ## Midjourney 补图清单 · 非 Toolkit 页面
 
 与 Codex 的 [EB-Midjourney-v2.md](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/blob/codex/toolkit-editorial-handoff/docs/codex/EB-Midjourney-v2.md) 分工：那份管故事版和 Toolkit（A/B/C 编号），本清单只管站点其他位置（M 编号），不重复。
-**风格判断**：交接文档写明 “新艺术运动语言集中在故事插画”，站点其余位置保留现有灰蓝、橄榄绿。所以这里的后缀贴合现有 `scenes/*.webp` 的画风，而不是 Jugendstil 石版画。若 Tony 希望全站统一成 Jugendstil，把后缀换成 v2 那份的即可。
+**风格（Tony 12 Dec 已确认）**：交接文档写明 “新艺术运动语言集中在故事插画”，站点其余位置保留现有灰蓝、橄榄绿。所以这里的后缀贴合现有 `scenes/*.webp` 的画风，而不是 Jugendstil 石版画。若 Tony 希望全站统一成 Jugendstil，把后缀换成 v2 那份的即可。
 交付：WebP，质量约 80，放 `public/illustrations/scenes/`，Tony 在 `illustrations.ts` 加 key 后由 Claude 接入，旧图保留作后备。
 
 通用后缀：

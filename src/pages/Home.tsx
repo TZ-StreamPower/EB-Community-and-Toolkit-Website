@@ -11,7 +11,7 @@ import { useSiteMotion } from '../motion/site';
 const sessions: { n: string; kicker: string; title: string; text: string; to: string; tone: Tone; icon: string; scene: Scene }[] = [
   { n: '01', kicker: 'Community', title: 'Meet your community', text: 'Everyday experiences, creative interests and peer support.', to: '/community', tone: 'sea', icon: 'users', scene: 'sofaChat' },
   { n: '02', kicker: 'Co-design', title: 'Create things together', text: 'Share a need or an idea, and shape a solution with makers.', to: '/co-create', tone: 'meadow', icon: 'spark', scene: 'sketch' },
-  { n: '03', kicker: 'Toolkit', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool', scene: 'grip' },
+  { n: '03', kicker: 'Solutions Library', title: 'Find a practical solution', text: 'Solutions, making guides and open files you can adapt.', to: '/toolkit', tone: 'shore', icon: 'tool', scene: 'grip' },
   { n: '04', kicker: 'Resources', title: 'Find local help', text: 'Explore makers, materials and support in your area.', to: '/resources', tone: 'sand', icon: 'map', scene: 'ramp' },
   { n: '05', kicker: 'Showcase', title: 'Show your creativity', text: 'Artwork, handmade pieces and projects from the community.', to: '/showcase', tone: 'meadow', icon: 'leaf', scene: 'artwork' },
   { n: '06', kicker: 'Support', title: 'Help people with EB', text: 'Offer materials, expertise or time to community projects.', to: '/showcase#partner', tone: 'sea', icon: 'heart', scene: 'kit' },

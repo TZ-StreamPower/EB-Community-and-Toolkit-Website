@@ -37,7 +37,7 @@ const nav = [
   { to: '/', label: 'Home', end: true },
   { to: '/community', label: 'Community' },
   { to: '/co-create', label: 'Co-create' },
-  { to: '/toolkit', label: 'Toolkit' },
+  { to: '/toolkit', label: 'Solutions Library' },
   { to: '/resources', label: 'Resources' },
   { to: '/showcase', label: 'Showcase & Support' },
 ];
@@ -174,7 +174,7 @@ export function Layout() {
               <ul>
                 <li><Link to="/community">Community</Link></li>
                 <li><Link to="/co-create">Co-create</Link></li>
-                <li><Link to="/toolkit">Solutions & Toolkit</Link></li>
+                <li><Link to="/toolkit">Solutions Library</Link></li>
               </ul>
             </div>
             <div>
