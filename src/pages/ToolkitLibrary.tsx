@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { includesFor, localMakerLink, materialsTotal, ResourceFeedbackDialog, resourceScene, reviewGroup, SavedResourcesDrawer, sceneAlt, toolkitReview } from '../components/toolkit';
-import { gbp, Icon, Notice, Placeholder } from '../components/ui';
+import { gbp, Icon, Notice, Placeholder, VoiceButton } from '../components/ui';
 import { activityLabel, resourceKicker, resourceTypeLabel, toolkitNo } from '../data/labels';
 import type { Resource, ResourceType } from '../data/types';
 import { useDemo } from '../store/demo';
@@ -79,10 +79,14 @@ export default function ToolkitLibrary() {
         <div style={{ marginTop: 'var(--s5)' }}><ToolkitModeSwitch mode="use" manageId={manageId} /></div>
       </header>
 
-      <div className="search" style={{ maxWidth: 820 }}>
-        <Icon name="search" />
-        <label className="visually-hidden" htmlFor="tq">Search the library</label>
-        <input id="tq" className="input" placeholder="Search solutions, tools, tutorials or open files" value={q} onChange={(e) => setQ(e.target.value)} />
+      {/* Voice input is one of the platform-wide access features: the search can be spoken as well as typed. */}
+      <div className="row tk-search-row">
+        <div className="search" style={{ flex: '1 1 320px', maxWidth: 820 }}>
+          <Icon name="search" />
+          <label className="visually-hidden" htmlFor="tq">Search the library</label>
+          <input id="tq" className="input" placeholder="Search solutions, tools, tutorials or open files" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        <VoiceButton label="Search by voice" onText={(t) => setQ(t.trim())} />
       </div>
       <div className="row between" style={{ margin: 'var(--s4) 0 var(--s5)' }}>
         <div className="chips">
@@ -128,7 +132,7 @@ export default function ToolkitLibrary() {
                   <div className="row" style={{ alignItems: 'flex-start', marginTop: 'var(--s3)', flexWrap: 'nowrap' }}>
                     <div className="thumb"><Placeholder label={sceneAlt[resourceScene(r)] ?? r.title} tone={(['sea', 'meadow', 'sand'] as const)[i % 3]} src={sceneUrl(resourceScene(r))} /></div>
                     <div style={{ minWidth: 0 }}>
-                      <h3 style={{ margin: '0 0 4px' }}><button className="btn-quiet" style={{ all: 'unset', cursor: 'pointer' }} onClick={() => setSelId(r.id)} aria-pressed={isSel}>{r.title}</button></h3>
+                      <h3 style={{ margin: '0 0 4px' }}><button className="tk-titlebtn" onClick={() => setSelId(r.id)} aria-pressed={isSel}>{r.title}</button></h3>
                       <p className="small muted" style={{ margin: '0 0 6px' }}>{pub.summary}</p>
                       <p className="xs" style={{ margin: 0 }}><b>Includes:</b> {includesFor(r)}</p>
                     </div>
@@ -199,6 +203,7 @@ export default function ToolkitLibrary() {
               <button className="btn btn-secondary btn-block" onClick={() => setDlg('adaptation-request')}>Request personalised adaptation</button>
               <Link className="btn btn-secondary btn-block" to={localMakerLink(sel.public)}>Find a local maker</Link>
               <button className="btn btn-quiet btn-block" onClick={() => setDlg('feedback')}>Give feedback on this resource</button>
+              <Link className="btn btn-quiet btn-block" to="/resources?type=professional">Find professional support</Link>
             </div>
             <ResourceFeedbackDialog res={sel} kind={dlg ?? 'feedback'} open={!!dlg} onClose={() => setDlg(null)} />
           </aside>

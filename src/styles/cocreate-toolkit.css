@@ -114,3 +114,7 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .cc-byline { flex-wrap: wrap; }
 .cc-error { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--st-risk); }
 .cc-goal-form .input[aria-invalid='true'] { border-color: var(--st-risk); background: var(--st-risk-bg); }
+
+/* Toolkit Library (06A): the card title is a button. A class instead of an inline "all: unset" keeps its focus outline. */
+.tk-titlebtn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.tk-search-row { align-items: center; }
