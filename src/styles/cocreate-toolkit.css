@@ -24,3 +24,8 @@ html[data-view='simple'] .cc-version { grid-template-columns: minmax(0, 1fr); }
 .tk-saved { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; gap: var(--s4); }
 .tk-saved li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); align-items: start; }
 .tk-saved .thumb { width: 64px; }
+
+/* Toolkit Detail (07): picture gallery */
+.tk-gallery-status { margin: var(--s2) 0 0; }
+.tk-thumbs button { display: grid; gap: 4px; justify-items: stretch; align-content: center; padding: 6px; }
+.tk-thumbs img { width: 100%; height: 48px; object-fit: cover; border-radius: var(--radius-sm); display: block; }

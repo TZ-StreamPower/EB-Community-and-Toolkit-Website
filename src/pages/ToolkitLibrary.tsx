@@ -176,7 +176,7 @@ export default function ToolkitLibrary() {
             </div>
             <div>
               <h4>Check suitability first</h4>
-              <p className="xs bold" style={{ margin: '0 0 4px' }}>Suitable for</p>
+              <p className="xs bold" style={{ margin: '0 0 4px' }}>May suit</p>
               <ul className="tk-fit">{sel.public.suitableFor.slice(0, 3).map((t) => <li key={t}><Icon name="check" size={16} /><span>{t}</span></li>)}</ul>
               <p className="xs bold" style={{ margin: '0 0 4px' }}>Not suitable for</p>
               <ul className="tk-fit">{sel.public.notSuitableFor.slice(0, 3).map((t) => <li key={t}><Icon name="alert" size={16} /><span>{t}</span></li>)}</ul>
