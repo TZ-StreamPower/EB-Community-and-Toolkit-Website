@@ -1,3 +1,5 @@
+**[PPT 组员入口 · 最新逐页说明、截图、图解及取图指南](../team/README.md)**
+
 # 讲稿与交接
 
 - [双语讲稿](Pitch.pdf) · [Word](Pitch.docx)

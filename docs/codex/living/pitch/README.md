@@ -1,3 +1,5 @@
+**[PPT 组员入口 · 最新逐页说明、截图、图解及取图指南](team/README.md)**
+
 **[新版黑白讲稿与 PPT 交接](print/README.md)**　演示使用预览 B。以下 A 版为历史资料。
 
 # D14 · Pitch handoff / 13 December 2026

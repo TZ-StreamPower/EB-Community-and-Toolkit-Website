@@ -1,3 +1,5 @@
+**[PPT 组员入口 · 最新逐页说明、截图、图解及取图指南](pitch/team/README.md)**
+
 **[新版讲稿与 PPT 交接](pitch/print/README.md)**　预览已更新为 B 版。
 
 # EB · Living Design Documentation
