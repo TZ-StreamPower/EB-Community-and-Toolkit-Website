@@ -6,6 +6,7 @@
 - **Tony-PPT-Handoff.docx** · slide-by-slide notes for the PPT makers
 - **Tony-Pitch-Review-WCAG.docx** · review findings + WCAG 2.2 AA record (55 criteria)
 - **wcag-2.2-aa-record.md** · the same record as Markdown
+- **Slides-Check-and-Run-Sheet.docx** · slide fixes, time plan and how to run the live demo
 - **EB-GitHub-Guide.docx** · how to find branches, versions, previews and files in this repo
 - **screens/** · screenshots named by slide (S08…S15). See `screens/index.csv` or `screens/EB-Pitch-Screens-index.pdf`.
 
