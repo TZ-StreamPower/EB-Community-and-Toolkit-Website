@@ -10,7 +10,8 @@ const cats: (CommunityCategory | 'all')[] = ['all', 'daily', 'care', 'carers', '
 
 /** A post with its actions. In the feed the comment box opens from the comment button.
     On the post page (`onComment`) the comment button opens the one reply box in the comments section instead. */
-export function PostCard({ post, onComment, commentOpen }: { post: Post; onComment?: () => void; commentOpen?: boolean }) {
+/** `asPage`: on the post's own page its title is the page's h1 (same look as the card's h3) and not a link to itself. */
+export function PostCard({ post, onComment, commentOpen, asPage }: { post: Post; onComment?: () => void; commentOpen?: boolean; asPage?: boolean }) {
   const { addComment, toggleSave, toggleLikePost, toast } = useDemo();
   const liked = useDemo((s) => s.likedPostIds.includes(post.id));
   const [open, setOpen] = useState(false);
@@ -35,7 +36,9 @@ export function PostCard({ post, onComment, commentOpen }: { post: Post; onComme
         </div>
         {post.needId && <Link to="/co-create" className="tag blue">Open for collaboration</Link>}
       </div>
-      <h3 style={{ marginTop: 'var(--s3)' }}><Link to={`/community/${post.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{post.title}</Link></h3>
+      {asPage
+        ? <h1 className="as-h3" style={{ marginTop: 'var(--s3)' }}>{post.title}</h1>
+        : <h3 style={{ marginTop: 'var(--s3)' }}><Link to={`/community/${post.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{post.title}</Link></h3>}
       <span className="tag green">{categoryLabel[post.category]}</span>
       <p style={{ marginTop: 'var(--s3)' }}>{post.body}</p>
       {images > 0 && (

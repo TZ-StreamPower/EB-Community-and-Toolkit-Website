@@ -46,7 +46,7 @@ export default function PostDetail() {
       <p className="breadcrumb" style={{ marginTop: 'var(--s6)' }}><Link to="/community">Community</Link> / {categoryLabel[post.category]}</p>
       <div className="with-rail" style={{ marginTop: 'var(--s4)' }}>
         <div className="stack">
-          <PostCard post={post} onComment={() => toggleReply('post')} commentOpen={replyTo === 'post'} />
+          <PostCard post={post} asPage onComment={() => toggleReply('post')} commentOpen={replyTo === 'post'} />
           <section className="card flat" aria-labelledby="comments-h">
             <h2 id="comments-h" style={{ fontSize: 'var(--fs-xl)' }}>Comments ({post.comments.length})</h2>
             {replyTo === 'post' && form}
@@ -72,12 +72,12 @@ export default function PostDetail() {
         </div>
         <aside className="stack sticky">
           <div className="panel">
-            <h4>About this post</h4>
+            <h2 className="as-h4">About this post</h2>
             <dl className="kv"><dt>Type</dt><dd>{postTypeLabel[post.type]}</dd><dt>Visible to</dt><dd>{post.visibility === 'public' ? 'Everyone from the community' : 'Members only'}</dd><dt>Makers</dt><dd>{post.makerConsent ? 'Shared with approved makers' : 'Not shared (default)'}</dd></dl>
           </div>
           {need && (
             <div className="panel blue">
-              <h4>On the Needs Board</h4>
+              <h2 className="as-h4">On the Needs Board</h2>
               <p className="small">{post.displayName} chose to share this need with makers. Decisions stay with them.</p>
               <Link className="btn btn-blue btn-block" to={need.projectId ? `/co-create/projects/${need.projectId}` : '/co-create'}>{need.projectId ? 'Open project workspace' : 'View on Needs Board'} <Icon name="arrow" size={16} /></Link>
             </div>

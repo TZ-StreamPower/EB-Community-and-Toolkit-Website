@@ -83,7 +83,7 @@ export default function ToolkitManage() {
   const head = (
     <header className="page-head tk-manage-head">
       <p className="breadcrumb"><Link to="/toolkit">Toolkit</Link> / <Link to="/toolkit/manage">Contribute & manage</Link> / {res.title}</p>
-      <h1>Toolkit</h1>
+      <h1>Toolkit<span className="visually-hidden">: editing {res.title}</span></h1>
       <div className="tk-manage-head-row">
         <ToolkitModeSwitch mode="manage" />
         <Link className="small" to="/toolkit/manage"><Icon name="back" size={14} /> All records in progress</Link>

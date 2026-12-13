@@ -1,5 +1,7 @@
 # D12 · WCAG 2.2 AA batch 1 (Claude, 13 Dec 2026)
 
+> Update 13 Dec 01:40: Tony chose version B; it is now the only behaviour (no build flag). The full 55-criterion evaluation and the second round of fixes are in [wcag-2.2-aa-evaluation.md](wcag-2.2-aa-evaluation.md).
+
 Implements the first batches of `docs/codex/living/wcag/README.md` and the P0 transition request in
 `docs/codex/living/Claude-brief-review.md` (both on `codex/eb-design-log`, PR 31).
 Baseline: PR 32 head `b44b9e6` (main `0766151` + motion second pass). Branch `claude/project-thread-dto35u`.

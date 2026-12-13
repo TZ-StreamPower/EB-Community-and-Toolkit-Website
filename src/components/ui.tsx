@@ -181,14 +181,16 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
 /* ---------- Toast ---------- */
 export function Toast() {
   const { toastMsg, toastKey, clearToast } = useDemo();
+  // 2.2.1: a message stays about 8 s, and does not leave while the pointer or focus is on it
+  const [held, setHeld] = useState(false);
   useEffect(() => {
-    if (!toastMsg) return;
-    const t = setTimeout(clearToast, 4200);
+    if (!toastMsg || held) return;
+    const t = setTimeout(clearToast, 8000);
     return () => clearTimeout(t);
-  }, [toastMsg, toastKey, clearToast]);
+  }, [toastMsg, toastKey, clearToast, held]);
   if (!toastMsg) return null;
   return (
-    <div className="toast" role="status" aria-live="polite" key={toastKey}>
+    <div className="toast" role="status" aria-live="polite" key={toastKey} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <Icon name="check" /> {toastMsg}
     </div>
   );

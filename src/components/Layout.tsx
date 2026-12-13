@@ -113,7 +113,10 @@ export function Layout() {
   useEffect(() => {
     if (shownPath !== loc.pathname) return;
     const title = titles.find(([re]) => re.test(shownPath))?.[1] ?? 'Page not found';
-    document.title = `${title} · EB Community (prototype)`;
+    // 2.4.2: a record page names the record, so tabs and history tell two designs apart
+    const detail = /^\/(community\/(?!new)[^/]+|co-create\/projects\/[^/]+|toolkit\/(?!manage)[^/]+(\/manage)?)$/.test(shownPath);
+    const h1 = detail ? document.querySelector('main h1')?.textContent?.trim() : '';
+    document.title = `${h1 && h1 !== title ? `${h1} · ` : ''}${title} · EB Community (prototype)`;
     const target = loc.hash.length > 1 ? document.getElementById(decodeURIComponent(loc.hash.slice(1))) : null;
     if (target) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });

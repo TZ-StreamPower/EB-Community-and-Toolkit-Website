@@ -57,3 +57,32 @@ html { scroll-padding-top: 120px; }
    size they had as h4. */
 .as-h4 { font-size: var(--fs-lg); }
 .panel .as-h4 { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-sm); margin: 0 0 var(--s2); }
+
+/* ---------- 1.4.3 · text over illustrations (pixel-checked, 13 Dec) ---------- */
+/* Page heads sit over the faded scenery. Measured against the darkest picture pixel under each
+   line, the muted lede, breadcrumb, eyebrow and inactive page tabs dropped to 4.07–4.46:1.
+   Over scenery they use the next darker ink from the same palette (ink-soft 8.5:1, headline 9.3:1). */
+.has-scenery .page-head .lede, .has-scenery .breadcrumb, .has-scenery .breadcrumb a,
+.has-scenery .page-tabs a:not([aria-current='page']), .has-scenery .page-tabs button:not([aria-selected='true']),
+.has-scenery .me-panel .empty, .has-scenery section > .xs.muted { color: var(--ink-soft); }
+.has-scenery .eyebrow { color: var(--headline); }
+/* the dashed "Prototype data" tag had no fill, so over a picture its text fell to 1:1 in places */
+.tag.proto { background: rgba(251, 252, 253, 0.92); }
+/* Shelf spines: the title and number sit straight on the picture (1.9–3.4:1 on the darkest
+   spots). A pale backing behind just the words keeps them at 6.8:1 or more on any picture. */
+.m-spine-label, .m-spine-num { background: rgba(251, 252, 253, 0.86); border-radius: 4px; }
+.m-spine-label { padding: 6px 2px; }
+.m-spine-num { padding: 1px 4px; opacity: 1; }
+.archive-shelf .m-spine-num { color: var(--headline); text-shadow: none; }
+
+/* ---------- 1.4.11 · non-text contrast of controls and states ---------- */
+/* A text field is found by its edge: base-400 was 1.8:1 against the field and the page.
+   #7d8a96 sits between base-400 and ink-muted in the same grey-blue family: 3.4:1 on base-0,
+   3.2:1 on base-50, 3.0:1 on base-100. */
+.input, select.input, textarea.input { border-color: #7d8a96; }
+/* Reduce motion switch, off: the white knob on a base-400 track was 1.8:1. */
+.switch input { background: #7d8a96; }
+/* Current page tab: the olive-500 underline was 2.8:1; olive-700 (same accent, darker step) is 5.2:1. */
+.page-tabs [aria-current='page'], .page-tabs [aria-selected='true'] { border-bottom-color: var(--olive-700); }
+/* A community post's title is the h1 of its own page, at the card's h3 size. */
+.as-h3 { font-size: var(--fs-xl); }

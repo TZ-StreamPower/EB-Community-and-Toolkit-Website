@@ -7,13 +7,12 @@
    - The core design flows (create a post, the project workspace, toolkit editing) get no
      heading motion, so they stay quick to work in.
 
-   D12 / Codex brief, P0 (13 Dec): two versions for Tony to compare.
-   - Version A (default build): every navigation is instant. No heading reveal on any page,
-     including first visits, Back/Forward, search and the grip → maker path. Motion stays only
-     inside components the person drives themselves (the archive shelf, the Showcase fan),
-     and there only as state feedback.
-   - Version B (build with VITE_MOTION=B): A, plus the masked heading on a page's first visit
-     in the session, reached by a link (not Back/Forward), in Standard View only.
+   D12 / Codex brief, P0 (13 Dec): Tony compared two versions and chose B (13 Dec, 01:18).
+   - Navigation itself is instant: no page cover, nothing waits on an animation.
+   - The masked heading plays only on a page's first visit in the session, reached by a link
+     (not Back/Forward), in Standard View only. Revisits, Back and Forward show it at once.
+   - Elsewhere motion stays inside components the person drives (the archive shelf, the
+     Showcase fan), as state feedback.
    Simple View, the site's Reduce motion and the OS setting each switch every reveal off, and
    turning any of them on finishes a reveal that is running. */
 
@@ -21,9 +20,6 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLocation, useNavigationType, useOutlet } from 'react-router-dom';
 import { clock } from './core/clock';
 import { variants, type MotionTokens } from './tokens';
-
-/** 'A' = instant navigation everywhere (default); 'B' = A plus a first-visit heading reveal. */
-export const siteMotionVersion: 'A' | 'B' = import.meta.env.VITE_MOTION === 'B' ? 'B' : 'A';
 
 /** Finish every heading reveal that is still running (used when Simple View or Reduce motion turns on). */
 export function finishReveals() {
@@ -144,7 +140,7 @@ export function TransitionOutlet({ tokens, onSwap }: { tokens: MotionTokens; onS
     const initialLoad = seen.size === 0;
     const firstVisit = !seen.has(loc.pathname);
     seen.add(loc.pathname);
-    if (siteMotionVersion !== 'B' || tokens.variant === 'C' || tokens.reducedMotion) return;
+    if (tokens.variant === 'C' || tokens.reducedMotion) return;
     if (isWorkflow(loc.pathname) || (navType === 'POP' && !initialLoad) || !firstVisit) return;
     let stop: () => void = () => undefined;
     // wait one frame so the page is laid out and scrolled to the top
