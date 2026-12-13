@@ -1,0 +1,151 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - paragraph:
+    - link "Toolkit":
+      - /url: "#/toolkit"
+    - text: / Making guide / accessible formats
+  - img "Several hands, one bandaged, drawing a tool concept together on a sheet of paper."
+  - heading "Accessible making guide" [level=1]
+  - paragraph: "Author: Alex · Maker · with 1 co-designer"
+  - paragraph: Toolkit 005 · Version 0.1 · Open-source concept · Art & hobbies
+  - text: Concept · Review required Not clinically validated
+  - paragraph: Text and illustrated instructions for Toolkit 001. Choose the format that works for you.
+  - heading "Suitability & limitations" [level=2]
+  - paragraph: May suit
+  - list:
+    - listitem: Making Toolkit 001 at home or with a local maker
+    - listitem: "Screen readers: a plain-text version is included"
+    - listitem: Printing in large type
+  - paragraph: Not suitable for
+  - list:
+    - listitem: "Other designs: the steps are specific to Toolkit 001"
+  - paragraph:
+    - text: Example guide. Follows the review status of Toolkit 001. Not sure it suits you? Ask your own care team, or
+    - link "find professional support":
+      - /url: "#/resources?type=professional"
+    - text: .
+  - paragraph:
+    - text: This guide belongs to
+    - link "Toolkit 001 · Adjustable drawing-tool holder":
+      - /url: "#/toolkit/r-1"
+    - text: . Check fit and ask for changes there.
+  - note:
+    - strong: "Still uncertain: material review pending"
+    - text: Soft wrap material touches skin. Not reviewed by a professional yet. Check with your own care team before anything touches your skin.
+  - tablist "Toolkit sections":
+    - tab "Overview" [selected]
+    - tab "Adapt"
+    - tab "Making"
+    - tab "Version history"
+  - tabpanel:
+    - heading "At a glance" [level=2]
+    - term: Goal
+    - definition: “Follow the making steps for Toolkit 001 in the format that works for you.”
+    - term: Started from
+    - definition: Toolkit 001
+    - term: Personalise
+    - definition: Plain text, large print or illustrated steps.
+    - paragraph:
+      - text: Design files and step-by-step making are under
+      - button "Making"
+      - text: . Requests and nearby makers are under
+      - button "Adapt"
+      - text: .
+    - text: Cost
+    - heading "Materials estimate" [level=3]
+    - table:
+      - rowgroup:
+        - row "Material Quantity Subtotal":
+          - columnheader "Material"
+          - columnheader "Quantity"
+          - columnheader "Subtotal"
+      - rowgroup:
+        - row "PLA filament (sleeve) Most libraries and makerspaces print this. 15 g £4.50 £0.30 per g":
+          - cell "PLA filament (sleeve) Most libraries and makerspaces print this."
+          - cell "15 g"
+          - cell "£4.50 £0.30 per g"
+        - row "Soft wrap (material under review) Do not use until review is complete. 1 strip £1.20 £1.20 per strip":
+          - cell "Soft wrap (material under review) Do not use until review is complete."
+          - cell "1 strip"
+          - cell "£1.20 £1.20 per strip"
+        - row "Elastic band 2 £0.20 £0.10 per item":
+          - cell "Elastic band"
+          - cell "2"
+          - cell "£0.20 £0.10 per item"
+      - rowgroup:
+        - row "Estimated materials total £5.90":
+          - rowheader "Estimated materials total"
+          - cell "£5.90"
+    - paragraph:
+      - text: Materials only. Printing time, postage and a maker’s fee are not included.
+      - link "Local availability":
+        - /url: "#/resources?type=supplier"
+  - heading "Share what worked" [level=2]
+  - paragraph: Tried it? A short public note helps the next person decide. Your private request notes are never copied into a post.
+  - paragraph: "Who sees it: everyone in the community, under your display name. You choose the wording before posting."
+  - link "Share what worked":
+    - /url: "#/community/new?type=experience"
+  - heading "Version history" [level=2]
+  - text: Current version · example
+  - heading "Version 0.1 — Example guide" [level=3]
+  - paragraph: Example guide. Follows the review status of Toolkit 001.
+  - button "Version history and feedback (0)"
+  - link "Read the project discussion":
+    - /url: "#/co-create/projects/pr-1"
+  - heading "More related ideas" [level=2]
+  - link "Browse all solutions":
+    - /url: "#/toolkit"
+  - link "A pencil with a soft padded grip resting on a sketchbook. Art & hobbies · Review required Adjustable drawing-tool holder An adjustable holder that makes standard pens wider and softer to hold, so you can keep choosing your own drawing tools.":
+    - /url: "#/toolkit/r-1"
+    - img "A pencil with a soft padded grip resting on a sketchbook."
+    - text: Art & hobbies · Review required
+    - heading "Adjustable drawing-tool holder" [level=3]
+    - paragraph: An adjustable holder that makes standard pens wider and softer to hold, so you can keep choosing your own drawing tools.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

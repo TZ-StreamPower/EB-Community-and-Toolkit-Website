@@ -1,0 +1,134 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - heading "Toolkit" [level=1]
+  - paragraph: Find something that helps with an activity, check whether it fits you, then ask for a change, find a maker nearby or make it yourself.
+  - navigation "Toolkit mode":
+    - link "Find & use resources":
+      - /url: "#/toolkit"
+    - link "Contribute & manage":
+      - /url: "#/toolkit/manage"
+  - list "How the toolkit works":
+    - listitem: 1 Check who it suits and what is still uncertain
+    - listitem: 2 Adapt ask privately for a change
+    - listitem: 3 Make yourself or with a maker nearby
+    - listitem: 4 Improve share what worked
+  - text: Search the library
+  - textbox "Search the library":
+    - /placeholder: Search by activity, tool or number, e.g. drawing or 005
+  - button "Search by voice"
+  - button "Saved (0)"
+  - group "Activity":
+    - button "All activities 5" [pressed]
+    - button "Daily living 0" [disabled]
+    - button "Education 1"
+    - button "Art & hobbies 2"
+    - button "Care organisation 2"
+  - complementary "Refine":
+    - heading "Refine" [level=2]:
+      - button "Refine"
+  - region "Resources for everyday life":
+    - heading "Resources for everyday life" [level=2]
+    - status: 5 example resources
+    - region "Toolkit records":
+      - list:
+        - listitem:
+          - button "Adjustable drawing-tool holder Toolkit 001"
+        - listitem:
+          - button "Accessible making guide Toolkit 005"
+        - listitem:
+          - button "Open adaptation template Toolkit 004"
+        - listitem:
+          - button "Care supplies organiser Toolkit 002"
+        - listitem:
+          - button "Accessible desk organisation Toolkit 003"
+      - paragraph: Adjustable drawing-tool holder, 1 of 5
+      - button "← Previous" [disabled]
+      - button "Open Adjustable drawing-tool holder": Open
+      - button "Next →"
+      - button "Show as list"
+    - text: Quick preview
+    - heading "Adjustable drawing-tool holder" [level=3]
+    - paragraph: Toolkit 001 · Public record v0.1
+    - paragraph: Concept · Review required
+    - paragraph: An adjustable holder that makes standard pens wider and softer to hold, so you can keep choosing your own drawing tools.
+    - paragraph: "Includes: design source · materials record · making guide"
+    - paragraph:
+      - link "Read the illustrated guide":
+        - /url: "#/toolkit/r-5"
+      - text: · Toolkit 005, reviewed separately
+    - button "Save Adjustable drawing-tool holder"
+    - link "Explore the drawing grip":
+      - /url: "#/toolkit/r-1"
+    - heading "Does it fit?" [level=4]
+    - list:
+      - listitem: People who want a wider, softer grip on pens and brushes
+      - listitem: Pens 7–12 mm in diameter
+    - list:
+      - listitem: "Not for: Use over broken or healing skin"
+      - listitem: "Not for: Anyone advised to avoid foam or silicone contact"
+    - note:
+      - strong: "Still uncertain: material review pending"
+      - text: Soft wrap material touches skin. Not reviewed by a professional yet. Check with your own care team before anything touches your skin.
+    - region "What would you like to do?":
+      - heading "What would you like to do?" [level=3]
+      - list:
+        - listitem:
+          - button "Ask the design team for a change A private request to Maya and Alex. Nothing is posted."
+        - listitem:
+          - link "Find someone nearby Makers with 3D printing who could help, with this design attached. Browsing contacts no one.":
+            - /url: "#/resources?type=maker&q=3D+printing&for=r-1&v=v0.1"
+        - listitem:
+          - link "See how it’s made Files, steps and a materials estimate, for you or a maker.":
+            - /url: "#/toolkit/r-1?tab=making"
+    - paragraph: "Package: 3 demo files · materials estimate £5.90 · 3 making steps · CC BY-SA 4.0 (demo)"
+    - 'link "Open the full record : Adjustable drawing-tool holder"':
+      - /url: "#/toolkit/r-1"
+  - text: Toolkit records are prototype examples. Concepts are not clinically validated. Check suitability with your own care team.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

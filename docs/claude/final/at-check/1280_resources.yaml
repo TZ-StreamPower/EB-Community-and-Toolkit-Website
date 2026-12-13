@@ -1,0 +1,177 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: "#/"
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+      - listitem:
+        - link "Resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+  - group "Information density":
+    - button "Simple View"
+  - button "Accessibility settings"
+  - 'button "Your account: Maya"'
+- main:
+  - heading "Global knowledge, local support." [level=1]
+  - paragraph: Find people, organisations and practical resources close to you.
+  - text: Country or region
+  - combobox "Country or region":
+    - option "All countries and regions" [selected]
+    - option "United Kingdom"
+    - option "China"
+    - option "Canada"
+    - option "Ireland"
+  - text: What support are you looking for?
+  - textbox "What support are you looking for?":
+    - /placeholder: Skills, organisation or material
+  - button "Find support"
+  - group "Type of support":
+    - button "All resources" [pressed]
+    - button "Local makers"
+    - button "EB organisations"
+    - button "Material suppliers"
+    - button "Professional support"
+  - heading "Support in all regions" [level=2]
+  - text: Example listings
+  - status: 8 listings in all countries.
+  - article:
+    - img "A wheelchair user going up a ramp to the open door of a community workshop."
+    - text: Local maker · Example listing
+    - 'heading "Community making studio (example) : show maker profile" [level=3]':
+      - 'button "Community making studio (example) : show maker profile" [pressed]'
+    - paragraph: 3D printing · Custom adaptations · In-person or remote collaboration.
+    - paragraph: North West, United Kingdom · 3D printing, Laser cutting
+    - button "Save Community making studio (example)"
+  - article:
+    - img "A wheelchair user on a ramp beside a building with large workshop windows."
+    - text: Local maker · Example listing
+    - 'heading "Alex (volunteer maker) : show maker profile" [level=3]':
+      - 'button "Alex (volunteer maker) : show maker profile"'
+    - paragraph: Remote design help and local prints.
+    - paragraph: Yorkshire, United Kingdom · 3D printing, Soft materials
+    - button "Save Alex (volunteer maker)"
+  - article:
+    - img "Three people talking on a sofa. One has a bandaged arm and holds a mug."
+    - text: EB organisation · Example listing
+    - 'heading "EB community organisation (example) : show organisation profile" [level=3]':
+      - 'button "EB community organisation (example) : show organisation profile"'
+    - paragraph: Peer support, community activities and signposting to local services. Placeholder, not a confirmed partner.
+    - paragraph: National, United Kingdom · Peer support, Signposting
+    - button "Save EB community organisation (example)"
+  - article:
+    - img "Two people passing a box of everyday supplies between them. One has a bandaged hand."
+    - text: Material supplier · Example listing
+    - 'heading "Local materials network (example) : show supplier details" [level=3]':
+      - 'button "Local materials network (example) : show supplier details"'
+    - paragraph: Explore material availability and small-batch making supplies in your area.
+    - paragraph: National, United Kingdom · Foam, Silicone
+    - button "Save Local materials network (example)"
+  - article:
+    - img "Three people at a table with design sketches, on a video call with a healthcare professional."
+    - text: Professional support · Example listing
+    - 'heading "Specialist EB clinic (placeholder) : show service details" [level=3]':
+      - 'button "Specialist EB clinic (placeholder) : show service details"'
+    - paragraph: Clinical questions belong with your own care team. Placeholder only.
+    - paragraph: National, United Kingdom · Wound care, OT
+    - paragraph: Not medical advice. Ask your own care team first.
+    - button "Save Specialist EB clinic (placeholder)"
+  - article:
+    - img "Three people laughing together on a sofa. One has a bandaged arm and holds a mug."
+    - text: EB organisation · Example listing
+    - 'heading "Butterfly Children community group (placeholder) : show organisation profile" [level=3]':
+      - 'button "Butterfly Children community group (placeholder) : show organisation profile"'
+    - paragraph: Placeholder for a local carers network.
+    - paragraph: Shanghai, China · Peer support, Carers
+    - button "Save Butterfly Children community group (placeholder)"
+  - article:
+    - img "A wheelchair user going up a ramp to the open door of a community workshop."
+    - text: Local maker · Example listing
+    - 'heading "Toronto Textile Lab (demo) : show maker profile" [level=3]':
+      - 'button "Toronto Textile Lab (demo) : show maker profile"'
+    - paragraph: Seam-free garment prototyping.
+    - paragraph: Ontario, Canada · Textiles, Sewing
+    - button "Save Toronto Textile Lab (demo)"
+  - article:
+    - img "Three people at a table with design sketches, on a video call with a healthcare professional."
+    - text: Professional support · Example listing
+    - 'heading "Occupational therapy service (placeholder) : show service details" [level=3]':
+      - 'button "Occupational therapy service (placeholder) : show service details"'
+    - paragraph: Placeholder for assessment of assistive devices.
+    - paragraph: Dublin, Ireland · OT, Assistive tech
+    - paragraph: Not medical advice. Ask your own care team first.
+    - button "Save Occupational therapy service (placeholder)"
+  - complementary "Listing details":
+    - 'img "Illustration of step-free entry: a wheelchair user on a ramp beside the building."'
+    - paragraph: "Access preview: step-free entry. An illustration, not a photo of the place."
+    - heading "Community making studio (example)" [level=3]
+    - paragraph: Local maker · Example listing
+    - button "Save"
+    - status: Details shown for Community making studio (example).
+    - term: Skills
+    - definition: 3D printing, Laser cutting
+    - term: Area
+    - definition: North West, United Kingdom
+    - term: Contact
+    - definition: hello@example.org
+    - term: Access
+    - definition: Step-free entry · Quiet hours
+    - text: Fictional listing. Contact details are placeholders and do not reach anyone.
+  - heading "Looking for professional support?" [level=2]
+  - paragraph: Contact your local EB specialist or appropriate healthcare service for medical advice. This directory helps you find a suitable route to support.
+  - button "Explore specialist services"
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

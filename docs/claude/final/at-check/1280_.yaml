@@ -1,0 +1,167 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: "#/"
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+      - listitem:
+        - link "Resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+  - group "Information density":
+    - button "Simple View"
+  - button "Accessibility settings"
+  - 'button "Your account: Maya"'
+- main:
+  - search:
+    - text: Search the Toolkit
+    - textbox "Search the Toolkit":
+      - /placeholder: Search solutions and making guides
+  - text: Better community, shaped by everyone
+  - heading "Welcome to our community" [level=1]
+  - paragraph: Connect through the things you love. Share what would help. Create practical solutions, together.
+  - link "Find support":
+    - /url: "#/resources"
+  - link "Share a need":
+    - /url: "#/community/new?type=need"
+  - img "People from the community drawing, making and talking together around a table"
+  - heading "Where would you like to start?" [level=2]
+  - 'link "Community: Meet your community 01 / Community Meet your community Everyday experiences, creative interests and peer support."':
+    - /url: "#/community"
+    - 'img "Community: Meet your community"'
+    - text: 01 / Community
+    - heading "Meet your community" [level=3]
+    - paragraph: Everyday experiences, creative interests and peer support.
+  - 'link "Co-design: Create things together 02 / Co-design Create things together Share a need or an idea, and shape a solution with makers."':
+    - /url: "#/co-create"
+    - 'img "Co-design: Create things together"'
+    - text: 02 / Co-design
+    - heading "Create things together" [level=3]
+    - paragraph: Share a need or an idea, and shape a solution with makers.
+  - 'link "Toolkit: Find a practical solution 03 / Toolkit Find a practical solution Solutions, making guides and open files you can adapt."':
+    - /url: "#/toolkit"
+    - 'img "Toolkit: Find a practical solution"'
+    - text: 03 / Toolkit
+    - heading "Find a practical solution" [level=3]
+    - paragraph: Solutions, making guides and open files you can adapt.
+  - 'link "Resources: Find local help 04 / Resources Find local help Explore makers, materials and support in your area."':
+    - /url: "#/resources"
+    - 'img "Resources: Find local help"'
+    - text: 04 / Resources
+    - heading "Find local help" [level=3]
+    - paragraph: Explore makers, materials and support in your area.
+  - 'link "Showcase: Show your creativity 05 / Showcase Show your creativity Artwork, handmade pieces and projects from the community."':
+    - /url: "#/showcase"
+    - 'img "Showcase: Show your creativity"'
+    - text: 05 / Showcase
+    - heading "Show your creativity" [level=3]
+    - paragraph: Artwork, handmade pieces and projects from the community.
+  - 'link "Support: Help people with EB 06 / Support Help people with EB Offer materials, expertise or time to community projects."':
+    - /url: "#/showcase#partner"
+    - 'img "Support: Help people with EB"'
+    - text: 06 / Support
+    - heading "Help people with EB" [level=3]
+    - paragraph: Offer materials, expertise or time to community projects.
+  - region "A living archive":
+    - heading "A living archive" [level=2]
+    - paragraph: Open toolkits, creative work and stories from the community. Drag or swipe the shelf, use the arrow keys, or show it as a list. Simple View opens it as a list.
+    - region "A living archive":
+      - list:
+        - listitem:
+          - button "Adjustable drawing-tool holder 001"
+        - listitem:
+          - button "Care supplies organiser 002"
+        - listitem:
+          - button "Accessible desk organisation 003"
+        - listitem:
+          - button "Open adaptation template 004"
+        - listitem:
+          - button "Accessible making guide 005"
+        - listitem:
+          - button "Finding colour in everyday life 006"
+        - listitem:
+          - button "Making room for creativity 007"
+        - listitem:
+          - button "Small objects, personal stories 008"
+        - listitem:
+          - 'button "Access at uni: a guide 009"'
+        - listitem:
+          - button "Looking for a way to hold my drawing tools 010"
+        - listitem:
+          - button "Our morning dressing change now takes 40 minutes less 011"
+      - paragraph: Adjustable drawing-tool holder, 1 of 11
+      - button "← Previous" [disabled]
+      - button "Open Adjustable drawing-tool holder": Open
+      - button "Next →"
+      - button "Show as list"
+  - heading "Community updates" [level=2]
+  - img "Maya's drawing-tool holder, tested at home"
+  - 'link "Explore the latest community projects A new idea from our community Living with EB: try what others have made for daily life. Co-designers: shape an idea from its first sketch. Makers: work directly with the people who need it."':
+    - /url: "#/co-create?board=ideas"
+    - text: Explore the latest community projects
+    - heading "A new idea from our community" [level=3]
+    - list:
+      - listitem: "Living with EB: try what others have made for daily life."
+      - listitem: "Co-designers: shape an idea from its first sketch."
+      - listitem: "Makers: work directly with the people who need it."
+  - link "Find resources in your area Local making and support opportunities Makers, materials and support near you, added by the community.":
+    - /url: "#/resources"
+    - text: Find resources in your area
+    - heading "Local making and support opportunities" [level=3]
+    - paragraph: Makers, materials and support near you, added by the community.
+  - paragraph: All people, projects and listings on this site are prototype examples.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

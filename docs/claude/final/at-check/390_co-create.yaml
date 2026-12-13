@@ -1,0 +1,115 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - heading "Choose your module first" [level=1]
+  - group "Board":
+    - button "Needs Board" [pressed]
+    - button "Ideas Board"
+  - paragraph: Needs Board is where people with EB and carers post issues they would like help with. Only needs the author chose to share appear here.
+  - text: Search
+  - textbox "Search":
+    - /placeholder: Search projects by activity, skills or location.
+  - button "All needs" [pressed]
+  - button "Art & hobbies"
+  - button "Daily living"
+  - button "Education"
+  - button "Care organisation"
+  - button "Seeking collaborators"
+  - heading "Needs shared with the making community" [level=2]
+  - text: Prototype data
+  - article:
+    - img "A pencil with a soft padded grip resting on a sketchbook."
+    - text: Art & hobbies · In a project
+    - heading "Drawing tools that are easier to hold" [level=3]
+    - paragraph: Help explore ways to keep drawing, with goals defined by the participant.
+    - paragraph: Shared by Maya
+    - button "18 people support this need. I have this need too"
+    - button "View need"
+    - link "Open workspace":
+      - /url: "#/co-create/projects/pr-1"
+  - article:
+    - img "Two people passing a box of everyday supplies between them. One has a bandaged hand."
+    - text: Care organisation · Seeking collaborators
+    - heading "Organising daily care supplies" [level=3]
+    - paragraph: Looking for a simpler way to find and organise everyday materials.
+    - paragraph: Shared by Sam
+    - button "9 people support this need. I have this need too"
+    - button "View need"
+  - article:
+    - img "Several hands, one bandaged, drawing a tool concept together on a sheet of paper."
+    - text: Education · Open for ideas
+    - heading "A desk that works around me" [level=3]
+    - paragraph: Small adjustments to make a school or home workspace more comfortable.
+    - paragraph: Shared by Jo
+    - button "12 people support this need. I have this need too"
+    - button "View need"
+  - article:
+    - img "Three people at a table with design sketches, on a video call with a healthcare professional."
+    - text: Daily living · Paused · professional input
+    - heading "Softer seams for a child's school uniform" [level=3]
+    - paragraph: Clothing touches skin directly, so this needs professional input before any making.
+    - note: "Skin contact: DIY making paused until professional input."
+    - paragraph: Shared by Lin's mum
+    - button "15 people support this need. I have this need too"
+    - button "View need"
+  - text: From experience to possibility
+  - heading "Make together, one step at a time." [level=2]
+  - paragraph: You can join a conversation at any stage. Decisions stay with the person whose need started it.
+  - link "Propose a design idea":
+    - /url: "#/community/new?type=idea"
+  - text: "01"
+  - heading "Start with lived experience" [level=3]
+  - paragraph: Share a goal or respond to an open need.
+  - text: "02"
+  - heading "Explore a solution together" [level=3]
+  - paragraph: Discuss, try concepts and ask for feedback.
+  - text: "03"
+  - heading "Document and share" [level=3]
+  - paragraph: Record changes, reviews and making guidance.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

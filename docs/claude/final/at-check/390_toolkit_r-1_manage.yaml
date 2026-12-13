@@ -1,0 +1,298 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - paragraph:
+    - link "Toolkit":
+      - /url: "#/toolkit"
+    - text: /
+    - link "Contribute & manage":
+      - /url: "#/toolkit/manage"
+    - text: / Adjustable drawing-tool holder
+  - 'heading "Toolkit : editing Adjustable drawing-tool holder" [level=1]'
+  - navigation "Toolkit mode":
+    - link "Find & use resources":
+      - /url: "#/toolkit"
+    - link "Contribute & manage":
+      - /url: "#/toolkit/manage"
+  - link "All records in progress":
+    - /url: "#/toolkit/manage"
+  - heading "Adjustable drawing-tool holder" [level=2]
+  - navigation "Record sections":
+    - heading "Record sections" [level=2]
+    - paragraph: Toolkit 001 · Draft v0.2 · Editing
+    - list:
+      - listitem:
+        - link "01 Needs & suitability":
+          - /url: "#sec-1"
+      - listitem:
+        - link "02 Design files":
+          - /url: "#sec-2"
+      - listitem:
+        - link "03 Materials & cost":
+          - /url: "#sec-3"
+      - listitem:
+        - link "04 Making steps":
+          - /url: "#sec-4"
+      - listitem:
+        - link "05 Risks & review":
+          - /url: "#sec-5"
+      - listitem:
+        - link "06 Versions & feedback":
+          - /url: "#sec-6"
+    - paragraph:
+      - link "Save, preview and submit":
+        - /url: "#draft-actions"
+    - separator
+    - heading "One shared record" [level=2]
+    - paragraph: You are editing the files and guidance people find in the library.
+    - paragraph: The public record stays at v0.1 while this revision is a draft.
+    - link "Preview user view":
+      - /url: "#/toolkit/r-1?preview=draft"
+  - heading "01Needs & suitability" [level=2]
+  - status: All required fields filled
+  - text: Short description (required)
+  - textbox "Short description (required)": A lighter adjustable holder with a removable soft wrap, so you can keep choosing your own drawing tools.
+  - text: One or two sentences. Shown under the title in the library and on the record. Patient-defined goal (required)
+  - textbox "Patient-defined goal (required)": Continue drawing and choose how I use my tools.
+  - text: What the participant agreed to share (required)
+  - textbox "What the participant agreed to share (required)": Maya agreed to share the goal and test notes. Photos of hands are not shared.
+  - text: Suitable activities and individual needs (required)
+  - textbox "Suitable activities and individual needs (required)": People who want a wider, softer grip on pens and brushes Pens 7–12 mm in diameter Short to medium drawing sessions
+  - text: One per line. Describe preferences, fit and support needs to consider. Not suitable for (required)
+  - textbox "Not suitable for (required)": Use over broken or healing skin Anyone advised to avoid foam or silicone contact Heavy pressure tools like carving knives
+  - text: One per line. Limits, and situations where a professional should be asked first. What can be personalised
+  - textbox "What can be personalised": Tool-free pen swapping. Light weight. Grip angle chosen by the user.
+  - text: Optional. Shown on the Adapt tab of the public page.
+  - paragraph: Record the participant's own goal. Share only information they have agreed to make public.
+  - heading "02Design files" [level=2]
+  - button "Upload files"
+  - button "Upload design source files Drop files here or choose files. CAD, STL and supporting documents."
+  - status: 4 files in this draft. The tag shows the version each file was added in.
+  - list:
+    - listitem:
+      - text: holder-sleeve.stl STL · Alex, from Concept v2 v0.1
+      - button "Remove holder-sleeve.stl"
+    - listitem:
+      - text: holder-sleeve.step CAD · Alex v0.1
+      - button "Remove holder-sleeve.step"
+    - listitem:
+      - text: sizing-guide.pdf PDF · Project team v0.1
+      - button "Remove sizing-guide.pdf"
+    - listitem:
+      - text: holder-sleeve-light.stl STL · Alex, after Maya's feedback v0.2 · new
+      - button "Remove holder-sleeve-light.stl"
+  - heading "03Materials & estimated cost" [level=2]
+  - table:
+    - rowgroup:
+      - row "Material / part Quantity Unit cost Line total Supplier / notes Actions":
+        - columnheader "Material / part"
+        - columnheader "Quantity"
+        - columnheader "Unit cost"
+        - columnheader "Line total"
+        - columnheader "Supplier / notes"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "PLA filament (sleeve) 15 g £0.30 £4.50 Any local print shop Remove PLA filament (sleeve)":
+        - cell "PLA filament (sleeve)"
+        - cell "15 g"
+        - cell "£0.30"
+        - cell "£4.50"
+        - cell "Any local print shop"
+        - cell "Remove PLA filament (sleeve)":
+          - button "Remove PLA filament (sleeve)"
+      - row "Soft wrap (material under review) 1 strip £1.20 £1.20 Craft supplier Remove Soft wrap (material under review)":
+        - cell "Soft wrap (material under review)"
+        - cell "1 strip"
+        - cell "£1.20"
+        - cell "£1.20"
+        - cell "Craft supplier"
+        - cell "Remove Soft wrap (material under review)":
+          - button "Remove Soft wrap (material under review)"
+      - row "Elastic band 2 £0.10 £0.20 Any Remove Elastic band":
+        - cell "Elastic band"
+        - cell "2"
+        - cell "£0.10"
+        - cell "£0.20"
+        - cell "Any"
+        - cell "Remove Elastic band":
+          - button "Remove Elastic band"
+      - 'row "Line total of the new row: –"':
+        - cell:
+          - textbox "Material or part (required)":
+            - /placeholder: Add material or part
+        - cell:
+          - textbox "Quantity":
+            - /placeholder: Enter qty
+        - cell:
+          - textbox "Unit cost in pounds":
+            - /placeholder: Enter cost
+        - 'cell "Line total of the new row: –"'
+        - cell:
+          - textbox "Supplier or note":
+            - /placeholder: Add source or note
+        - cell
+  - paragraph: Scroll the table sideways to see every column.
+  - button "Add material"
+  - status: "Estimated total: £5.90 for 3 materials"
+  - paragraph: Line total = unit cost × the number at the start of the quantity. Press Enter in the last row to add it.
+  - heading "04Accessible making instructions" [level=2]
+  - button "Add step"
+  - status: 3 steps in this draft. The arrows change the order.
+  - list:
+    - listitem:
+      - text: "01"
+      - textbox "Step 1 title":
+        - /placeholder: Name this step
+        - text: Measure your pen
+      - textbox "Step 1 instructions":
+        - /placeholder: Say what to do, in plain language.
+        - text: Use the sizing guide to find the sleeve size that fits your pen.
+      - img "Step image (prototype image placeholder)": Image · prototype
+      - text: Image text
+      - textbox "Image text":
+        - /placeholder: Describe this step
+        - text: A pen lying on the printed sizing guide
+      - button "Move step 1 up" [disabled]
+      - button "Move step 1 down"
+      - button "Remove step 1"
+    - listitem:
+      - text: "02"
+      - textbox "Step 2 title":
+        - /placeholder: Name this step
+        - text: Print the sleeve
+      - textbox "Step 2 instructions":
+        - /placeholder: Say what to do, in plain language.
+        - text: Print with 20% infill. A local maker can print it for you.
+      - img "Step image (prototype image placeholder)": Image · prototype
+      - text: Image text
+      - textbox "Image text":
+        - /placeholder: Describe this step
+        - text: The printed sleeve on a print bed
+      - button "Move step 2 up"
+      - button "Move step 2 down"
+      - button "Remove step 2"
+    - listitem:
+      - text: "03"
+      - textbox "Step 3 title":
+        - /placeholder: Name this step
+        - text: Fit the pen
+      - textbox "Step 3 instructions":
+        - /placeholder: Say what to do, in plain language.
+        - text: Slide the pen in and secure with the elastic bands. No tools needed.
+      - img "Step image (prototype image placeholder)": Image · prototype
+      - text: Image text
+      - textbox "Image text":
+        - /placeholder: Describe this step
+        - text: A pen held inside the sleeve
+      - button "Move step 3 up"
+      - button "Move step 3 down" [disabled]
+      - button "Remove step 3"
+  - heading "05Risks & review record" [level=2]
+  - text: Review required
+  - paragraph: Risks, limits and points to assess
+  - status: "2 points: 0 open · 1 addressed · 1 for a professional"
+  - text: For a professional Soft wrap material touches skin
+  - combobox "Status of Soft wrap material touches skin":
+    - option "Open"
+    - option "Addressed"
+    - option "Needs professional" [selected]
+  - text: Addressed Rough print edges could rub
+  - combobox "Status of Rough print edges could rub":
+    - option "Open"
+    - option "Addressed" [selected]
+    - option "Needs professional"
+  - textbox "New risk":
+    - /placeholder: Describe fit, use limits and unresolved concerns.
+  - button "Add"
+  - paragraph: Review record
+  - list:
+    - listitem:
+      - text: Working draft v0.2 Now
+      - paragraph: Being edited. Users cannot see it.
+    - listitem:
+      - text: Submitted for review
+      - paragraph: A reviewer looks at the risks and limits (simulated).
+    - listitem:
+      - text: Approved by the reviewer
+      - paragraph: A simulated review, not a clinical assessment.
+    - listitem:
+      - text: Published as the public record
+      - paragraph: Needs the approval and the consent box. Until then users see v0.1.
+  - text: Community-tested concept. Skin-contact materials have not been professionally reviewed.
+  - button "Request professional review"
+  - paragraph: Concept only. Not clinically validated. Keep the review status visible with the resource.
+  - heading "06Versions, changes & feedback" [level=2]
+  - text: Public record v0.1 Concept · Review required Working draft v0.2 Private until reviewed and published
+  - link "View project feedback":
+    - /url: "#/co-create/projects/pr-1"
+  - text: What changed and why? (required)
+  - textbox "What changed and why? (required)":
+    - /placeholder: Describe the revision and link the feedback.
+    - text: Lighter sleeve (Maya asked for less weight). Wrap is now removable.
+  - text: Shown in the version history once v0.2 is published. Draft changes do not replace the public record until reviewed and shared.
+  - paragraph:
+    - text: Working draft v0.2 compared with public record v0.1
+    - status: 2 differences
+  - list:
+    - listitem: Summary reworded
+    - listitem: "Design files: 1 added (holder-sleeve-light.stl)"
+  - paragraph: User feedback on the public record
+  - status: "1 entry: 0 new · 1 recorded · 0 in this revision"
+  - text: “Worked for my pencils. The elastic slipped on thinner ones.” Tomás · A week ago · Feedback Recorded
+  - button "Request revision for the entry from Tomás"
+  - checkbox "Confirm that participant information, images and files can be shared under the chosen licence. Review the user-facing preview before submitting this revision. Publishing needs this and an approved review. The same box is in the publish dialog."
+  - text: Confirm that participant information, images and files can be shared under the chosen licence. Review the user-facing preview before submitting this revision. Publishing needs this and an approved review. The same box is in the publish dialog.
+  - region "Draft actions":
+    - text: Working draft v0.2 Editing
+    - status: Changes are kept as you type. Users see public record v0.1.
+    - button "Save draft"
+    - link "Preview user view":
+      - /url: "#/toolkit/r-1?preview=draft"
+    - button "Submit for review"
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

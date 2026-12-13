@@ -1,0 +1,116 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - heading "Contribute & manage" [level=1]
+  - navigation "Toolkit mode":
+    - link "Find & use resources":
+      - /url: "#/toolkit"
+    - link "Contribute & manage":
+      - /url: "#/toolkit/manage"
+  - paragraph: Document, maintain and share the resources people use to adapt and make locally.
+  - region "What would you like to do?":
+    - heading "What would you like to do?" [level=2]
+    - text: Tried a design?
+    - heading "Say what worked" [level=3]
+    - paragraph: "Public feedback on an existing record. Who sees it: anyone who opens the record."
+    - link "Give feedback on Toolkit 001":
+      - /url: "#/toolkit/r-1?tab=history"
+    - text: Need it changed for you?
+    - heading "Ask privately" [level=3]
+    - paragraph: "A private request to a record’s design team. Who sees it: only its authors. Nothing is published."
+    - link "Ask the 001 design team":
+      - /url: "#/toolkit/r-1?tab=adapt"
+    - text: Something new?
+    - heading "New designs start in Co-create" [level=3]
+    - paragraph: A project starts from someone’s shared goal. The goal owner approves a concept before anyone documents it here with “Document to Toolkit”.
+    - link "Go to Co-create":
+      - /url: "#/co-create"
+    - paragraph: Improving a design you co-author? Edit its working draft below. The public version stays as it is until the draft is reviewed and every author agrees to publish.
+  - region "Your records":
+    - heading "Your records" [level=2]
+    - text: Prototype data
+    - article:
+      - text: Solution / adaptation package
+      - heading "Adjustable drawing-tool holder" [level=3]
+      - paragraph: Toolkit 001 · Public v0.1 · Review required · Maya, Alex (Maker)
+      - paragraph: Draft v0.2 · Editing
+      - link "Continue editing Adjustable drawing-tool holder":
+        - /url: "#/toolkit/r-1/manage"
+    - article:
+      - text: Making guide / accessible formats
+      - heading "Accessible making guide" [level=3]
+      - paragraph: Toolkit 005 · Public v0.1 · Review required · Alex (Maker), Maya
+      - paragraph: No working draft
+      - link "Manage Accessible making guide":
+        - /url: "#/toolkit/r-5/manage"
+  - region "Other records you can help maintain":
+    - heading "Other records you can help maintain" [level=2]
+    - article:
+      - text: Making guide / accessible formats
+      - heading "Care supplies organiser" [level=3]
+      - paragraph: Toolkit 002 · Public v1.0 · Reviewed · Sam
+      - paragraph: No working draft
+      - link "Manage Care supplies organiser":
+        - /url: "#/toolkit/r-2/manage"
+    - article:
+      - text: Open files / design source
+      - heading "Accessible desk organisation" [level=3]
+      - paragraph: Toolkit 003 · Public v0.3 · Concept · Sam, Alex (Maker)
+      - paragraph: No working draft
+      - link "Manage Accessible desk organisation":
+        - /url: "#/toolkit/r-3/manage"
+    - article:
+      - text: Tool / editable template
+      - heading "Open adaptation template" [level=3]
+      - paragraph: Toolkit 004 · Public v1.0 · Reviewed · Alex (Maker)
+      - paragraph: No working draft
+      - link "Manage Open adaptation template":
+        - /url: "#/toolkit/r-4/manage"
+  - text: A working draft never replaces the public record until it is reviewed and the authors confirm publication.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

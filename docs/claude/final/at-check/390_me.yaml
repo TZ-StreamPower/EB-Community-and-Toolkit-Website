@@ -1,0 +1,74 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - heading "My space" [level=1]
+  - paragraph: Maya · Manchester, UK. What you saved, liked and are making with others, in one place.
+  - tablist "My space":
+    - tab "Saved 0" [selected]
+    - tab "Liked & supported 0"
+    - tab "Co-design projects 1"
+    - tab "My posts 2"
+  - tabpanel "Saved 0":
+    - heading "Toolkit resources (0)" [level=2]
+    - text: Nothing saved yet. Use Save on a resource in the
+    - link "Toolkit":
+      - /url: "#/toolkit"
+    - text: .
+    - heading "Local support (0)" [level=2]
+    - text: Nothing saved yet. Save makers, organisations or services in
+    - link "Resources":
+      - /url: "#/resources"
+    - text: .
+    - heading "Community posts (0)" [level=2]
+    - text: Nothing saved yet. Use Save on a post in
+    - link "Community":
+      - /url: "#/community"
+    - text: .
+  - text: Demo account. Saved items are kept in this browser.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

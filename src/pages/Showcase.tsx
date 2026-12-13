@@ -62,6 +62,44 @@ export default function Showcase() {
         </div>
       </section>
 
+      {/* Reciprocity and sustainability: what each party gives, what comes back, and how the next workshop is planned from it. */}
+      <section id="next-workshop" className="section" aria-labelledby="next-workshop-title">
+        <div className="section-head"><h2 id="next-workshop-title">What comes back, and the next workshop</h2><ProtoTag /></div>
+        <p className="muted" style={{ maxWidth: '62ch' }}>Support here is a two-way exchange. Each workshop is planned from what came back from the last one, so the community can keep going without depending on a single sponsor.</p>
+        <div className="grid-3">
+          <div className="card flat">
+            <h3 style={{ fontSize: 'var(--fs-md)', marginTop: 0 }}>Members and carers</h3>
+            <p className="small"><b>Give:</b> a need, a design criterion, a test of an idea, or a drawing.</p>
+            <p className="small" style={{ margin: 0 }}><b>Get back:</b> see where each suggestion went and which version it changed. Members decide what is shared.</p>
+          </div>
+          <div className="card flat">
+            <h3 style={{ fontSize: 'var(--fs-md)', marginTop: 0 }}>Makers</h3>
+            <p className="small"><b>Give:</b> making time, a local substitute material, an adapted file.</p>
+            <p className="small" style={{ margin: 0 }}><b>Get back:</b> feedback on how the piece held up in use, and credit on the Toolkit record.</p>
+          </div>
+          <div className="card flat">
+            <h3 style={{ fontSize: 'var(--fs-md)', marginTop: 0 }}>Local partners</h3>
+            <p className="small"><b>Give:</b> workshop space, materials or expertise.</p>
+            <p className="small" style={{ margin: 0 }}><b>Get back:</b> a short record of what each session produced and where another session would help most.</p>
+          </div>
+        </div>
+        <div className="card flat" style={{ marginTop: 'var(--s5)', background: 'var(--grad-shore)' }}>
+          <span className="kicker">Next workshop · proposed</span>
+          <h3 style={{ marginTop: 6 }}>Will it fit, and can I follow it?</h3>
+          <p className="small">Built on what came back on Toolkit 001: a grip that slips after a few minutes, and a substitute material suggested by a local maker.</p>
+          <ul className="small">
+            <li>Invited: a person living with EB, a carer if they choose, a maker and a local partner.</li>
+            <li>Bring your own pens. We test the 7–12 mm range and follow one guide step without the picture.</li>
+            <li>Findings go into a draft first. Nothing is published without review and the members' consent.</li>
+          </ul>
+          <p className="xs muted">Date, place and access needs are agreed with the participants first.</p>
+          <div className="row">
+            <button className="btn btn-primary" onClick={() => toast('Thanks. Your interest in the next workshop is noted (simulated).')}>I'd like to take part (demo)</button>
+            <Link className="btn btn-secondary" to="/toolkit/r-1">See Toolkit 001</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="grid-2" style={{ gap: 'var(--s6)' }}>
         <div className="panel">
           <h2 style={{ fontSize: 'var(--fs-xl)' }}>Every contribution counts.</h2>
@@ -83,6 +121,7 @@ export default function Showcase() {
       <Dialog open={partner} onClose={() => setPartner(false)} title="Become a partner">
         <div className="stack">
           <p>Partners can offer materials, expertise, making time or project funding. Each offer is matched to a project by need and feasibility.</p>
+          <p>In return, partners get a short record of what each session produced and where another workshop would help. <Link to="/showcase#next-workshop" onClick={() => setPartner(false)}>See the next workshop</Link>.</p>
           <Notice kind="proto">Concept only. There are no real partners, payments or transactions in this prototype.</Notice>
           <div className="row end"><button className="btn btn-primary" onClick={() => { setPartner(false); toast('Thanks. Partner interest recorded (simulated).'); }}>Register interest (demo)</button></div>
         </div>

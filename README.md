@@ -37,7 +37,7 @@ Demo data is stored in your browser. Use **Reset demo** in the top strip to star
 | 03 | Create a post | `#/community/new` |
 | 04 | Co-create: Needs Board / Ideas Board | `#/co-create`, `#/co-create?board=ideas` |
 | 05 | Project workspace | `#/co-create/projects/pr-1` |
-| 06A | Toolkit: Solutions Library (Find & use) | `#/toolkit` |
+| 06A | Toolkit (Find & use) | `#/toolkit` |
 | 06B | Toolkit: Contribute & manage (all records in progress, then one record's editor) | `#/toolkit/manage`, `#/toolkit/r-1/manage` |
 | 07 | Toolkit detail (public record, `?preview=draft` for the draft) | `#/toolkit/r-1` |
 | 08 | Resource Hub | `#/resources` |

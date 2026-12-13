@@ -1,0 +1,149 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: "#/"
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+      - listitem:
+        - link "Resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+  - group "Information density":
+    - button "Simple View"
+  - button "Accessibility settings"
+  - 'button "Your account: Maya"'
+- main:
+  - paragraph:
+    - link "Co-create":
+      - /url: "#/co-create"
+    - text: / Project workspace
+  - heading "Accessible drawing tools" [level=1]
+  - paragraph: A shared workspace for goals, concepts and feedback.
+  - list "Project progress":
+    - listitem "Goal starts when the goal, written by the person it is for.": Goal , done
+    - listitem "Design starts when the maker adds a concept.": Design , current stage
+    - listitem "Review starts when the goal owner approves a concept, or a professional review is requested.": Review , not started
+    - listitem "Share starts when the project is documented to the Toolkit.": Share , not started
+  - status: "Next: Request a revision, or Maya approves v0.2 for review."
+  - text: Patient-defined goal
+  - paragraph: “I want to continue drawing with less difficulty and choose how I use my tools.”
+  - paragraph: Shared by Maya. Only Maya can change this goal.
+  - heading "Concept A — v2" [level=2]
+  - text: Version 0.2
+  - paragraph: "Adjustable holder: a sleeve with a soft outer wrap and a wider grip."
+  - img "Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept."
+  - paragraph: "What changed: Maya said v1 pressed on her knuckle. Added a soft wrap and made the diameter adjustable."
+  - strong: "Maya's feedback is recorded: 2 revision notes on v0.2"
+  - text: "Next step: request a revision that responds to the notes, or approve this version for review. Concept only. Not clinically validated."
+  - status: Feedback received · 2 revision notes
+  - button "Request revision"
+  - button "Approve for review"
+  - heading "Discussion & feedback" [level=2]
+  - text: 4 updates Maya · Patient On v0.1 Asked for a revision
+  - paragraph: v1 pressed on my knuckle after five minutes. I want to swap pens without tools.
+  - paragraph: 12 Nov
+  - text: Maya · Patient On v0.2
+  - paragraph: v2 is much better. The wrap feels nice. Can it be lighter?
+  - paragraph: 24 Nov
+  - text: Alex · Maker
+  - paragraph: What would make this easier for you to use? We can explore the angle and how the tool is supported.
+  - paragraph: Today
+  - text: Maya · Patient On v0.2
+  - paragraph: I would like to choose the position myself. Could we compare two different ways to hold the tool?
+  - paragraph: Today
+  - text: Your feedback
+  - textbox "Your feedback":
+    - /placeholder: Describe what works, what feels difficult, or what you would change.
+  - button "Voice input"
+  - button "Attach image"
+  - button "Send"
+  - complementary:
+    - heading "Project members" [level=2]
+    - list:
+      - listitem: Maya Patient · Defines goals and decisions
+      - listitem: Alex Maker · Develops concepts together
+      - listitem: OT adviser Proposed specialist · Review pending
+    - heading "Professional review" [level=2]
+    - text: Review pending
+    - img "Three people at a table with design sketches, on a video call with a healthcare professional."
+    - paragraph: The soft wrap touches skin. Material choice needs review before the design is shared as a making guide.
+    - paragraph: Individual assessment and appropriate professional review are required before any use.
+    - button "Request professional review"
+    - link "Find professional support →":
+      - /url: "#/resources?type=professional"
+    - heading "Version activity" [level=2]
+    - text: 2 revision notes
+    - list:
+      - listitem:
+        - img "A pen held in a padded grip aid on a desk, next to a sketchbook."
+        - text: v0.2 · Current concept
+        - paragraph: Maya said v1 pressed on her knuckle. Added a soft wrap and made the diameter adjustable.
+      - listitem:
+        - img "A pencil with a soft padded grip resting on a sketchbook."
+        - text: v0.1 · Concept A · v1
+        - paragraph: First sketch from Maya's post.
+      - listitem:
+        - text: Next · Revise together
+        - paragraph: 2 revision notes recorded for v0.3. Review the next version with the participant.
+    - heading "Share as a Toolkit" [level=2]
+    - paragraph: Document this project as a Toolkit record. It starts as a private working draft.
+    - paragraph:
+      - link "View current public record (v0.1)":
+        - /url: "#/toolkit/r-1"
+    - button "Open Toolkit draft"
+    - text: Prototype workspace
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD
