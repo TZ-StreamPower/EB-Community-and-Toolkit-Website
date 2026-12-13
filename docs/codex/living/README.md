@@ -1,4 +1,7 @@
 # EB · Living Design Documentation
+
+**13 Dec · [D14 最新答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　演示选 preview-a11y A（90d02df）。以下为 12 日历史记录，旧版测量和讲稿请勿混用。
+
 **2026-12-12 · D01–D12 · [D12 无障碍执行规范](wcag/README.md) · [Claude 最新交接](Claude-brief-review.md)**　[英文讲稿与切页提示](Tony-04-06.md) · [任务、服务与资产](Delivery.md) · [回归脚本](audit.cjs)
 
 今晚可演示版本选 PR #29 的 b31a830。main 0766151 已合入 #29 和 #30，与 b31a830 的文件树一致。线上部署另查。已在临时工作区组合两个版本，构建通过，两个宽度的任务均完成，自动无障碍扫描有未解决项。准备 PPT 时保留三张备用图。未完成真实试用、制造验证或真实联系。
