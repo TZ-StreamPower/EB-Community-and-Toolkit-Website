@@ -106,3 +106,8 @@
 @media (prefers-reduced-motion: reduce) {
   .m-char-in, .m-fan-back, .m-spine, .m-spine-clip, .m-spine-inner { will-change: auto; }
 }
+
+/* ---------- Heading reveal on the site (site.tsx maskReveal) ---------- */
+.m-revealing { color: transparent !important; }
+.m-revealing > :not(.m-reveal-layer) { visibility: hidden; }
+.m-reveal-layer { position: absolute; inset: 0; pointer-events: none; }

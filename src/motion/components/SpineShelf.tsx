@@ -23,6 +23,8 @@ export interface ShelfItem {
   kind: string;
   src: string;
   alt: string;
+  /** shown in the caption instead of the position number, e.g. "Toolkit 001" */
+  num?: string;
 }
 
 interface Props {
@@ -35,11 +37,17 @@ interface Props {
   anchor?: number;
   /** start as the plain list (used in Simple View); the person can still switch */
   startAsList?: boolean;
+  /** called when a card has settled as the open one */
+  onActiveChange?: (index: number) => void;
+  /** gives each card's button an id: idPrefix + item id (so focus can be returned to it) */
+  idPrefix?: string;
 }
 
 const pad = (n: number) => String(n).padStart(3, '0');
 
-export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor = 0.5, startAsList = false }: Props) {
+export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor = 0.5, startAsList = false, onActiveChange, idPrefix }: Props) {
+  const activeCb = useRef(onActiveChange);
+  activeCb.current = onActiveChange;
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const caption = useRef<HTMLParagraphElement>(null);
@@ -159,13 +167,14 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
       if (idx !== shown && captionTitle.current && captionNum.current) {
         shown = idx;
         captionTitle.current.textContent = items[idx].title;
-        captionNum.current.textContent = pad(idx + 1);
+        captionNum.current.textContent = items[idx].num ?? pad(idx + 1);
       }
       const resting = s.settled() && !d.on;
       if (resting && settledAt !== idx) {
         settledAt = idx;
         setActive(idx);
         setAnnounce(`${items[idx].title}, ${idx + 1} of ${n}`);
+        activeCb.current?.(idx);
       }
     });
     return stop;
@@ -251,11 +260,11 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
         <ul className="m-shelf-list">
           {items.map((it, i) => (
             <li key={it.id}>
-              <button type="button" onClick={() => onOpen?.(it, i)}>
+              <button type="button" id={idPrefix ? idPrefix + it.id : undefined} onClick={() => onOpen?.(it, i)}>
                 <img src={it.src} alt={it.alt} />
                 <span className="m-shelf-list-title">{it.title}</span>
                 <span className="m-shelf-list-meta">
-                  {it.kind} · {pad(i + 1)}
+                  {it.kind} · {it.num ?? pad(i + 1)}
                 </span>
               </button>
             </li>
@@ -288,6 +297,7 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
               <button
                 type="button"
                 className="m-spine-clip"
+                id={idPrefix ? idPrefix + it.id : undefined}
                 tabIndex={i === active ? 0 : -1}
                 aria-current={i === active ? 'true' : undefined}
                 aria-label={`${it.title}, ${it.kind}, ${i + 1} of ${n}${i === active ? '. Press Enter to open' : ''}`}
@@ -298,7 +308,7 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
                   <img className="m-spine-colour" src={it.src} alt="" draggable={false} />
                   <span className="m-spine-shade" />
                   <span className="m-spine-label">{it.title}</span>
-                  <span className="m-spine-num">{pad(i + 1)}</span>
+                  <span className="m-spine-num">{it.num ?? pad(i + 1)}</span>
                 </span>
               </button>
             </div>
@@ -310,7 +320,7 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
           {items[initial]?.title}
         </span>
         <span className="m-shelf-caption-num">
-          → <span ref={captionNum}>{pad(initial + 1)}</span>
+          → <span ref={captionNum}>{items[initial]?.num ?? pad(initial + 1)}</span>
         </span>
       </p>
       <p className="m-sr" aria-live="polite">
