@@ -1,0 +1,105 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - paragraph:
+    - link "Community":
+      - /url: "#/community"
+    - text: / Create a post
+  - heading "Create a post" [level=1]
+  - paragraph: Share in your own words. You choose who sees it, and whether makers can.
+  - group "Post type":
+    - text: Post type
+    - heading "1. What would you like to share?" [level=2]
+    - radio "Share experience Something that works for you, or a moment from your life." [checked]
+    - text: Share experience Something that works for you, or a moment from your life.
+    - radio "Ask community A question for people with similar experience."
+    - text: Ask community A question for people with similar experience.
+    - radio "Adaptation need A daily-life problem you would like help solving."
+    - text: Adaptation need A daily-life problem you would like help solving.
+    - radio "Design idea A design concept you want to develop with others."
+    - text: Design idea A design concept you want to develop with others.
+  - heading "2. Give your post a title" [level=2]
+  - textbox "Give your post a title"
+  - text: Category
+  - combobox "Category":
+    - option "Daily living" [selected]
+    - option "Care experiences"
+    - option "Carers"
+    - option "School & work"
+    - option "Art & hobbies"
+  - heading "3. Tell us more" [level=2]
+  - paragraph: What would you like to do? What is difficult now? What have you tried?
+  - textbox "Tell us more":
+    - /placeholder: My goals and preferences…
+  - button "Add image"
+  - button "Voice input"
+  - button "Attach file"
+  - region "4. Privacy settings":
+    - heading "4. Privacy settings" [level=2]
+    - paragraph: You choose who sees your post, and whether makers can.
+    - group "Who can see your post?":
+      - text: Who can see your post?
+      - radio "Only friends"
+      - text: Only friends
+      - radio "Everyone from the community" [checked]
+      - text: Everyone from the community
+    - group "What name will be displayed?":
+      - text: What name will be displayed?
+      - radio "Use a pseudonym" [checked]
+      - text: Use a pseudonym
+      - radio "Use your real name"
+      - text: Use your real name
+    - separator
+    - paragraph: Permit maker collaboration?
+    - checkbox "Share this need with approved makers Off by default. Only the information you choose will be shared. You decide whether to collaborate." [disabled]
+    - text: Share this need with approved makers Off by default. Only the information you choose will be shared. You decide whether to collaborate.
+    - paragraph: Available for adaptation needs and design ideas.
+  - button "Save draft"
+  - button "Publish"
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

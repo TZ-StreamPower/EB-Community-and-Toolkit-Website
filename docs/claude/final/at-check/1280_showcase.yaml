@@ -1,0 +1,127 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: "#/"
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+      - listitem:
+        - link "Resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+  - group "Information density":
+    - button "Simple View"
+  - button "Accessibility settings"
+  - 'button "Your account: Maya"'
+- main:
+  - heading "Made by our community" [level=1]
+  - paragraph: Artwork, handmade pieces and projects, shared by the people who made them.
+  - button "All creations" [pressed]
+  - button "Artwork"
+  - button "Handmade"
+  - button "Community project"
+  - list:
+    - listitem:
+      - text: Finding colour in everyday life Artwork · Example
+      - 'button "Meet the creator: Finding colour in everyday life"':
+        - img "Finding colour in everyday life"
+      - paragraph: Maya shares a collection of drawings and the stories behind them. — Maya
+    - listitem:
+      - text: Making room for creativity Community project · Example
+      - 'button "View project: Making room for creativity"':
+        - img "Making room for creativity"
+      - paragraph: A collaborative project exploring accessible creative activities. — Alex
+    - listitem:
+      - text: Small objects, personal stories Handmade · Example
+      - 'button "Meet the creator: Small objects, personal stories"':
+        - img "Small objects, personal stories"
+      - paragraph: A handmade collection inspired by things that bring joy. — Lin's mum
+    - listitem:
+      - text: "Access at uni: a guide Writing · Example"
+      - 'button "Meet the creator: Access at uni: a guide"':
+        - 'img "Access at uni: a guide"'
+      - paragraph: What I wish I knew before my first term. — Jo
+  - heading "Help the next idea take shape." [level=2]
+  - paragraph: Support can be materials, expertise, time or project funding. Each project explains what it needs and how contributions will be used.
+  - button "Become a partner"
+  - link "Explore project & support":
+    - /url: "#/co-create"
+  - text: Proposed community project
+  - heading "Accessible creative activities" [level=3]
+  - paragraph: Help a patient-led group explore tools and shared activities that make creative participation easier.
+  - text: Materials Expertise Funding
+  - paragraph: Project plan, proposed use of funds and progress updates are shared with participant consent.
+  - text: Concept only · No active transactions
+  - heading "Every contribution counts." [level=2]
+  - paragraph: Sharing an experience, testing an idea, making something or welcoming a new member all help this community grow.
+  - text: Experience shared Co-created Community support
+  - heading "Fair and transparent support" [level=2]
+  - paragraph: Project support considers need, feasibility, fairness and user feedback. Popularity alone does not decide which projects receive support.
+  - paragraph: Basic community support is available regardless of what someone creates or contributes.
+  - heading "Example support opportunities" [level=2]
+  - text: Prototype data materials
+  - heading "Free filament for community projects" [level=3]
+  - paragraph: "Example: materials offered to projects on the Needs Board."
+  - text: expertise
+  - 'heading "Ask an OT: monthly drop-in" [level=3]'
+  - paragraph: "Example: professional time for review questions."
+  - text: time
+  - heading "Volunteer printing hours" [level=3]
+  - paragraph: "Example: makers pledge printing time."
+  - text: funding
+  - heading "Community project grants" [level=3]
+  - paragraph: "Concept: small grants decided by need, feasibility and fairness, not popularity."
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

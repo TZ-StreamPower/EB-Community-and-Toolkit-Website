@@ -1,0 +1,205 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - paragraph:
+    - link "Toolkit":
+      - /url: "#/toolkit"
+    - text: / Solution / adaptation package
+  - group "Pictures of Adjustable drawing-tool holder":
+    - img "Side view. A pencil with a soft padded grip resting on a sketchbook."
+    - button "Previous picture"
+    - button "Next picture"
+    - paragraph: Picture 1 of 3 · Side view
+    - group "Choose a picture":
+      - button "Side view" [pressed]
+      - button "In use"
+      - button "Parts"
+    - paragraph: Use the left and right arrow keys to change the picture.
+  - heading "Adjustable drawing-tool holder" [level=1]
+  - paragraph: "Author: Alex · Maker · with 1 co-designer"
+  - paragraph: Toolkit 001 · Version 0.1 · Open-source concept · Art & hobbies
+  - text: Concept · Review required Not clinically validated
+  - paragraph: An adjustable holder that makes standard pens wider and softer to hold, so you can keep choosing your own drawing tools.
+  - heading "Suitability & limitations" [level=2]
+  - paragraph: May suit
+  - list:
+    - listitem: People who want a wider, softer grip on pens and brushes
+    - listitem: Pens 7–12 mm in diameter
+    - listitem: Short to medium drawing sessions
+  - paragraph: Not suitable for
+  - list:
+    - listitem: Use over broken or healing skin
+    - listitem: Anyone advised to avoid foam or silicone contact
+    - listitem: Heavy pressure tools like carving knives
+  - paragraph:
+    - text: Community-tested concept. Skin-contact materials have not been professionally reviewed. Not sure it suits you? Ask your own care team, or
+    - link "find professional support":
+      - /url: "#/resources?type=professional"
+    - text: .
+  - paragraph:
+    - link "Read the illustrated guide":
+      - /url: "#/toolkit/r-5"
+    - text: "· Toolkit 005 · its own review status: Review required"
+  - note:
+    - strong: "Still uncertain: material review pending"
+    - text: Soft wrap material touches skin. Not reviewed by a professional yet. Check with your own care team before anything touches your skin.
+  - region "What would you like to do?":
+    - heading "What would you like to do?" [level=2]
+    - list:
+      - listitem:
+        - button "Ask the design team for a change A private request to Maya and Alex. Nothing is posted."
+      - listitem:
+        - link "Find someone nearby Makers with 3D printing who could help, with this design attached. Browsing contacts no one.":
+          - /url: "#/resources?type=maker&q=3D+printing&for=r-1&v=v0.1"
+      - listitem:
+        - button "See how it’s made Files, steps and a materials estimate, for you or a maker."
+  - tablist "Toolkit sections":
+    - tab "Overview" [selected]
+    - tab "Adapt"
+    - tab "Making"
+    - tab "Version history"
+  - tabpanel:
+    - heading "At a glance" [level=2]
+    - term: Goal
+    - definition: “Continue drawing and choose how I use my tools.”
+    - term: Started from
+    - definition:
+      - text: Accessible drawing tools project ·
+      - link "Maya’s shared goal":
+        - /url: "#/community/p-1"
+      - text: (shared with her consent)
+    - term: Personalise
+    - definition: Tool-free pen swapping. Light weight. Grip angle chosen by the user.
+    - paragraph:
+      - text: Design files and step-by-step making are under
+      - button "Making"
+      - text: . Requests and nearby makers are under
+      - button "Adapt"
+      - text: .
+    - text: Cost
+    - heading "Materials estimate" [level=3]
+    - table:
+      - rowgroup:
+        - row "Material Quantity Subtotal":
+          - columnheader "Material"
+          - columnheader "Quantity"
+          - columnheader "Subtotal"
+      - rowgroup:
+        - row "PLA filament (sleeve) Most libraries and makerspaces print this. 15 g £4.50 £0.30 per g":
+          - cell "PLA filament (sleeve) Most libraries and makerspaces print this."
+          - cell "15 g"
+          - cell "£4.50 £0.30 per g"
+        - row "Soft wrap (material under review) Do not use until review is complete. 1 strip £1.20 £1.20 per strip":
+          - cell "Soft wrap (material under review) Do not use until review is complete."
+          - cell "1 strip"
+          - cell "£1.20 £1.20 per strip"
+        - row "Elastic band 2 £0.20 £0.10 per item":
+          - cell "Elastic band"
+          - cell "2"
+          - cell "£0.20 £0.10 per item"
+      - rowgroup:
+        - row "Estimated materials total £5.90":
+          - rowheader "Estimated materials total"
+          - cell "£5.90"
+    - paragraph:
+      - text: Materials only. Printing time, postage and a maker’s fee are not included.
+      - link "Local availability":
+        - /url: "#/resources?type=supplier"
+  - heading "Share what worked" [level=2]
+  - paragraph: Tried it? A short public note helps the next person decide. Your private request notes are never copied into a post.
+  - paragraph: "Who sees it: everyone in the community, under your display name. You choose the wording before posting."
+  - link "Share what worked":
+    - /url: "#/community/new?type=experience"
+  - heading "Version history" [level=2]
+  - text: Current version · example
+  - heading "Version 0.1 — First public record" [level=3]
+  - paragraph: Community-tested concept. Skin-contact materials have not been professionally reviewed.
+  - button "Version history and feedback (1)"
+  - link "Read the project discussion":
+    - /url: "#/co-create/projects/pr-1"
+  - region "How Maya kept drawing":
+    - text: Demo story · characters and quotes are illustrative
+    - heading "How Maya kept drawing" [level=2]
+    - link "Skip to what you can do":
+      - /url: "#decide-r-1-2"
+    - article "Still drawing, on her own terms":
+      - figure:
+        - img "A pen held in a padded grip aid on a desk, next to a sketchbook."
+      - text: I
+      - heading "Still drawing, on her own terms" [level=3]
+      - paragraph: Maya draws most evenings at the kitchen table. Her favourite fineliners are thin, and after twenty minutes the grip hurts where her skin is fragile. She does not want a special pen. She wants to keep the ones she already loves, and decide for herself when a session ends.
+    - article "Making it hers":
+      - figure
+      - text: V
+      - heading "Making it hers" [level=3]
+      - paragraph: Alex printed a sleeve that slips over any pen from 7 to 12 mm. Maya chose the angle and asked for less weight. The soft wrap stays removable until its material has been reviewed.
+      - paragraph: Nothing about her hands was posted. Her notes went only to the design team, and the public record stayed at v0.1 while they worked on a lighter draft.
+    - group: Read the whole story as text (6 short parts)
+  - heading "More related ideas" [level=2]
+  - link "Browse all solutions":
+    - /url: "#/toolkit"
+  - link "Two people passing a box of everyday supplies between them. One has a bandaged hand. Care organisation · Reviewed Care supplies organiser Make space for your own routine.":
+    - /url: "#/toolkit/r-2"
+    - img "Two people passing a box of everyday supplies between them. One has a bandaged hand."
+    - text: Care organisation · Reviewed
+    - heading "Care supplies organiser" [level=3]
+    - paragraph: Make space for your own routine.
+  - link "Two people holding a tray of supplies with separate compartments. One has bandaged hands. Education · Concept Accessible desk organisation Arrange your workspace around you.":
+    - /url: "#/toolkit/r-3"
+    - img "Two people holding a tray of supplies with separate compartments. One has bandaged hands."
+    - text: Education · Concept
+    - heading "Accessible desk organisation" [level=3]
+    - paragraph: Arrange your workspace around you.
+  - link "Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept. Editable resource Open adaptation template Record your goals, preferences and adaptation needs.":
+    - /url: "#/toolkit/r-4"
+    - img "Hands around a sheet of paper, one bandaged, sketching and pointing at a device concept."
+    - text: Editable resource
+    - heading "Open adaptation template" [level=3]
+    - paragraph: Record your goals, preferences and adaptation needs.
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD

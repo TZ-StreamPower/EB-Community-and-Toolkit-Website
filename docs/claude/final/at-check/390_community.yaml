@@ -1,0 +1,152 @@
+- link "Skip to main content":
+  - /url: "#main"
+- text: Prototype · mock data, not medical advice
+- button "About this demo"
+- button "Reset demo"
+- banner:
+  - link "EB Community":
+    - /url: "#/"
+  - group "Information density":
+    - button "Simple View"
+  - 'button "Your account: Maya"'
+  - button "Menu"
+- main:
+  - heading "A place for all of you." [level=1]
+  - paragraph: Everyday experiences, creative interests and peer support.
+  - text: Search community
+  - textbox "Search community":
+    - /placeholder: Search community stories and conversations
+  - text: Sort by
+  - combobox "Sort by":
+    - option "Newest first" [selected]
+    - option "Most popular first"
+  - navigation "Categories":
+    - list:
+      - listitem:
+        - button "All posts" [pressed]
+      - listitem:
+        - button "Daily living"
+      - listitem:
+        - button "Care experiences"
+      - listitem:
+        - button "Carers"
+      - listitem:
+        - button "School & work"
+      - listitem:
+        - button "Art & hobbies"
+  - heading "Is there anything on your mind?" [level=2]
+  - paragraph: Share an experience, ask a question, or just say hello to your peers from this community.
+  - link "Create a post":
+    - /url: "#/community/new"
+  - text: 6 posts Prototype data
+  - article:
+    - text: Maya · Art & hobbies · Today
+    - heading "Sharing my latest artwork" [level=3]:
+      - link "Sharing my latest artwork":
+        - /url: "#/community/p-4"
+    - text: Art & hobbies
+    - paragraph: I have been experimenting with new colours this week. What have you been creating?
+    - img "Shared community image"
+    - img "Shared community image"
+    - button "1 comments. Write a comment"
+    - button "31 likes"
+    - button "Save"
+    - button "Share"
+  - article:
+    - text: Sam · School & work · Yesterday
+    - heading "What helps you settle into a new class?" [level=3]:
+      - link "What helps you settle into a new class?":
+        - /url: "#/community/p-3"
+    - text: School & work
+    - paragraph: Sharing experiences and ideas for making learning feel more comfortable. Starting a new course in January.
+    - button "0 comments. Write a comment"
+    - button "15 likes"
+    - button "Save"
+    - button "Share"
+  - article:
+    - text: Sam · Adaptation need · Yesterday
+    - link "Open for collaboration":
+      - /url: "#/co-create"
+    - heading "How do you organise your daily care supplies?" [level=3]:
+      - link "How do you organise your daily care supplies?":
+        - /url: "#/community/p-6"
+    - text: Daily living
+    - paragraph: I would love to hear the small things that make your routine feel easier. I want one place where I can see what is running low.
+    - img "Shared community image"
+    - button "0 comments. Write a comment"
+    - button "20 likes"
+    - button "Save"
+    - button "Share"
+  - article:
+    - text: Sam · Carers · 5 days ago
+    - 'heading "Carers: how do you get a break?" [level=3]':
+      - 'link "Carers: how do you get a break?"':
+        - /url: "#/community/p-5"
+    - text: Carers
+    - paragraph: Looking for honest answers from other carers. What does a real break look like for you?
+    - button "0 comments. Write a comment"
+    - button "18 likes"
+    - button "Save"
+    - button "Share"
+  - article:
+    - text: Maya · Adaptation need · A week ago
+    - link "Open for collaboration":
+      - /url: "#/co-create"
+    - heading "Looking for a way to hold my drawing tools" [level=3]:
+      - link "Looking for a way to hold my drawing tools":
+        - /url: "#/community/p-1"
+    - text: Art & hobbies
+    - paragraph: I want to keep drawing and choose how I use my tools. Thin pens get uncomfortable after about ten minutes. I have opened this need for collaboration.
+    - img "Shared community image"
+    - button "2 comments. Write a comment"
+    - button "23 likes"
+    - button "Save"
+    - button "Share"
+  - article:
+    - text: Lin's mum · Care experiences · 18 Nov
+    - heading "Our morning dressing change now takes 40 minutes less" [level=3]:
+      - link "Our morning dressing change now takes 40 minutes less":
+        - /url: "#/community/p-2"
+    - text: Care experiences
+    - paragraph: We prepare everything the night before on one tray, pre-cut and labelled. Sharing our layout in case it helps someone. This is what works for us, not medical advice.
+    - button "1 comments. Write a comment"
+    - button "40 likes"
+    - button "Save"
+    - button "Share"
+- contentinfo:
+  - navigation "Footer":
+    - link "EB Community":
+      - /url: "#/"
+    - paragraph: A shared space for everyday life, creativity and practical support.
+    - paragraph: Share globally. Adapt locally. Innovate collectively.
+    - heading "Explore" [level=3]
+    - list:
+      - listitem:
+        - link "Community":
+          - /url: "#/community"
+      - listitem:
+        - link "Co-create":
+          - /url: "#/co-create"
+      - listitem:
+        - link "Toolkit":
+          - /url: "#/toolkit"
+    - heading "Get involved" [level=3]
+    - list:
+      - listitem:
+        - link "Local resources":
+          - /url: "#/resources"
+      - listitem:
+        - link "Showcase & Support":
+          - /url: "#/showcase"
+      - listitem:
+        - link "Become a partner":
+          - /url: "#/showcase#partner"
+    - heading "Your community" [level=3]
+    - list:
+      - listitem:
+        - button "Accessibility"
+      - listitem:
+        - button "Privacy & consent"
+      - listitem:
+        - button "Community guidelines"
+  - paragraph: Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD
