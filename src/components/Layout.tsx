@@ -222,6 +222,7 @@ export function Layout() {
                 <li><Link to="/resources">Local resources</Link></li>
                 <li><Link to="/showcase">Showcase & Support</Link></li>
                 <li><Link to="/showcase#partner">Become a partner</Link></li>
+                <li><Link to="/showcase#next-workshop">Next workshop</Link></li>
               </ul>
             </div>
             <div>
