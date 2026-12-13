@@ -1,0 +1,237 @@
+{"w":1280,"route":"/","sel":".eyebrow","text":"Better community, shaped by everyone","large":false,"min":4.14,"p5":4.56}
+{"w":1280,"route":"/","sel":"h1","text":"Welcome to our community","large":true,"min":6.07,"p5":7.29}
+{"w":1280,"route":"/","sel":".lede","text":"Connect through the things you love. Sha","large":false,"min":6.93,"p5":7.4}
+{"w":1280,"route":"/","sel":".btn-primary","text":"Find support","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/","sel":"a[href=\"#/community/new?type=need\"]","text":"Share a need","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Care supplies organiser 002\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"002","large":false,"min":1.53,"p5":1.56}
+{"w":1280,"route":"/","sel":"button[aria-describedby=\"_r_0_-d2\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Accessible desk organisation","large":false,"min":1.86,"p5":3.9}
+{"w":1280,"route":"/","sel":"button[aria-describedby=\"_r_0_-d2\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"003","large":false,"min":1.35,"p5":1.38}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Open adaptation template 004\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Open adaptation template","large":false,"min":3.01,"p5":3.26}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Open adaptation template 004\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"004","large":false,"min":2,"p5":2.22}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Accessible making guide 005\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Accessible making guide","large":false,"min":2.46,"p5":2.89}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Accessible making guide 005\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"005","large":false,"min":1.25,"p5":1.26}
+{"w":1280,"route":"/","sel":"button[aria-describedby=\"_r_0_-d5\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Finding colour in everyday life","large":false,"min":2.19,"p5":2.64}
+{"w":1280,"route":"/","sel":"button[aria-label=\"Making room for creativity 007\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Making room for creativity","large":false,"min":2.64,"p5":3.21}
+{"w":1280,"route":"/","sel":"button[aria-describedby=\"_r_0_-d7\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Small objects, personal stories","large":false,"min":2.35,"p5":2.64}
+{"w":1280,"route":"/community","sel":"h1","text":"A place for all of you.","large":true,"min":3.37,"p5":7.93}
+{"w":1280,"route":"/community","sel":".lede","text":"Everyday experiences, creative interests","large":false,"min":4.21,"p5":4.88}
+{"w":1280,"route":"/community","sel":"label[for=\"sort\"]","text":"Sort by","large":false,"min":7.46,"p5":7.53}
+{"w":1280,"route":"/community","sel":"#sort","text":"Newest firstMost popular first","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/community","sel":".small","text":"6 posts","large":false,"min":5.1,"p5":5.29}
+{"w":1280,"route":"/community","sel":".proto","text":"Prototype data","large":false,"min":5.14,"p5":5.33}
+{"w":1280,"route":"/co-create","sel":"h1","text":"Choose your module first","large":true,"min":3.37,"p5":7.82}
+{"w":1280,"route":"/co-create","sel":".seg > button:nth-child(1)","text":"Needs Board","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/co-create","sel":".seg > button:nth-child(2)","text":"Ideas Board","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/co-create","sel":".lede","text":"Needs Board is where people with EB and ","large":false,"min":4.68,"p5":5.14}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(1)","text":"All needs","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(2)","text":"Art & hobbies","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(3)","text":"Daily living","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(4)","text":"Education","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(5)","text":"Care organisation","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/co-create","sel":".chip:nth-child(6)","text":"Seeking collaborators","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/co-create","sel":".section-head > h2","text":"Needs shared with the making community","large":true,"min":8.45,"p5":8.82}
+{"w":1280,"route":"/co-create","sel":".tag","text":"Prototype data","large":false,"min":5.02,"p5":5.16}
+{"w":1280,"route":"/co-create","sel":"article:nth-child(4) > .kicker","text":"Daily living · Paused · professional inp","large":false,"min":6.71,"p5":6.71}
+{"w":1280,"route":"/co-create","sel":".cta-link","text":"Propose a design idea","large":true,"min":10.29,"p5":10.29}
+{"w":1280,"route":"/toolkit","sel":"h1","text":"Toolkit","large":true,"min":3.37,"p5":7.67}
+{"w":1280,"route":"/toolkit","sel":".lede","text":"Find something that helps with an activi","large":false,"min":4.38,"p5":4.72}
+{"w":1280,"route":"/toolkit","sel":".page-tabs > a[aria-current=\"page\"][href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":7.87,"p5":8.1}
+{"w":1280,"route":"/toolkit","sel":"a[href$=\"#/toolkit/manage\"]","text":"Contribute & manage","large":false,"min":4.81,"p5":4.9}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(1) > b","text":"Check","large":false,"min":11.76,"p5":11.76}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(1) > .muted","text":"who it suits and what is still uncertain","large":false,"min":4.94,"p5":5}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(2) > b","text":"Adapt","large":false,"min":12.06,"p5":12.18}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(2) > .muted","text":"ask privately for a change","large":false,"min":5.08,"p5":5.13}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(3) > b","text":"Make","large":false,"min":12.06,"p5":12.18}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(3) > .muted","text":"yourself or with a maker nearby","large":false,"min":5,"p5":5.12}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(4) > b","text":"Improve","large":false,"min":12.09,"p5":12.2}
+{"w":1280,"route":"/toolkit","sel":"li:nth-child(4) > .muted","text":"share what worked","large":false,"min":5.03,"p5":5.12}
+{"w":1280,"route":"/toolkit","sel":".tk-search-row > .btn-secondary.btn-sm.btn","text":"Search by voice","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/toolkit","sel":"button[aria-haspopup=\"dialog\"]","text":"Saved (0)","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/toolkit","sel":".chip:nth-child(1)","text":"All activities 5","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/toolkit","sel":".chips > .chip:nth-child(3)","text":"Education 1","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/toolkit","sel":".chip:nth-child(4)","text":"Art & hobbies 2","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/toolkit","sel":".chip:nth-child(5)","text":"Care organisation 2","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/toolkit","sel":".tk-refine-label","text":"Refine","large":false,"min":9.06,"p5":9.08}
+{"w":1280,"route":"/toolkit","sel":"div:nth-child(1) > .as-h4","text":"Resource type","large":false,"min":8.74,"p5":8.74}
+{"w":1280,"route":"/toolkit","sel":"#res-h","text":"Resources for everyday life","large":false,"min":9.06,"p5":9.08}
+{"w":1280,"route":"/toolkit","sel":".xs.muted[role=\"status\"]","text":"5 example resources","large":false,"min":5.43,"p5":5.47}
+{"w":1280,"route":"/toolkit","sel":"#tk-open-r-5 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"Toolkit 005","large":false,"min":1.21,"p5":1.25}
+{"w":1280,"route":"/toolkit","sel":"#tk-open-r-4 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Open adaptation template","large":false,"min":2.17,"p5":3.29}
+{"w":1280,"route":"/toolkit","sel":"#tk-open-r-4 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-num","text":"Toolkit 004","large":false,"min":1.23,"p5":1.27}
+{"w":1280,"route":"/toolkit","sel":"#tk-open-r-2 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Care supplies organiser","large":false,"min":2.53,"p5":4.08}
+{"w":1280,"route":"/toolkit","sel":"#tk-open-r-3 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Accessible desk organisation","large":false,"min":3.37,"p5":3.78}
+{"w":1280,"route":"/toolkit/r-1","sel":".breadcrumb","text":"Toolkit / Solution / adaptation package","large":false,"min":4.24,"p5":4.54}
+{"w":1280,"route":"/toolkit/r-1","sel":".breadcrumb > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":4.24,"p5":4.36}
+{"w":1280,"route":"/toolkit/r-1","sel":"h1","text":"Adjustable drawing-tool holder","large":true,"min":7.84,"p5":8.06}
+{"w":1280,"route":"/toolkit/r-1","sel":".small.muted:nth-child(2)","text":"Author: Alex · Maker · with 1 co-designe","large":false,"min":4.75,"p5":4.85}
+{"w":1280,"route":"/toolkit/r-1","sel":".grid-2 > div:nth-child(2) > .small.muted:nth-child(3)","text":"Toolkit 001 · Version 0.1 · Open-source ","large":false,"min":4.8,"p5":4.92}
+{"w":1280,"route":"/toolkit/r-1","sel":".status","text":"Concept · Review required","large":false,"min":6.35,"p5":6.35}
+{"w":1280,"route":"/toolkit/r-1","sel":".tag","text":"Not clinically validated","large":false,"min":6.61,"p5":6.61}
+{"w":1280,"route":"/toolkit/r-1","sel":"p:nth-child(5)","text":"An adjustable holder that makes standard","large":false,"min":11.74,"p5":11.95}
+{"w":1280,"route":"/toolkit/r-1","sel":".container:nth-child(2) > .grid-2 > div:nth-child(2) > h2","text":"Suitability & limitations","large":false,"min":8.49,"p5":8.63}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(1) > .bold.xs","text":"May suit","large":false,"min":12.29,"p5":12.4}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(1) > .tk-fit > li:nth-child(1) > span","text":"People who want a wider, softer grip on ","large":false,"min":12.42,"p5":12.55}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(1) > .tk-fit > li:nth-child(2) > span","text":"Pens 7–12 mm in diameter","large":false,"min":12.64,"p5":12.75}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(1) > .tk-fit > li:nth-child(3) > span","text":"Short to medium drawing sessions","large":false,"min":12.79,"p5":12.89}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(2) > .bold.xs","text":"Not suitable for","large":false,"min":12.19,"p5":12.31}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(2) > .tk-fit > li:nth-child(1) > span","text":"Use over broken or healing skin","large":false,"min":12.41,"p5":12.5}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(2) > .tk-fit > li:nth-child(2) > span","text":"Anyone advised to avoid foam or silicone","large":false,"min":12.53,"p5":12.64}
+{"w":1280,"route":"/toolkit/r-1","sel":"div:nth-child(2) > .tk-fit > li:nth-child(3) > span","text":"Heavy pressure tools like carving knives","large":false,"min":12.79,"p5":12.89}
+{"w":1280,"route":"/toolkit/r-1","sel":".container:nth-child(2) > .grid-2 > div:nth-child(2) > .xs.muted","text":"Community-tested concept. Skin-contact m","large":false,"min":5.49,"p5":5.53}
+{"w":1280,"route":"/toolkit/r-1","sel":"a[href=\"#/resources?type=professional\"]","text":"find professional support","large":false,"min":8.35,"p5":8.35}
+{"w":1280,"route":"/resources","sel":"h1","text":"Global knowledge, local support.","large":true,"min":3.37,"p5":7.08}
+{"w":1280,"route":"/resources","sel":".lede","text":"Find people, organisations and practical","large":false,"min":4.34,"p5":4.59}
+{"w":1280,"route":"/resources","sel":".chip:nth-child(1)","text":"All resources","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/resources","sel":".chip:nth-child(2)","text":"Local makers","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/resources","sel":".chip:nth-child(3)","text":"EB organisations","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/resources","sel":".chip:nth-child(4)","text":"Material suppliers","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/resources","sel":".chip:nth-child(5)","text":"Professional support","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/resources","sel":"#hub-results","text":"Support in all regions","large":true,"min":8.59,"p5":8.77}
+{"w":1280,"route":"/resources","sel":".tag","text":"Example listings","large":false,"min":5.35,"p5":5.38}
+{"w":1280,"route":"/resources","sel":".small.muted[role=\"status\"]","text":"8 listings in all countries.","large":false,"min":5.29,"p5":5.44}
+{"w":1280,"route":"/showcase","sel":"h1","text":"Made by our community","large":true,"min":3.37,"p5":7.19}
+{"w":1280,"route":"/showcase","sel":".lede","text":"Artwork, handmade pieces and projects, s","large":false,"min":4.22,"p5":4.47}
+{"w":1280,"route":"/showcase","sel":".chip:nth-child(1)","text":"All creations","large":false,"min":5.17,"p5":5.17}
+{"w":1280,"route":"/showcase","sel":".chip:nth-child(2)","text":"Artwork","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/showcase","sel":".chip:nth-child(3)","text":"Handmade","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/showcase","sel":".chip:nth-child(4)","text":"Community project","large":false,"min":11.42,"p5":11.42}
+{"w":1280,"route":"/showcase","sel":".m-fan-item[data-align=\"left\"]:nth-child(1) > .m-fan-head > .m-fan-title","text":"Finding colour in everyday life","large":true,"min":7.34,"p5":7.73}
+{"w":1280,"route":"/showcase","sel":".m-fan-item[data-align=\"left\"]:nth-child(1) > .m-fan-head > .m-fan-meta","text":"Artwork · Example","large":false,"min":5.33,"p5":5.34}
+{"w":1280,"route":"/me","sel":"h1","text":"My space","large":true,"min":3.37,"p5":8.17}
+{"w":1280,"route":"/me","sel":".lede","text":"Maya · Manchester, UK. What you saved, l","large":false,"min":4.46,"p5":5}
+{"w":1280,"route":"/me","sel":"#me-tab-saved","text":"Saved 0","large":false,"min":8.42,"p5":8.56}
+{"w":1280,"route":"/me","sel":"#me-tab-liked","text":"Liked & supported 0","large":false,"min":4.58,"p5":5.1}
+{"w":1280,"route":"/me","sel":"#me-tab-projects","text":"Co-design projects 1","large":false,"min":4.87,"p5":5.13}
+{"w":1280,"route":"/me","sel":"#me-tab-posts","text":"My posts 2","large":false,"min":4.86,"p5":5.07}
+{"w":1280,"route":"/me","sel":"section:nth-child(1) > h2","text":"Toolkit resources (0)","large":false,"min":7.15,"p5":7.73}
+{"w":1280,"route":"/me","sel":"section:nth-child(1) > h2 > .muted","text":"(0)","large":false,"min":5.16,"p5":5.25}
+{"w":1280,"route":"/me","sel":"section:nth-child(1) > .empty.small","text":"Nothing saved yet. Use Save on a resourc","large":false,"min":4.33,"p5":4.67}
+{"w":1280,"route":"/me","sel":"section:nth-child(1) > .empty.small > b","text":"Save","large":false,"min":4.54,"p5":4.91}
+{"w":1280,"route":"/me","sel":".empty.small > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":6.65,"p5":7.03}
+{"w":1280,"route":"/me","sel":"section:nth-child(2) > h2","text":"Local support (0)","large":false,"min":7.6,"p5":8.04}
+{"w":1280,"route":"/me","sel":"section:nth-child(2) > h2 > .muted","text":"(0)","large":false,"min":4.89,"p5":4.94}
+{"w":1280,"route":"/me","sel":"section:nth-child(2) > .empty.small","text":"Nothing saved yet. Save makers, organisa","large":false,"min":4.84,"p5":5.09}
+{"w":1280,"route":"/me","sel":".empty.small > a[href$=\"#/resources\"][data-discover=\"true\"]","text":"Resources","large":false,"min":7.82,"p5":7.96}
+{"w":1280,"route":"/me","sel":"section:nth-child(3) > h2","text":"Community posts (0)","large":false,"min":8.75,"p5":8.91}
+{"w":1280,"route":"/me","sel":"section:nth-child(3) > h2 > .muted","text":"(0)","large":false,"min":5.24,"p5":5.3}
+{"w":1280,"route":"/me","sel":"section:nth-child(3) > .empty.small","text":"Nothing saved yet. Use Save on a post in","large":false,"min":5.44,"p5":5.49}
+{"w":1280,"route":"/me","sel":"section:nth-child(3) > .empty.small > b","text":"Save","large":false,"min":5.48,"p5":5.53}
+{"w":1280,"route":"/me","sel":".empty.small > a[href$=\"#/community\"][data-discover=\"true\"]","text":"Community","large":false,"min":8.13,"p5":8.2}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":".breadcrumb","text":"Toolkit / Contribute & manage / Adjustab","large":false,"min":4.24,"p5":4.5}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":".breadcrumb > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":4.24,"p5":4.31}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":".breadcrumb > a[href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"Contribute & manage","large":false,"min":4.24,"p5":4.41}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":"h1","text":"Toolkit","large":true,"min":3.37,"p5":7.71}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":".page-tabs > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":4.4,"p5":4.68}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":"a[aria-current=\"page\"][href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"Contribute & manage","large":false,"min":7.8,"p5":7.94}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":".small[href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"All records in progress","large":false,"min":6.6,"p5":7.12}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":"#record-title","text":"Adjustable drawing-tool holder","large":true,"min":7.75,"p5":8.17}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":"#suit-hint","text":"One per line. Describe preferences, fit ","large":false,"min":6,"p5":6}
+{"w":1280,"route":"/toolkit/r-1/manage","sel":"#notsuit-hint","text":"One per line. Limits, and situations whe","large":false,"min":6,"p5":6}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":".breadcrumb","text":"Co-create / Project workspace","large":false,"min":3.27,"p5":4.85}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":".breadcrumb > a[href$=\"#/co-create\"][data-discover=\"true\"]","text":"Co-create","large":false,"min":4.89,"p5":5.2}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":"h1","text":"Accessible drawing tools","large":true,"min":3.37,"p5":7.33}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":".lede","text":"A shared workspace for goals, concepts a","large":false,"min":4.69,"p5":5.08}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":"section:nth-child(2) > .small","text":"What changed: Maya said v1 pressed on he","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":"section:nth-child(2) > .small > b","text":"What changed:","large":false,"min":14.25,"p5":14.25}
+{"w":1280,"route":"/co-create/projects/pr-1","sel":".blue.panel > .small","text":"The soft wrap touches skin. Material cho","large":false,"min":13.09,"p5":13.09}
+{"w":1280,"route":"/toolkit/manage","sel":"h1","text":"Contribute & manage","large":true,"min":3.37,"p5":7.58}
+{"w":1280,"route":"/toolkit/manage","sel":".page-tabs > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":4.37,"p5":4.54}
+{"w":1280,"route":"/toolkit/manage","sel":"a[href$=\"#/toolkit/manage\"]","text":"Contribute & manage","large":false,"min":7.37,"p5":7.72}
+{"w":1280,"route":"/toolkit/manage","sel":".tk-manage-head-row > .small.muted","text":"Document, maintain and share the resourc","large":false,"min":4.63,"p5":4.84}
+{"w":1280,"route":"/toolkit/manage","sel":"#routes-h","text":"What would you like to do?","large":true,"min":7.51,"p5":8.02}
+{"w":1280,"route":"/toolkit/manage","sel":"section[aria-labelledby=\"routes-h\"] > .xs.muted","text":"Improving a design you co-author? Edit i","large":false,"min":5.34,"p5":5.38}
+{"w":1280,"route":"/toolkit/manage","sel":"#mine-h","text":"Your records","large":true,"min":9.24,"p5":9.24}
+{"w":1280,"route":"/toolkit/manage","sel":".tag","text":"Prototype data","large":false,"min":5.54,"p5":5.54}
+{"w":1280,"route":"/community/p-1","sel":".breadcrumb","text":"Community / Art & hobbies","large":false,"min":4.13,"p5":4.71}
+{"w":1280,"route":"/community/p-1","sel":".breadcrumb > a[href$=\"#/community\"][data-discover=\"true\"]","text":"Community","large":false,"min":4.65,"p5":4.9}
+{"w":390,"route":"/","sel":".eyebrow","text":"Better community, shaped by everyone","large":false,"min":4.11,"p5":4.57}
+{"w":390,"route":"/","sel":"h1","text":"Welcome to our community","large":true,"min":6.33,"p5":7.01}
+{"w":390,"route":"/","sel":".lede","text":"Connect through the things you love. Sha","large":false,"min":6.29,"p5":7.68}
+{"w":390,"route":"/","sel":".btn-primary","text":"Find support","large":false,"min":5.17,"p5":5.17}
+{"w":390,"route":"/","sel":"a[href=\"#/community/new?type=need\"]","text":"Share a need","large":false,"min":14.25,"p5":14.25}
+{"w":390,"route":"/","sel":"button[aria-describedby=\"_r_0_-d2\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Accessible desk organisation","large":false,"min":2.04,"p5":3.74}
+{"w":390,"route":"/","sel":"button[aria-label=\"Open adaptation template 004\"] > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Open adaptation template","large":false,"min":2.87,"p5":3.35}
+{"w":390,"route":"/community","sel":"h1","text":"A place for all of you.","large":true,"min":3.37,"p5":7.95}
+{"w":390,"route":"/community","sel":".lede","text":"Everyday experiences, creative interests","large":false,"min":4.21,"p5":4.85}
+{"w":390,"route":"/community","sel":"label[for=\"sort\"]","text":"Sort by","large":false,"min":7.55,"p5":7.85}
+{"w":390,"route":"/community","sel":"#sort","text":"Newest firstMost popular first","large":false,"min":14.25,"p5":14.25}
+{"w":390,"route":"/community","sel":".side-list > li:nth-child(1) > button","text":"All posts","large":false,"min":11.75,"p5":11.75}
+{"w":390,"route":"/community","sel":".side-list > li:nth-child(2) > button","text":"Daily living","large":false,"min":7.97,"p5":7.97}
+{"w":390,"route":"/community","sel":".side-list > li:nth-child(3) > button","text":"Care experiences","large":false,"min":7.97,"p5":7.97}
+{"w":390,"route":"/community","sel":"li:nth-child(4) > button","text":"Carers","large":false,"min":7.97,"p5":7.97}
+{"w":390,"route":"/co-create","sel":"h1","text":"Choose your module first","large":true,"min":3.37,"p5":8.18}
+{"w":390,"route":"/co-create","sel":".seg > button:nth-child(1)","text":"Needs Board","large":false,"min":5.17,"p5":5.17}
+{"w":390,"route":"/co-create","sel":".seg > button:nth-child(2)","text":"Ideas Board","large":false,"min":14.25,"p5":14.25}
+{"w":390,"route":"/co-create","sel":".lede","text":"Needs Board is where people with EB and ","large":false,"min":4.51,"p5":4.77}
+{"w":390,"route":"/co-create","sel":".chip:nth-child(1)","text":"All needs","large":false,"min":5.17,"p5":5.17}
+{"w":390,"route":"/co-create","sel":".chip:nth-child(2)","text":"Art & hobbies","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/co-create","sel":".chip:nth-child(3)","text":"Daily living","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/co-create","sel":".chip:nth-child(4)","text":"Education","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/co-create","sel":".chip:nth-child(5)","text":"Care organisation","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/co-create","sel":"article:nth-child(4) > .kicker","text":"Daily living · Paused · professional inp","large":false,"min":6.71,"p5":6.71}
+{"w":390,"route":"/co-create","sel":".cta-link","text":"Propose a design idea","large":true,"min":10.29,"p5":10.29}
+{"w":390,"route":"/toolkit","sel":"h1","text":"Toolkit","large":true,"min":3.37,"p5":8.06}
+{"w":390,"route":"/toolkit","sel":".lede","text":"Find something that helps with an activi","large":false,"min":4.46,"p5":4.94}
+{"w":390,"route":"/toolkit","sel":".page-tabs > a[aria-current=\"page\"][href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":8.34,"p5":8.51}
+{"w":390,"route":"/toolkit","sel":"a[href$=\"#/toolkit/manage\"]","text":"Contribute & manage","large":false,"min":5.13,"p5":5.18}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(1) > b","text":"Check","large":false,"min":12.53,"p5":12.56}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(1) > .muted","text":"who it suits and what is still uncertain","large":false,"min":5.28,"p5":5.29}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(2) > b","text":"Adapt","large":false,"min":12.75,"p5":12.78}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(2) > .muted","text":"ask privately for a change","large":false,"min":5.33,"p5":5.38}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(3) > b","text":"Make","large":false,"min":12.89,"p5":12.89}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(3) > .muted","text":"yourself or with a maker nearby","large":false,"min":5.38,"p5":5.43}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(4) > b","text":"Improve","large":false,"min":13.03,"p5":13.04}
+{"w":390,"route":"/toolkit","sel":"li:nth-child(4) > .muted","text":"share what worked","large":false,"min":5.48,"p5":5.49}
+{"w":390,"route":"/toolkit","sel":"#tk-open-r-4 > .m-spine-inner[aria-hidden=\"true\"] > .m-spine-label","text":"Open adaptation template","large":false,"min":2.35,"p5":3.37}
+{"w":390,"route":"/toolkit/r-1","sel":".breadcrumb","text":"Toolkit / Solution / adaptation package","large":false,"min":4.28,"p5":4.84}
+{"w":390,"route":"/toolkit/r-1","sel":".breadcrumb > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":4.43,"p5":4.84}
+{"w":390,"route":"/toolkit/r-1","sel":".tk-gallery-status","text":"Picture 1 of 3 · Side view","large":false,"min":5.17,"p5":5.18}
+{"w":390,"route":"/toolkit/r-1","sel":".thumbs > button:nth-child(1) > span","text":"Side view","large":false,"min":6.12,"p5":6.12}
+{"w":390,"route":"/toolkit/r-1","sel":"button:nth-child(2) > span","text":"In use","large":false,"min":7.32,"p5":7.32}
+{"w":390,"route":"/toolkit/r-1","sel":"button:nth-child(3) > span","text":"Parts","large":false,"min":7.32,"p5":7.32}
+{"w":390,"route":"/toolkit/r-1","sel":"h1","text":"Adjustable drawing-tool holder","large":true,"min":9.08,"p5":9.16}
+{"w":390,"route":"/resources","sel":"h1","text":"Global knowledge, local support.","large":true,"min":3.37,"p5":7.88}
+{"w":390,"route":"/resources","sel":".lede","text":"Find people, organisations and practical","large":false,"min":4.53,"p5":5}
+{"w":390,"route":"/resources","sel":"article:nth-child(5) > div:nth-child(2) > .kicker","text":"Professional support · Example listing","large":false,"min":6.71,"p5":6.71}
+{"w":390,"route":"/showcase","sel":"h1","text":"Made by our community","large":true,"min":3.37,"p5":7.65}
+{"w":390,"route":"/showcase","sel":".lede","text":"Artwork, handmade pieces and projects, s","large":false,"min":4.33,"p5":4.84}
+{"w":390,"route":"/showcase","sel":".chip:nth-child(1)","text":"All creations","large":false,"min":5.17,"p5":5.17}
+{"w":390,"route":"/showcase","sel":".chip:nth-child(2)","text":"Artwork","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/showcase","sel":".chip:nth-child(3)","text":"Handmade","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/showcase","sel":".chip:nth-child(4)","text":"Community project","large":false,"min":11.42,"p5":11.42}
+{"w":390,"route":"/showcase","sel":".m-fan-item[data-align=\"left\"]:nth-child(1) > .m-fan-head > .m-fan-title","text":"Finding colour in everyday life","large":true,"min":8.42,"p5":8.84}
+{"w":390,"route":"/showcase","sel":".m-fan-item[data-align=\"left\"]:nth-child(1) > .m-fan-head > .m-fan-meta","text":"Artwork · Example","large":false,"min":5.43,"p5":5.43}
+{"w":390,"route":"/me","sel":"h1","text":"My space","large":true,"min":3.37,"p5":8.32}
+{"w":390,"route":"/me","sel":".lede","text":"Maya · Manchester, UK. What you saved, l","large":false,"min":4.77,"p5":5.11}
+{"w":390,"route":"/me","sel":"#me-tab-saved","text":"Saved 0","large":false,"min":7.79,"p5":8.1}
+{"w":390,"route":"/me","sel":"#me-tab-liked","text":"Liked & supported 0","large":false,"min":4.54,"p5":4.81}
+{"w":390,"route":"/me","sel":"#me-tab-projects","text":"Co-design projects 1","large":false,"min":4.7,"p5":4.99}
+{"w":390,"route":"/me","sel":"#me-tab-posts","text":"My posts 2","large":false,"min":4.55,"p5":4.68}
+{"w":390,"route":"/me","sel":"section:nth-child(1) > h2","text":"Toolkit resources (0)","large":false,"min":8.37,"p5":8.81}
+{"w":390,"route":"/me","sel":"section:nth-child(1) > h2 > .muted","text":"(0)","large":false,"min":5.23,"p5":5.28}
+{"w":390,"route":"/me","sel":"section:nth-child(1) > .empty.small","text":"Nothing saved yet. Use Save on a resourc","large":false,"min":5.1,"p5":5.33}
+{"w":390,"route":"/me","sel":"section:nth-child(1) > .empty.small > b","text":"Save","large":false,"min":5.24,"p5":5.29}
+{"w":390,"route":"/me","sel":".empty.small > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":7.98,"p5":8.05}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".breadcrumb","text":"Toolkit / Contribute & manage / Adjustab","large":false,"min":4.28,"p5":4.83}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".breadcrumb > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Toolkit","large":false,"min":4.79,"p5":4.84}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".breadcrumb > a[href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"Contribute & manage","large":false,"min":4.75,"p5":4.83}
+{"w":390,"route":"/toolkit/r-1/manage","sel":"h1","text":"Toolkit","large":true,"min":3.37,"p5":8.09}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".page-tabs > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":4.47,"p5":4.98}
+{"w":390,"route":"/toolkit/r-1/manage","sel":"a[aria-current=\"page\"][href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"Contribute & manage","large":false,"min":8.33,"p5":8.46}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".small[href$=\"#/toolkit/manage\"][data-discover=\"true\"]","text":"All records in progress","large":false,"min":7.59,"p5":7.66}
+{"w":390,"route":"/toolkit/r-1/manage","sel":"#record-title","text":"Adjustable drawing-tool holder","large":true,"min":8.63,"p5":8.71}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".as-h4:nth-child(1)","text":"Record sections","large":false,"min":8.74,"p5":8.74}
+{"w":390,"route":"/toolkit/r-1/manage","sel":".sticky > p:nth-child(2)","text":"Toolkit 001 · Draft v0.2 · Editing","large":false,"min":5.21,"p5":5.23}
+{"w":390,"route":"/toolkit/r-1/manage","sel":"p:nth-child(2) > .status.review-pending","text":"Editing","large":false,"min":6.35,"p5":6.35}
+{"w":390,"route":"/co-create/projects/pr-1","sel":".breadcrumb","text":"Co-create / Project workspace","large":false,"min":4.41,"p5":4.89}
+{"w":390,"route":"/co-create/projects/pr-1","sel":".breadcrumb > a[href$=\"#/co-create\"][data-discover=\"true\"]","text":"Co-create","large":false,"min":4.41,"p5":4.77}
+{"w":390,"route":"/co-create/projects/pr-1","sel":"h1","text":"Accessible drawing tools","large":true,"min":3.37,"p5":8.26}
+{"w":390,"route":"/co-create/projects/pr-1","sel":".lede","text":"A shared workspace for goals, concepts a","large":false,"min":4.86,"p5":5.14}
+{"w":390,"route":"/co-create/projects/pr-1","sel":".blue.panel > .small","text":"The soft wrap touches skin. Material cho","large":false,"min":13.09,"p5":13.09}
+{"w":390,"route":"/toolkit/manage","sel":"h1","text":"Contribute & manage","large":true,"min":3.37,"p5":8.02}
+{"w":390,"route":"/toolkit/manage","sel":".page-tabs > a[href$=\"#/toolkit\"][data-discover=\"true\"]","text":"Find & use resources","large":false,"min":4.45,"p5":4.89}
+{"w":390,"route":"/toolkit/manage","sel":"a[href$=\"#/toolkit/manage\"]","text":"Contribute & manage","large":false,"min":8.23,"p5":8.31}
+{"w":390,"route":"/toolkit/manage","sel":".tk-manage-head-row > .small.muted","text":"Document, maintain and share the resourc","large":false,"min":4.94,"p5":5.02}
+{"w":390,"route":"/toolkit/manage","sel":"#routes-h","text":"What would you like to do?","large":true,"min":8.48,"p5":8.56}
+{"w":390,"route":"/community/p-1","sel":".breadcrumb","text":"Community / Art & hobbies","large":false,"min":4.56,"p5":4.71}
+{"w":390,"route":"/community/p-1","sel":".breadcrumb > a[href$=\"#/community\"][data-discover=\"true\"]","text":"Community","large":false,"min":4.71,"p5":4.79}

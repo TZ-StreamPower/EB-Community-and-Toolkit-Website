@@ -206,7 +206,7 @@ export default function Workspace() {
 
         <aside className="stack sticky">
           <div className="panel">
-            <h4>Project members</h4>
+            <h2 className="as-h4">Project members</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="stack-sm">
               {p.members.map((m) => (
                 <li key={m.memberId} className="byline"><Avatar id={m.memberId} /><span><b style={{ color: 'var(--ink)' }}>{memberById(m.memberId)?.name.replace(' (Maker)', '')}</b><br /><span className="xs">{m.responsibility}</span></span></li>
@@ -214,7 +214,7 @@ export default function Workspace() {
             </ul>
           </div>
           <div className="panel blue">
-            <div className="row between"><h4 style={{ margin: 0 }}>Professional review</h4><ReviewStatus state={p.review} /></div>
+            <div className="row between"><h2 className="as-h4" style={{ margin: 0 }}>Professional review</h2><ReviewStatus state={p.review} /></div>
             <Placeholder className="cc-review-img" label={sceneAlt.videoCall!} src={sceneUrl('videoCall')} ratio="16 / 10" />
             <p className="small" style={{ marginTop: 'var(--s3)' }}>{p.reviewNote}</p>
             <p className="xs muted">Individual assessment and appropriate professional review are required before any use.</p>
@@ -230,7 +230,7 @@ export default function Workspace() {
           </div>
           <div className="panel">
             <div className="row between" style={{ marginBottom: 'var(--s3)' }}>
-              <h4 style={{ margin: 0 }}>Version activity</h4>
+              <h2 className="as-h4" style={{ margin: 0 }}>Version activity</h2>
               {current && <span className="tag green" aria-live="polite">{plural(notes.length, 'revision note')}</span>}
             </div>
             <ol className="timeline">
@@ -250,7 +250,7 @@ export default function Workspace() {
             </ol>
           </div>
           <div className="panel" style={{ background: 'var(--green-50)' }}>
-            <h4>Share as a Toolkit</h4>
+            <h2 className="as-h4">Share as a Toolkit</h2>
             <p className="small">Document this project as a Toolkit record. It starts as a private working draft.</p>
             {record?.public && <p className="xs"><Link to={`/toolkit/${record.id}`}>View current public record ({record.public.version})</Link></p>}
             {record && !record.public && <p className="xs muted">Documented as a working draft. Not published yet, so only the authors can see it.</p>}

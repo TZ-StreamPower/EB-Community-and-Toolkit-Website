@@ -1,0 +1,88 @@
+/* D12 · WCAG 2.2 AA batch (Claude, 13 Dec), from docs/codex/living/wcag/README.md.
+   Containers, semantics and states only: copy, colours, fonts and illustrations are unchanged.
+   Each rule names the success criterion it is for. Loaded last, after app.css and the motion CSS. */
+
+/* ---------- P0a · Simple View toggle (4.1.2, 2.5.3) ---------- */
+/* One stable accessible name. On phones the full words become visually hidden (still in the name)
+   and the button shows "Simple"; the on state shows a tick as well as the filled colour. */
+.view-btn .label-short { display: none; }
+.view-btn[aria-pressed='true'] { background: var(--olive-700); border-color: var(--olive-700); color: #fff; }
+@media (max-width: 600px) {
+  .header-tools .view-btn .label-text {
+    display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .header-tools .view-btn .label-short { display: inline; }
+}
+
+/* ---------- P0a · skip link and focus (2.4.1, 2.4.7, 2.4.11) ---------- */
+/* the sticky header (up to two rows) must not cover what focus or an anchor lands on */
+html { scroll-padding-top: 120px; }
+.skip-link:focus { outline: var(--focus); outline-offset: 2px; }
+@media (forced-colors: active) { :focus-visible { outline: 3px solid CanvasText; } }
+
+/* ---------- P0b · reflow at 320 CSS px, 200% text and text spacing (1.4.4, 1.4.10, 1.4.12) ---------- */
+/* Narrow header: wrap instead of pushing the menu button off screen. */
+@media (max-width: 38rem) {
+  .site-header .container { flex-wrap: wrap; gap: 4px 8px; padding-block: 6px; min-height: 0; }
+  .header-tools { margin-inline-start: auto; max-inline-size: 100%; flex-wrap: wrap; justify-content: flex-end; }
+  .site-header .brand { white-space: normal; min-inline-size: 0; }
+  .header-tools .icon-btn.menu-toggle { margin-left: 0; }
+  /* footer columns, links and buttons may shrink and wrap their own words */
+  .site-footer .grid > *, .site-footer ul, .site-footer li, .site-footer a, .site-footer button { min-inline-size: 0; max-inline-size: 100%; }
+  .site-footer li .btn { white-space: normal; text-align: start; height: auto; }
+}
+/* Tags, status pills and tab labels: wrap inside their pill instead of widening the row. */
+.tag, .status, .tabs button { max-inline-size: 100%; white-space: normal; }
+/* Rows of chips/meta may shrink. Only long unbroken strings break, not ordinary words. */
+.row > * { min-inline-size: 0; }
+.row, .tag, .status { overflow-wrap: break-word; }
+/* Toolkit detail cost table (/toolkit/r-1, r-5): 21 px too wide at 320 px with text spacing.
+   Cause: three columns of prices whose cell padding plus "£4.00 per item" no longer fit; the
+   table is data, so it keeps its columns and lets those notes wrap (only when they must). */
+@media (max-width: 38rem) {
+  .tk-cost th, .tk-cost td { padding-inline: 6px; overflow-wrap: anywhere; }
+}
+/* Between 361 and 440 px the header fits on one row only with an icon button, so there the
+   toggle shows the eye / tick alone (its name stays "Simple View"); at 360 px and below the
+   header wraps to two rows anyway, and "Simple" comes back. */
+@media (min-width: 361px) and (max-width: 440px) {
+  .header-tools .view-btn .label-short { display: none; }
+  .header-tools .view-btn { min-width: var(--target); padding-inline: 10px; justify-content: center; }
+}
+
+/* ---------- P1 · heading levels follow the grouping, not the look (1.3.1, 2.4.6) ---------- */
+/* Workspace side panels and the toolkit editor's side panels are siblings of the main column, so
+   they are h2; the Toolkit filter groups sit under the "Refine" h2, so they are h3. They keep the
+   size they had as h4. */
+.as-h4 { font-size: var(--fs-lg); }
+.panel .as-h4 { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-sm); margin: 0 0 var(--s2); }
+
+/* ---------- 1.4.3 · text over illustrations (pixel-checked, 13 Dec) ---------- */
+/* Page heads sit over the faded scenery. Measured against the darkest picture pixel under each
+   line, the muted lede, breadcrumb, eyebrow and inactive page tabs dropped to 4.07–4.46:1.
+   Over scenery they use the next darker ink from the same palette (ink-soft 8.5:1, headline 9.3:1). */
+.has-scenery .page-head .lede, .has-scenery .breadcrumb, .has-scenery .breadcrumb a,
+.has-scenery .page-tabs a:not([aria-current='page']), .has-scenery .page-tabs button:not([aria-selected='true']),
+.has-scenery .me-panel .empty, .has-scenery section > .xs.muted { color: var(--ink-soft); }
+.has-scenery .eyebrow { color: var(--headline); }
+/* the dashed "Prototype data" tag had no fill, so over a picture its text fell to 1:1 in places */
+.tag.proto { background: rgba(251, 252, 253, 0.92); }
+/* Shelf spines: the title and number sit straight on the picture (1.9–3.4:1 on the darkest
+   spots). A pale backing behind just the words keeps them at 6.8:1 or more on any picture. */
+.m-spine-label, .m-spine-num { background: rgba(251, 252, 253, 0.86); border-radius: 4px; }
+.m-spine-label { padding: 6px 2px; }
+.m-spine-num { padding: 1px 4px; opacity: 1; }
+.archive-shelf .m-spine-num { color: var(--headline); text-shadow: none; }
+
+/* ---------- 1.4.11 · non-text contrast of controls and states ---------- */
+/* A text field is found by its edge: base-400 was 1.8:1 against the field and the page.
+   #7d8a96 sits between base-400 and ink-muted in the same grey-blue family: 3.4:1 on base-0,
+   3.2:1 on base-50, 3.0:1 on base-100. */
+.input, select.input, textarea.input { border-color: #7d8a96; }
+/* Reduce motion switch, off: the white knob on a base-400 track was 1.8:1. */
+.switch input { background: #7d8a96; }
+/* Current page tab: the olive-500 underline was 2.8:1; olive-700 (same accent, darker step) is 5.2:1. */
+.page-tabs [aria-current='page'], .page-tabs [aria-selected='true'] { border-bottom-color: var(--olive-700); }
+/* A community post's title is the h1 of its own page, at the card's h3 size. */
+.as-h3 { font-size: var(--fs-xl); }

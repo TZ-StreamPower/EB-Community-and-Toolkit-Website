@@ -1,9 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useDemo } from '../store/demo';
-import { Avatar, BrandMark, Dialog, Icon, Toast } from './ui';
+import { Avatar, BrandMark, Dialog, Icon, Toast, useModalFocus } from './ui';
 import { backgrounds, botanicals, url } from '../data/illustrations';
-import { TransitionOutlet, useSiteMotion } from '../motion/site';
+import { finishReveals, TransitionOutlet, useSiteMotion } from '../motion/site';
+
+/** Skip link: focus the one <main> and scroll it into view without touching the hash route. */
+function skipToMain(e: ReactMouseEvent<HTMLAnchorElement>) {
+  e.preventDefault();
+  const main = document.getElementById('main');
+  if (!main) return;
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+}
 
 /* Scenery sits behind the top of each section, faded, so content stays first. */
 const scenery: [RegExp, keyof typeof backgrounds, (keyof typeof botanicals)?][] = [
@@ -51,6 +60,7 @@ export function Layout() {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const loc = useLocation();
+  const menuBtn = useRef<HTMLButtonElement>(null);
   const motion = useSiteMotion(settings);
   // the path whose page is on screen; it trails loc.pathname while a transition covers the screen
   const [shownPath, setShownPath] = useState(loc.pathname);
@@ -76,17 +86,37 @@ export function Layout() {
     root.style.setProperty('--text-scale', String(settings.textScale));
   }, [settings]);
 
+  // switching Simple View or Reduce motion on mid-reveal stops it at once (OS changes too)
+  useEffect(() => {
+    if (motion.reducedMotion || motion.variant === 'C') finishReveals();
+  }, [motion]);
+
   useEffect(() => {
     setMenuOpen(false);
     setAccountOpen(false);
   }, [loc.pathname]);
+
+  // the narrow-screen menu is a plain disclosure: Esc closes it and focus goes back to its button
+  useEffect(() => {
+    if (!menuOpen) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuBtn.current?.focus();
+    };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [menuOpen]);
 
   // scroll and focus move when the new page is actually shown (under the transition's cover).
   // A link with an anchor (e.g. /showcase#partner) lands on that section instead of the top.
   useEffect(() => {
     if (shownPath !== loc.pathname) return;
     const title = titles.find(([re]) => re.test(shownPath))?.[1] ?? 'Page not found';
-    document.title = `${title} · EB Community (prototype)`;
+    // 2.4.2: a record page names the record, so tabs and history tell two designs apart
+    const detail = /^\/(community\/(?!new)[^/]+|co-create\/projects\/[^/]+|toolkit\/(?!manage)[^/]+(\/manage)?)$/.test(shownPath);
+    const h1 = detail ? document.querySelector('main h1')?.textContent?.trim() : '';
+    document.title = `${h1 && h1 !== title ? `${h1} · ` : ''}${title} · EB Community (prototype)`;
     const target = loc.hash.length > 1 ? document.getElementById(decodeURIComponent(loc.hash.slice(1))) : null;
     if (target) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
@@ -98,9 +128,14 @@ export function Layout() {
     }
   }, [shownPath, loc.pathname, loc.hash]);
 
+  const a11yRef = useRef<HTMLElement>(null);
+  useModalFocus(a11yOpen, a11yRef, () => setA11yOpen(false));
+
   return (
     <>
-      <a className="skip-link" href="#main">Skip to main content</a>
+      {/* HashRouter reads "#main" as a route (it showed "page not found"), so the link moves focus
+          itself and leaves the URL, the page and the history alone. */}
+      <a className="skip-link" href="#main" onClick={skipToMain}>Skip to main content</a>
       <div className="prototype-strip">
         <div className="container">
           <span><b>Prototype</b><span className="strip-long"> · UCL FGTDD student project. People, organisations, reviews and contacts are mock data. Not a live service and not medical advice.</span><span className="strip-short"> · mock data, not medical advice</span></span>
@@ -113,17 +148,21 @@ export function Layout() {
       <header className="site-header">
         <div className="container">
           <Link to="/" className="brand"><BrandMark /> EB Community</Link>
-          <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main">
+          <nav id="main-nav" className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main">
             <ul>
               {nav.map((n) => (
-                <li key={n.to}><NavLink to={n.to} end={n.end}>{n.label}</NavLink></li>
+                <li key={n.to}><NavLink to={n.to} end={n.end} onClick={() => setMenuOpen(false)}>{n.label}</NavLink></li>
               ))}
             </ul>
           </nav>
           <div className="header-tools">
             <div className="view-toggle" role="group" aria-label="Information density">
-              <button className="btn btn-secondary btn-sm" aria-pressed={settings.view === 'simple'} onClick={() => setSettings({ view: settings.view === 'simple' ? 'standard' : 'simple' })}>
-                <Icon name="eye" size={16} /> <span className="label-text">{settings.view === 'simple' ? 'Simple View on' : 'Simple View'}</span>
+              {/* 4.1.2: one stable name, "Simple View", with the state in aria-pressed. On phones the
+                  full words stay in the accessible name and the button shows "Simple" (2.5.3). */}
+              <button className="btn btn-secondary btn-sm view-btn" aria-pressed={settings.view === 'simple'} onClick={() => setSettings({ view: settings.view === 'simple' ? 'standard' : 'simple' })}>
+                <Icon name={settings.view === 'simple' ? 'check' : 'eye'} size={16} />
+                <span className="label-text">Simple View</span>
+                <span className="label-short" aria-hidden="true">Simple</span>
               </button>
             </div>
             <button className="icon-btn a11y-btn" onClick={() => setA11yOpen(true)} aria-label="Accessibility settings"><Icon name="settings" /></button>
@@ -141,7 +180,7 @@ export function Layout() {
                 </div>
               )}
             </div>
-            <button className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+            <button ref={menuBtn} className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
           </div>
         </div>
       </header>
@@ -163,7 +202,7 @@ export function Layout() {
 
       <footer className="site-footer">
         <div className="container">
-          <div className="grid">
+          <nav className="grid" aria-label="Footer">
             <div>
               <Link to="/" className="brand" style={{ marginBottom: 12 }}><BrandMark /> EB Community</Link>
               <p>A shared space for everyday life, creativity and practical support.</p>
@@ -193,7 +232,7 @@ export function Layout() {
                 <li><button className="btn-quiet btn btn-sm" style={{ padding: 0, color: 'var(--ink-soft)', fontWeight: 400, fontSize: 'inherit' }} onClick={() => setAboutOpen(true)}>Community guidelines</button></li>
               </ul>
             </div>
-          </div>
+          </nav>
           <p className="xs muted" style={{ marginTop: 32 }}>Community experience is not medical advice. Prototype by Selina Qiu, Tony Zhang, Evelyn Xu, Harper Jin and James Liu · UCL MSc Disability, Design and Innovation · FGTDD</p>
         </div>
       </footer>
@@ -201,10 +240,10 @@ export function Layout() {
       {a11yOpen && (
         <>
           <div className="dialog-backdrop" onClick={() => setA11yOpen(false)} />
-          <aside className="drawer" role="dialog" aria-modal="true" aria-label="Accessibility settings">
+          <aside className="drawer" role="dialog" aria-modal="true" aria-label="Accessibility settings" ref={a11yRef}>
             <div className="row between" style={{ marginBottom: 24 }}>
               <h3 style={{ margin: 0 }}>Accessibility</h3>
-              <button className="icon-btn" onClick={() => setA11yOpen(false)} aria-label="Close" autoFocus><Icon name="close" /></button>
+              <button className="icon-btn" onClick={() => setA11yOpen(false)} aria-label="Close"><Icon name="close" /></button>
             </div>
             <div className="stack">
               <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
