@@ -1,3 +1,5 @@
+**[前期 Fig.04–06 原画板和 Fig.07–08 复原稿](originals/README.md)**　[直接查看原图 PDF](originals/Originals.pdf)
+
 # Slides 08–15
 
 **Yichen、Yiran 从 [逐页说明](Slides.pdf) 开始。** 英文投影标题采用本版，Tony [中英文讲稿](../print/Pitch.pdf) 中的问句保留作口述提示。现场打开 [预览 B](https://tz-streampower.github.io/EB-Community-and-Toolkit-Website/preview-a11y/#/toolkit?q=grip)。

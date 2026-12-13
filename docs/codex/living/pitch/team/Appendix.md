@@ -1,3 +1,5 @@
+**[前期 Fig.04–06 原画板和 Fig.07–08 复原稿](originals/README.md)**　[直接查看原图 PDF](originals/Originals.pdf)
+
 # 图解的来源与使用
 
 本次提供 9 张英文图。SVG 适合在 Figma 中修改文字与线条，PNG 适合直接插入，PDF 保留矢量供放大。每张按 16:9 输出。图解代码位于 figures/draw.mjs。运行 node draw.mjs 可以重建 SVG。当前 PDF 和 PNG 已经导出，换过文字后需重新导出对应版本。
