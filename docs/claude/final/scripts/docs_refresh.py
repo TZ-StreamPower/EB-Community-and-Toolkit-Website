@@ -32,7 +32,7 @@ q=insert_after(p); set_runs(q,['•  ','Offline backup · 离线备份',f' {OFF}
 p=find(d,'Cue · 操作 Live demo once'); set_runs(p,['•  ','Cue · 操作',' Live demo once: grip results → open 001 → Find someone nearby → Back to this design. Each click answers at once; a page heading rises once on its first visit (under 1 s), never on Back. If a click stalls, switch to the stills or the offline backup. Move to 12 by 3:30.'])
 p=find(d,'Open the demo URL on the presenting laptop'); set_text(p,f'•  Open {SITE} on the presenting laptop and on the venue network. Unzip the offline backup on the same laptop.')
 p=find(d,'Do not open the site root'); set_text(p,'•  Use the site root only. Do not open /preview/, /preview-a11y/, /preview-a11y-b/ or the /pre-*/ archives during the pitch.')
-q=insert_after(p); set_text(q,'•  The screenshots were taken on Preview B (b9388bb). The root serves the same page code, so they match what you will show.')
+q=insert_after(p); set_text(q,'•  Slide stills were taken on Preview B (b9388bb); the pages they show are unchanged on the root. Full pages were recaptured on the root.')
 if P34:
     q2=insert_after(q); set_text(q2,'•  Slide 13 or 15 (optional): Showcase → “What comes back, and the next workshop” shows give and get back for members, makers and partners.')
 d.save(OUT+'Tony-PPT-Handoff.docx')
