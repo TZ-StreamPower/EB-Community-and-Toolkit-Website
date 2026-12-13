@@ -1,65 +1,40 @@
 import numpy as np, wave
-SR=44100; BPM=104; beat=60/BPM; bar=4*beat
-DUR=62.7
-N=int(SR*(DUR+1)); out=np.zeros(N,np.float32)
+SR=44100; DUR=62.7; N=int(SR*DUR); out=np.zeros((N,2),np.float32)
 def midi(m): return 440*2**((m-69)/12)
-def pluck(f,t0,dur,amp):
-    n=int(dur*SR); t=np.arange(n)/SR
-    s=np.zeros(n,np.float32)
-    for h,a in [(1,1),(2,.5),(3,.28),(4,.15),(5,.08),(6,.05)]:
-        s+=a*np.sin(2*np.pi*f*h*t)*np.exp(-t*(3.2+h*1.6))
-    s*=np.minimum(1,t/0.004)
+rng=np.random.default_rng(7)
+def tone(f,t0,dur,amp,pan=0.5,att=1.2,rel=1.8):
+    n=int((dur+rel)*SR); t=np.arange(n)/SR
+    det=[0,-0.12,0.1]  # slow chorus
+    s=sum(np.sin(2*np.pi*f*(1+d/100)*t+rng.uniform(0,6))*(1 if i==0 else .5) for i,d in enumerate(det))
+    s+=0.18*np.sin(2*np.pi*2*f*t)   # soft second harmonic only
+    env=np.clip(t/att,0,1)**1.5*np.where(t<dur,1,np.exp(-(t-dur)/rel*2.5))
+    s*=env*amp
     i=int(t0*SR); e=min(N,i+n)
-    if e>i: out[i:e]+=amp*s[:e-i]
-def pad(f,t0,dur,amp):
-    n=int(dur*SR); t=np.arange(n)/SR
-    s=(np.sin(2*np.pi*f*t)+.3*np.sin(2*np.pi*2*f*t)+.12*np.sin(2*np.pi*3*f*t))
-    env=np.minimum(1,t/0.25)*np.minimum(1,(dur-t)/0.4)
-    i=int(t0*SR); e=min(N,i+n)
-    if e>i: out[i:e]+=amp*(s*env)[:e-i]
-rng=np.random.default_rng(3)
-def shaker(t0,amp):
-    n=int(0.09*SR); t=np.arange(n)/SR
-    s=rng.standard_normal(n)*np.exp(-t*55); s=np.diff(np.concatenate([[0],s]))  # bright
-    i=int(t0*SR); e=min(N,i+n)
-    if e>i: out[i:e]+=amp*s[:e-i]
-def kick(t0,amp):
-    n=int(0.25*SR); t=np.arange(n)/SR
-    f=48+60*np.exp(-t*30); s=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*14)
-    i=int(t0*SR); e=min(N,i+n)
-    if e>i: out[i:e]+=amp*s[:e-i]
-# C G Am F  (and a lift: F G C C at section ends)
-chords={'C':[60,64,67],'G':[55,59,62],'Am':[57,60,64],'F':[53,57,60],'Dm':[50,53,57],'Em':[52,55,59]}
-prog=['C','G','Am','F']*2+['F','G','Em','Am','Dm','G','C','C']
-patt=[0,2,1,2, 0,2,1,2]  # arpeggio index per eighth
-mel=[None]*0
-nb=int(DUR/bar)+1
-for b in range(nb):
-    ch=prog[b%len(prog)]; notes=chords[ch]; t0=b*bar
-    section=b//8
-    pad(midi(notes[0]-12),t0,bar,0.10)
-    pad(midi(notes[0]-24),t0,bar,0.07)
-    for k in range(8):
-        n=notes[patt[k]]+(12 if k in(3,7) else 0)
-        pluck(midi(n+12),t0+k*beat/2,0.9,0.16 if k%2==0 else 0.11)
-    if b>=2:
-        for k in range(8):
-            if k%2==1: shaker(t0+k*beat/2,0.05)
-        kick(t0,0.35); kick(t0+2*beat,0.28)
-    # simple whistle-like melody in sections 2+
-    if section>=1 and b<nb-2:
-        top=notes[2]+12
-        for k,(off,d) in enumerate([(0,1.5),(1.5,.5),(2,1),(3,1)]):
-            m=top+[0,2,-1,0][k] if k else top
-            m=max(min(m,84),67)
-            pad(midi(m+12),t0+off*beat,d*beat*0.95,0.035)
-out=out[:int(SR*DUR)]
-# gentle reverb: few delays
-for dly,g in [(0.031,.25),(0.047,.2),(0.071,.15),(0.113,.1)]:
-    d=int(dly*SR); out[d:]+=g*out[:-d]
-t=np.arange(len(out))/SR
-out*=np.minimum(1,t/1.5)*np.minimum(1,(DUR-t)/3.0)
-out/=np.max(np.abs(out))*1.12
-st=np.stack([out,np.roll(out,int(0.012*SR))*0.96],1)
-with wave.open('/tmp/mus/music.wav','wb') as w:
-    w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((st*32767).astype(np.int16).tobytes())
+    if e>i:
+        out[i:e,0]+=s[:e-i]*(1-pan); out[i:e,1]+=s[:e-i]*pan
+# slow: 4.8 s per chord, Fmaj7 - Cadd9/E - Dm7 - Bbmaj7 ... warm, unresolved, calm
+B=4.8
+prog=[[41,53,57,60,64],[40,52,55,62,64],[38,50,57,60,65],[34,50,57,62,65]]
+for k in range(int(DUR/B)+1):
+    ch=prog[k%4]; t0=k*B
+    tone(midi(ch[0]),t0,B,0.20,0.5,0.8,1.5)          # bass
+    for j,m in enumerate(ch[1:]):
+        tone(midi(m),t0+0.08*j,B,0.075,0.3+0.13*j,1.6,2.0)
+# low-pass (one-pole x3) to remove any brightness
+def lp(x,fc):
+    a=np.exp(-2*np.pi*fc/SR); y=np.empty_like(x); z=0.0
+    from scipy.signal import lfilter
+    return lfilter([1-a],[1,-a],x)
+try:
+    import scipy
+    for c in range(2):
+        for _ in range(3): out[:,c]=lp(out[:,c],1800)
+except ImportError:
+    print('no scipy')
+# soft reverb via delays
+for dly,g in [(0.053,.3),(0.089,.25),(0.131,.2),(0.197,.15),(0.263,.1)]:
+    d=int(dly*SR); out[d:,0]+=g*out[:-d,1]; out[d:,1]+=g*out[:-d,0]
+t=np.arange(N)/SR; fade=(np.minimum(1,t/2.5)*np.minimum(1,(DUR-t)/3.5))[:,None]
+out*=fade; out/=np.max(np.abs(out))*1.15
+with wave.open('/tmp/mus/music2.wav','wb') as w:
+    w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes())
