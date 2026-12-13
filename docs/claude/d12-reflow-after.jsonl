@@ -1,0 +1,43 @@
+{"w":"320","cond":"normal","route":"/","over":0,"culprits":[],"heads":"123333332233"}
+{"w":"320","cond":"normal","route":"/community","over":0,"culprits":[],"heads":"12333333"}
+{"w":"320","cond":"normal","route":"/community/new","over":0,"culprits":[],"heads":"12222"}
+{"w":"320","cond":"normal","route":"/co-create","over":0,"culprits":[],"heads":"1233332333"}
+{"w":"320","cond":"normal","route":"/co-create/projects/pr-1","over":0,"culprits":[],"heads":"1222222"}
+{"w":"320","cond":"normal","route":"/toolkit","over":0,"culprits":[],"heads":"122343"}
+{"w":"320","cond":"normal","route":"/toolkit/r-1","over":0,"culprits":[],"heads":"122232232333333332333"}
+{"w":"320","cond":"normal","route":"/toolkit/r-5","over":0,"culprits":[],"heads":"122322323"}
+{"w":"320","cond":"normal","route":"/toolkit/manage","over":0,"culprits":[],"heads":"123332332333"}
+{"w":"320","cond":"normal","route":"/toolkit/r-1/manage","over":0,"culprits":[],"heads":"1222222222"}
+{"w":"320","cond":"normal","route":"/resources","over":0,"culprits":[],"heads":"123333333332"}
+{"w":"320","cond":"normal","route":"/showcase","over":0,"culprits":[],"heads":"1232223333"}
+{"w":"320","cond":"normal","route":"/me","over":0,"culprits":[],"heads":"1222"}
+{"w":"320","cond":"spacing","route":"/","over":0,"culprits":[],"heads":"123333332233"}
+{"w":"320","cond":"spacing","route":"/community","over":0,"culprits":[],"heads":"12333333"}
+{"w":"320","cond":"spacing","route":"/community/new","over":0,"culprits":[],"heads":"12222"}
+{"w":"320","cond":"spacing","route":"/co-create","over":0,"culprits":[],"heads":"1233332333"}
+{"w":"320","cond":"spacing","route":"/co-create/projects/pr-1","over":0,"culprits":[],"heads":"1222222"}
+{"w":"320","cond":"spacing","route":"/toolkit","over":0,"culprits":[],"heads":"122343"}
+{"w":"320","cond":"spacing","route":"/toolkit/r-1","over":0,"culprits":[],"heads":"122232232333333332333"}
+{"w":"320","cond":"spacing","route":"/toolkit/r-5","over":0,"culprits":[],"heads":"122322323"}
+{"w":"320","cond":"spacing","route":"/toolkit/manage","over":0,"culprits":[],"heads":"123332332333"}
+{"w":"320","cond":"spacing","route":"/toolkit/r-1/manage","over":0,"culprits":[],"heads":"1222222222"}
+{"w":"320","cond":"spacing","route":"/resources","over":0,"culprits":[],"heads":"123333333332"}
+{"w":"320","cond":"spacing","route":"/showcase","over":0,"culprits":[],"heads":"1232223333"}
+{"w":"320","cond":"spacing","route":"/me","over":0,"culprits":[],"heads":"1222"}
+{"w":"1280","cond":"root200","route":"/","over":0,"culprits":[],"heads":"123333332233"}
+{"w":"1280","cond":"root200","route":"/community","over":0,"culprits":[],"heads":"12333333"}
+{"w":"1280","cond":"root200","route":"/community/new","over":0,"culprits":[],"heads":"12222"}
+{"w":"1280","cond":"root200","route":"/co-create","over":0,"culprits":[],"heads":"1233332333"}
+{"w":"1280","cond":"root200","route":"/co-create/projects/pr-1","over":0,"culprits":[],"heads":"1222222"}
+{"w":"1280","cond":"root200","route":"/toolkit","over":0,"culprits":[],"heads":"12332343"}
+{"w":"1280","cond":"root200","route":"/toolkit/r-1","over":0,"culprits":[],"heads":"122232232333333332333"}
+{"w":"1280","cond":"root200","route":"/toolkit/r-5","over":0,"culprits":[],"heads":"122322323"}
+{"w":"1280","cond":"root200","route":"/toolkit/manage","over":0,"culprits":[],"heads":"123332332333"}
+{"w":"1280","cond":"root200","route":"/toolkit/r-1/manage","over":0,"culprits":[],"heads":"1222222222"}
+{"w":"1280","cond":"root200","route":"/resources","over":0,"culprits":[],"heads":"123333333332"}
+{"w":"1280","cond":"root200","route":"/showcase","over":0,"culprits":[],"heads":"1232223333"}
+{"w":"1280","cond":"root200","route":"/me","over":0,"culprits":[],"heads":"1222"}
+{"skip":"/","ok":true,"before":{"url":"http://127.0.0.1:8771/#/","h1":"Welcome to our community","hist":2},"after":{"url":"http://127.0.0.1:8771/#/","h1":"Welcome to our community","hist":2,"active":"main"},"next":"INPUT  inMain=true"}
+{"skip":"/toolkit?skill=3d","ok":true,"before":{"url":"http://127.0.0.1:8771/#/toolkit?skill=3d&sel=r-1","h1":"Toolkit","hist":3},"after":{"url":"http://127.0.0.1:8771/#/toolkit?skill=3d&sel=r-1","h1":"Toolkit","hist":3,"active":"main"},"next":"A Find & use resources inMain=true"}
+{"skip":"/toolkit/r-1","ok":true,"before":{"url":"http://127.0.0.1:8771/#/toolkit/r-1","h1":"Adjustable drawing-tool holder","hist":4},"after":{"url":"http://127.0.0.1:8771/#/toolkit/r-1","h1":"Adjustable drawing-tool holder","hist":4,"active":"main"},"next":"A Toolkit inMain=true"}
+{"skip":"/toolkit/manage","ok":true,"before":{"url":"http://127.0.0.1:8771/#/toolkit/manage","h1":"Contribute & manage","hist":5},"after":{"url":"http://127.0.0.1:8771/#/toolkit/manage","h1":"Contribute & manage","hist":5,"active":"main"},"next":"A Find & use resources inMain=true"}

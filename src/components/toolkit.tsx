@@ -6,7 +6,7 @@ import { toolkitNo } from '../data/labels';
 import type { MakingStep, Material, Resource, ResourceContent, ResourceFeedback, ReviewState } from '../data/types';
 import { memberById, useDemo } from '../store/demo';
 import { resources as seedResources } from '../data/seed';
-import { Dialog, gbp, Icon, Notice, Placeholder, VoiceButton } from './ui';
+import { Dialog, gbp, Icon, Notice, Placeholder, useModalFocus, VoiceButton } from './ui';
 
 // Picture for a toolkit record. Seeded records are mapped one by one so each picture matches
 // its content; a record documented during the demo gets the shared sketching scene. Matching
@@ -156,16 +156,7 @@ export function SavedResourcesDrawer({ open, onClose, onShowOnlySaved }: { open:
   const savedIds = useDemo((s) => s.savedResourceIds);
   const toggle = useDemo((s) => s.toggleSaveResource);
   const ref = useRef<HTMLElement>(null);
-  const close = useRef(onClose);
-  useEffect(() => { close.current = onClose; });
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.activeElement as HTMLElement | null;
-    ref.current?.querySelector<HTMLElement>('button')?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); };
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('keydown', onKey); previous?.focus(); };
-  }, [open]);
+  useModalFocus(open, ref, onClose);
   if (!open) return null;
   const saved = savedIds.map((id) => resources.find((r) => r.id === id && r.public)).filter((r): r is Resource => !!r);
   return createPortal(

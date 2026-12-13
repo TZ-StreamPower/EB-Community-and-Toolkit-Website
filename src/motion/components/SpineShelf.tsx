@@ -12,7 +12,7 @@
    inner counter-scale), and dimming is the opacity of two layers, so a frame never needs
    layout or a filter repaint. */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { clock, clamp, rng } from '../core/clock';
 import { Spring } from '../core/spring';
 import type { MotionTokens } from '../tokens';
@@ -46,6 +46,7 @@ interface Props {
 const pad = (n: number) => String(n).padStart(3, '0');
 
 export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor = 0.5, startAsList = false, onActiveChange, idPrefix }: Props) {
+  const uid = useId();
   const activeCb = useRef(onActiveChange);
   activeCb.current = onActiveChange;
   const viewport = useRef<HTMLDivElement>(null);
@@ -300,14 +301,19 @@ export function SpineShelf({ items, tokens, label, initial = 0, onOpen, anchor =
                 id={idPrefix ? idPrefix + it.id : undefined}
                 tabIndex={i === active ? 0 : -1}
                 aria-current={i === active ? 'true' : undefined}
-                aria-label={`${it.title}, ${it.kind}, ${i + 1} of ${n}${i === active ? '. Press Enter to open' : ''}`}
+                /* 2.5.3: the name is the words on the spine (title, then its number), so a voice
+                   command that says what is on screen picks this card; type, position and the
+                   Enter hint are the description instead */
+                aria-label={`${it.title} ${it.num ?? pad(i + 1)}`}
+                aria-describedby={`${uid}-d${i}`}
                 onClick={() => onCardClick(i)}
               >
+                <span hidden id={`${uid}-d${i}`}>{`${it.kind}, ${i + 1} of ${n}${i === active ? '. Press Enter to open' : ''}`}</span>
                 <span className="m-spine-inner" aria-hidden="true">
                   <img className="m-spine-mono" src={it.src} alt="" draggable={false} />
                   <img className="m-spine-colour" src={it.src} alt="" draggable={false} />
                   <span className="m-spine-shade" />
-                  <span className="m-spine-label">{it.title}</span>
+                  <span className="m-spine-label">{it.title}</span>{' '}
                   <span className="m-spine-num">{it.num ?? pad(i + 1)}</span>
                 </span>
               </button>

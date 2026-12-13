@@ -5,12 +5,30 @@
    - Masked typography (REF-01): on every page the main heading rises letter by letter from
      its own line mask, and section headings do the same the first time they scroll into view.
    - The core design flows (create a post, the project workspace, toolkit editing) get no
-     heading motion, so they stay quick to work in. */
+     heading motion, so they stay quick to work in.
+
+   D12 / Codex brief, P0 (13 Dec): two versions for Tony to compare.
+   - Version A (default build): every navigation is instant. No heading reveal on any page,
+     including first visits, Back/Forward, search and the grip → maker path. Motion stays only
+     inside components the person drives themselves (the archive shelf, the Showcase fan),
+     and there only as state feedback.
+   - Version B (build with VITE_MOTION=B): A, plus the masked heading on a page's first visit
+     in the session, reached by a link (not Back/Forward), in Standard View only.
+   Simple View, the site's Reduce motion and the OS setting each switch every reveal off, and
+   turning any of them on finishes a reveal that is running. */
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useLocation, useOutlet } from 'react-router-dom';
+import { useLocation, useNavigationType, useOutlet } from 'react-router-dom';
 import { clock } from './core/clock';
 import { variants, type MotionTokens } from './tokens';
+
+/** 'A' = instant navigation everywhere (default); 'B' = A plus a first-visit heading reveal. */
+export const siteMotionVersion: 'A' | 'B' = import.meta.env.VITE_MOTION === 'B' ? 'B' : 'A';
+
+/** Finish every heading reveal that is still running (used when Simple View or Reduce motion turns on). */
+export function finishReveals() {
+  document.querySelectorAll<HTMLElement>('.m-revealing').forEach((h) => h.getAnimations({ subtree: true }).forEach((a) => a.finish()));
+}
 
 /** Routes where work happens: no heading motion there. */
 const workflow = [/^\/community\/new/, /^\/co-create\/projects\//, /^\/toolkit\/manage/, /^\/toolkit\/[^/]+\/manage/];
@@ -113,13 +131,21 @@ function revealPage(t: MotionTokens) {
   return () => io.disconnect();
 }
 
+/** Paths already shown in this session: a page's entrance is never replayed. */
+const seen = new Set<string>();
+
 /** Renders the route's page. On a new path it reports the swap and plays the heading reveal. */
 export function TransitionOutlet({ tokens, onSwap }: { tokens: MotionTokens; onSwap: (path: string) => void }): ReactNode {
   const loc = useLocation();
+  const navType = useNavigationType();
   const outlet = useOutlet();
   useEffect(() => {
     onSwap(loc.pathname);
-    if (isWorkflow(loc.pathname)) return;
+    const initialLoad = seen.size === 0;
+    const firstVisit = !seen.has(loc.pathname);
+    seen.add(loc.pathname);
+    if (siteMotionVersion !== 'B' || tokens.variant === 'C' || tokens.reducedMotion) return;
+    if (isWorkflow(loc.pathname) || (navType === 'POP' && !initialLoad) || !firstVisit) return;
     let stop: () => void = () => undefined;
     // wait one frame so the page is laid out and scrolled to the top
     const raf = requestAnimationFrame(() => (stop = revealPage(tokens)));

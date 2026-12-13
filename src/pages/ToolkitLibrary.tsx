@@ -225,11 +225,11 @@ export default function ToolkitLibrary() {
             </button>
           </h2>
           <div id="refine-panel" className="panel stack tk-refine-panel" data-open={refineOpen} data-simple={view === 'simple'} style={{ padding: 'var(--s4)' }}>
-            <div><h4>Resource type</h4><ul className="side-list">
+            <div><h3 className="as-h4">Resource type</h3><ul className="side-list">
               {types.map((t) => { const n = count({ type: t }); return <li key={t}><button aria-pressed={type === t} disabled={n === 0 && type !== t} onClick={() => set({ type: type === t ? null : t })}>{resourceTypeLabel[t]}<span className="tk-count">{n}</span></button></li>; })}
             </ul></div>
             <hr />
-            <div><h4>Review status</h4><ul className="side-list">
+            <div><h3 className="as-h4">Review status</h3><ul className="side-list">
               {reviewGroups.map((g) => { const n = count({ review: g }); return <li key={g}><button aria-pressed={review === g} disabled={n === 0 && review !== g} onClick={() => set({ review: review === g ? null : g })}>{g}<span className="tk-count">{n}</span></button></li>; })}
             </ul></div>
             <hr />

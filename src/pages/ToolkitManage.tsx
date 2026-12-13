@@ -289,14 +289,14 @@ export default function ToolkitManage() {
       <h2 id="record-title" tabIndex={-1} style={{ fontSize: 'var(--fs-2xl)', marginBottom: 'var(--s4)' }}>{res.title}</h2>
       <div className="with-aside">
         <nav className="panel sticky" aria-label="Record sections">
-          <h4>Record sections</h4>
+          <h2 className="as-h4">Record sections</h2>
           <p className="xs muted">{toolkitNo(res.id)} · Draft {d.version} · <span className={`status ${d.review}`} style={{ padding: '0 8px' }}>{stateLabel}</span></p>
           <ul className="side-list">{sections.map((t, i) => <li key={t}><a href={`#sec-${i + 1}`} onClick={(e) => { e.preventDefault(); document.getElementById(`sec-${i + 1}`)?.scrollIntoView({ behavior: 'smooth' }); }}>0{i + 1} {t}{toFill[i] > 0 && <span className="tag risk tk-count">{toFill[i]} to fill in</span>}</a></li>)}</ul>
           {/* A shortcut to the action bar, which comes after the whole form in the page order. Always shown on narrow screens;
               on wide screens (where the bar is on screen anyway) it appears when it gets keyboard focus. */}
           <p className="xs tk-skip-actions" style={{ margin: 'var(--s2) 0 0' }}><a href="#draft-actions" onClick={(e) => { e.preventDefault(); document.getElementById('draft-actions')?.scrollIntoView({ block: 'nearest' }); document.getElementById('draft-primary')?.focus({ preventScroll: true }); }}>Save, preview and submit</a></p>
           <hr />
-          <h4>One shared record</h4>
+          <h2 className="as-h4">One shared record</h2>
           <p className="xs">You are editing the files and guidance people find in the library.</p>
           <p className="xs">The public record stays at <b>{res.public?.version ?? 'none'}</b> while this revision is a draft.</p>
           <Link className="btn btn-secondary btn-sm btn-block" to={`/toolkit/${res.id}?preview=draft`}>Preview user view</Link>
