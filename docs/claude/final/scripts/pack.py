@@ -10,6 +10,8 @@ for r in body:
     if r[4].startswith('Preview B'):
         r[4]=r[4].replace('Preview B · b9388bb',f'Site root {ROOT_SHA} (captured on Preview B b9388bb, same page code)')
         r[5]=r[5].replace(SITE+'preview-a11y/',SITE)
+    if r[0].startswith('2-full-pages/'):
+        r[4]=f'Site root {ROOT_SHA} · recaptured 13 Dec (footer now has Next workshop)'
 with open(f'{WORK}/index.csv','w',encoding='utf-8-sig',newline='') as f: csv.writer(f).writerows([hdr]+body)
 css='''@page{size:A4 landscape;margin:12mm} body{font-family:Arial,"Noto Sans CJK SC",sans-serif;color:#000;font-size:9pt}
 h1{font-size:16pt;margin:0 0 4px} p{margin:2px 0} table{border-collapse:collapse;width:100%;margin-top:6px} td{border:1px solid #000;padding:1px 4px;font-size:7.5pt}
