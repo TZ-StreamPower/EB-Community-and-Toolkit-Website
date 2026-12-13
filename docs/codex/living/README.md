@@ -1,3 +1,5 @@
+**[新版讲稿与 PPT 交接](pitch/print/README.md)**　预览已更新为 B 版。
+
 # EB · Living Design Documentation
 
 **13 Dec · [D14 最新答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　演示选 preview-a11y A（90d02df）。以下为 12 日历史记录，旧版测量和讲稿请勿混用。

@@ -1,3 +1,5 @@
+**[新版黑白讲稿与 PPT 交接](print/README.md)**　演示使用预览 B。以下 A 版为历史资料。
+
 # D14 · Pitch handoff / 13 December 2026
 
 **Use this set for slides 8–15.** Jiaying 01–03 / 7 min → Tony 04–06 / 7 min. No changes to the product or deployment. Older Tony notes and D12–13 results are historical. The selected demo is [Preview A](https://tz-streampower.github.io/EB-Community-and-Toolkit-Website/preview-a11y/#/toolkit?q=grip), source 90d02df, deployment f99c2c9. Preselect 001. Local snapshot verified. Check public reachability before presenting.
