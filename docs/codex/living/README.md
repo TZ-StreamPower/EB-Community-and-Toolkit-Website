@@ -4,7 +4,7 @@
 
 # EB · Living Design Documentation
 
-**13 Dec · 当前产品基线 main `33e676f` · 部署 `e7d5f0d` · [答辩英文讲稿与切页](Tony-04-06.md) · [D14 答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　根站已包含 #32、#33、#34；#35 是未合并的答辩资料与 62.63 秒演示视频，#36 是未合并的最终验证记录。以下 D01–D14 为历史记录，旧版测量和讲稿请勿当作当前结论。
+**14 Dec · 当前产品基线 main `33e676f` · 部署 `e7d5f0d` · [答辩英文讲稿与切页](Tony-04-06.md) · [D14 答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　根站未变；#35 已前进到 `9ce340b`，新增 v3–v8 讲稿迭代、运行表和 Q&A Playbook，仍未合并且不改产品代码。#36 仍是未合并的最终验证记录。D01–D18 及旧讲稿保留为历史，当前答辩口径见 D19。
 
 **2026-12-12 · D01–D12 · [D12 无障碍执行规范](wcag/README.md) · [Claude 最新交接](Claude-brief-review.md)**　[英文讲稿与切页提示](Tony-04-06.md) · [任务、服务与资产](Delivery.md) · [回归脚本](audit.cjs)
 
@@ -150,3 +150,35 @@
 | `de99760` | 23:49 | #35 final music option A | D17-C/D |
 
 以上每个 SHA 只列一次；同一提交同时支撑多个 A–F 工作时，通过“记录位置”交叉引用，不重复计数。`b44b9e6` 已在 D13，故不再列入。
+
+## D19 · 2026-12-14 · #35 讲稿 v3–v8、运行表与 Q&A
+
+截至 14 Dec 23:50 GMT，main 仍为 `33e676f`，gh-pages 仍为 `e7d5f0d`，[#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) 远端头为 `88819d8`，[#36](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/36) 仍为 `3b62ad2`。唯一新增来源是开放的 [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35)：从已记录的 `de99760` 前进 12 个提交到 `9ce340b`。对比确认只修改两个 DOCX 并新增一个 DOCX：`Tony-Pitch-Script.docx`、`Slides-Check-and-Run-Sheet.docx`、`Tony-QA-Playbook.docx`；无 `src/`、依赖、public 资源或部署变化。
+
+| 工作 | 日期与负责人 | 设计依据 | 实际改动 | 验证方法与结果 | 遗留项 | PR / SHA |
+|---|---|---|---|---|---|---|
+| A · 无障碍口径 | 14 Dec · Tony / Claude / Codex | Evaluation 要用普通语言解释实际障碍，同时避免把 “reviewed against WCAG” 说成 “fully compliant” | v6–v8 把 Simple View 丢名、删除妨碍找 maker 的页间动画、plain-text / large-print guide 和未做真人测试连成一段；Q&A 明确不宣称完整合规 | 逐句对照 D15–D18：13/13 → 0/13 有原始证据；main 没有代码变化，因此未重复跑 `audit.cjs`，继续引用 `33e676f-audit-20261213.jsonl` | NVDA / VoiceOver、voice control、EB 当事人在状态不佳时的使用仍待验证 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `5a57908` · `c20986a` |
+| B · 设计原则与视觉取舍 | 14 Dec · Tony / Claude | 大叙事需要把界面决定还原为可复述的原则，而不是逐页报功能 | 讲稿明确五条：adapt rather than replace；she chooses who joins；the person with EB owns the brief；context travels with the file；open does not mean unchecked。Mackintosh / Mucha 试验保留为“温暖保留、外框移除”的取舍证据 | Claude v8、Q&A v2 和当前 `Tony-04-06.md` 交叉核对；五条原则均能对应 Maya、开关、goal、四步记录和 review 状态 | 这些原则仍基于纪录片、文献与内部设计，不是参与式共创结论 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `eacfb87` · `10de2db` · `c20986a` |
+| C · 平台与 Toolkit 旅程 | 14 Dec · Tony / Claude | 听众要先理解五个区域如何连接，再理解 “Check · Make · Adapt · Improve” 如何让全球文件在本地被接住 | v3–v5 多次调整 site map 与视频先后，最终把 Community、Co-create、Toolkit、Resources、Showcase 放入 62.63 秒旁白；Toolkit 段补四步和 “files travel, context does not” | 对比 12 个提交的最终 DOCX；视频本体和 main 未变，D18 已验证对应旅程。当前讲稿把视频固定在 04 的最后 1:02.63 | 最终 PPT 是否已按“视频在 16、四步在 17”换页待验证；真实跨城市复现仍未发生 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `be6d56a` · `1b82d6d` · `1a76818` · `9ce340b` |
+| D · 运营模型与互惠 | 14 Dec · Tony / Claude | 平台不能只展示需求和文件；需要回答谁持续投入、谁获得回报，以及帮助是否附带交换条件 | v6 新增 “Who keeps it going?”：平台是 bridge, not a shop；EB 当事人/照护者、makers、local partners 三方 give/get；提出 project grants / partnerships，不卖数据；帮助不取决于回馈 | 与 main #34 的 “What comes back” 和 proposed next workshop 对照，叙事一致；Q&A 增加 funding、volunteer time、partner value 和 success measures | 未与 DEBRA、maker space 或资助方达成协议；预算、治理、付费参与和 safeguarding 待验证 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `5a57908` · `9abf2ee` · `0156f84` |
+| E · 交接、QA 与版本 | 14 Dec · Claude / Codex | 答辩需要统一脚本、切页、fallback、Q&A 边界，并保留每次决策历史 | 新增 `Tony-QA-Playbook.docx`；run sheet 把视频、四步 Toolkit、evaluation、运营模型和 Maya closing 排入 14 分钟；#31 本轮仅追加 living 文档 | `git diff de99760..9ce340b` 仅 3 个 `docs/pitch/` 文件；#35、#31 均 mergeable，均未合并。main、gh-pages、#36 和其他开放 PR 无新 SHA | #35 的 base 仍是 `cda9ca3`；合并前需再次确认只含 docs/pitch。run sheet 同时写“/22”和 page 23，最终页码待 PPT 制作者统一 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `0156f84` · `8505192` · `c20986a` |
+| F · 讲稿与计时 | 14 Dec · Tony / Claude / Codex | Claude v8 加强了原则、运营模型和 closing，但把三段改为 3:10 / 1:45 / 2:10，与既定 3:30 / 2:00 / 1:30 冲突 | `Tony-04-06.md` 吸收 v8 与 Q&A 的核心内容，重新压回 3:30 / 2:00 / 1:30；更新 Slides 13–23 的硬切点、Jiaying 后的直接开场、视频 cue、15 秒删减、房间检查和 Q&A boundaries | 文字静态计数约 04=398、05=211、06=201 words（04 含视频旁白）；配合 62.63 秒视频可落在 7 分钟。旧稿保留在 #31 Git 历史 | 必须真人全速彩排；最终 PPT 的 slide 21/22/23 编号和 video insertion 仍待现场文件确认 | [#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) · [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `b40af85` · `9ce340b` |
+
+### D19 新增 SHA · 去重索引
+
+| SHA | 时间 GMT | 唯一归属与作用 |
+|---|---:|---|
+| `be6d56a` | 00:12 | Script v3：过渡与幽默；video 置于 page 16 |
+| `1b82d6d` | 00:19 | Script v4：site map 前置；中文移至末尾 |
+| `1a76818` | 00:27 | Script v5：site overview 并入视频；Toolkit 回到 page 17 |
+| `eacfb87` | 00:34 | 改回 Tony 的 Maya、solution library、Mackintosh / Mucha 表述 |
+| `10de2db` | 00:35 | Slide 14 开场改为 Tony 原句 |
+| `5a57908` | 01:05 | Script v6：plain-language accessibility；新增运营模型 |
+| `9abf2ee` | 01:20 | Script v7：运营模型不新增 slide；Maya 结尾重构 |
+| `0156f84` | 01:23 | 新增 Q&A Playbook |
+| `8505192` | 01:23 | Q&A wording fix |
+| `c20986a` | 01:42 | Script v8 / Q&A v2，对齐 Jiaying final transcript |
+| `b40af85` | 01:54 | 开场改为 design principles，不再点名 Jiaying |
+| `9ce340b` | 13:10 | Toolkit 增加 big-narrative reminders |
+
+以上 12 个 SHA 各记录一次。产品与部署 SHA 没有变化，因此本轮没有生成新的产品 audit 文件，也没有以旧结果冒充新运行结果。
