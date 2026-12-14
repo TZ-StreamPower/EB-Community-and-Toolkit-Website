@@ -1,0 +1,17 @@
+%% Development workflow, 12 December. Not the community service model.
+flowchart TD
+ M["Main · 稳定版本"] --> C["Claude Code"]
+ M --> X["Codex"]
+ C --> A["界面开发与视觉实现"]
+ C --> B["Toolkit 交互迭代"]
+ X --> D["UX Review 与质量校验"]
+ X --> E["Reference 与设计需求"]
+ A --> F["独立 PR"]
+ B --> F
+ D --> G["独立 PR"]
+ E --> G
+ F --> H{"文件冲突检查与交叉评审"}
+ G --> H
+ H -->|通过| I["合并至 Main"]
+ H -->|冲突| J["原负责人协调修改"]
+ J --> H
