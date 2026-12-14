@@ -4,11 +4,11 @@
 
 # EB · Living Design Documentation
 
-**13 Dec · [D14 最新答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　演示选 preview-a11y A（90d02df）。以下为 12 日历史记录，旧版测量和讲稿请勿混用。
+**13 Dec · 当前产品基线 main `33e676f` · 部署 `e7d5f0d` · [答辩英文讲稿与切页](Tony-04-06.md) · [D14 答辩交付](pitch/README.md) · [双语讲稿](pitch/Script.md) · [八页叙事](pitch/Strategy.md) · [证据册](pitch/Tony-Pitch-Book.pdf)**　根站已包含 #32、#33、#34；#35 是未合并的答辩资料与 62.63 秒演示视频，#36 是未合并的最终验证记录。以下 D01–D14 为历史记录，旧版测量和讲稿请勿当作当前结论。
 
 **2026-12-12 · D01–D12 · [D12 无障碍执行规范](wcag/README.md) · [Claude 最新交接](Claude-brief-review.md)**　[英文讲稿与切页提示](Tony-04-06.md) · [任务、服务与资产](Delivery.md) · [回归脚本](audit.cjs)
 
-今晚可演示版本选 PR #29 的 b31a830。main 0766151 已合入 #29 和 #30，与 b31a830 的文件树一致。线上部署另查。已在临时工作区组合两个版本，构建通过，两个宽度的任务均完成，自动无障碍扫描有未解决项。准备 PPT 时保留三张备用图。未完成真实试用、制造验证或真实联系。
+当前可演示版本为根站 main `33e676f`。本轮重新构建并复跑 `audit.cjs`：13 路由 × 390/1280、26/26 扫描无 axe 命中、横向溢出、坏图或页面异常，两组 journeys 通过。仍未完成 EB 当事人、照护者、读屏/语音控制使用者的真实试用，未完成制造复现、许可确认或真实联系。PPT 使用 #35 的视频时保留根站和静态截图作备用。
 
 ## 按决定追溯
 
@@ -60,3 +60,93 @@
 - [#28](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/28) Codex 23aad5f 为避免并行覆盖补交接、九张参考和范围检查，0dc6c13 对齐裁切见 D05，最终替图待 Tony 验收。
 - [#29](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/29) James 负责的 D06 实现源为 80f61ed，1e820f5 为同步点。核对提交图，[#30](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/30) e6cfde1 自检、0113de2 标注 A/B 修复、248564e 缩短转场并改名归 D08。验证及未决项见 D07–D12，合并节点不重复计数。
 - [#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) Codex 2d6c150 建档与讲稿、d155a63 动效反馈、7ef4c54 无障碍规范分别对应 D01–10、D11、D12，均为文档。
+
+## D15 · 2026-12-13 · #32 / #33 合并与 WCAG 2.2 AA 基线
+
+[#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) 以 `b44b9e6` 合并为 `5ebf917`；[#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33) 以 `b9388bb` 合并为 `cda9ca3`。`b80e36a` 随后把组合树部署到根站并将旧根站保留在 `/pre-final/`。D13 已记录 #32 的预览，以下只补此前未进入 living log 的 #33 执行与合并结果。
+
+| 工作 | 日期与负责人 | 设计依据 | 实际改动 | 验证方法与结果 | 遗留项 | PR / SHA |
+|---|---|---|---|---|---|---|
+| A · 无障碍 | 13 Dec · Tony 定方向；Claude 执行 | D12 的共享导航、重排、名称、焦点和 motion version B 验收；不以自动扫描代替真实辅助技术 | `90d02df` 完成第一批；`b9388bb` 把 B 设为唯一行为并补插画上文字对比、控件边界、标题、记录名及提示时长 | Claude 记录为 55 条：41 met、3 fixed pending AT、11 N/A、0 known fail；Preview B 为 `7b7c80d`。本轮 Codex 在最终 main 又独立复跑，见 D18 | NVDA / VoiceOver 完整顺序和状态播报、Voice Control / Dragon 可见标签、真实设备 400% 仍需人工 | [#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33) · `90d02df` · `b9388bb` |
+| B · 信息架构与动态 | 13 Dec · Tony / James | 全页矩阵妨碍任务连续性；动态应说明层级而非抢占操作 | #32 取消站内矩阵，保留首次访问标题揭示；Toolkit 使用 archive shelf，Simple View 默认列表；全站回到 Toolkit 命名 | #32 的 build、oxlint、两页 axe 和 reduced-motion 检查通过；合并后与 #33 一起纳入 26 状态审计 | 常规动画仍需低性能手机和前庭敏感使用者评价 | [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) · `b44b9e6` · `5ebf917` |
+| C · 核心旅程 | 13 Dec · James / Claude | 方案、版本、技能和使用者选择不能在跨页时丢失 | 保留 grip → 001 → 找附近帮助 → 返回 Adapt → 私下修改；URL 与返回焦点逻辑随 #32/#33 进入 main | #32 作者检查和 #33 合并后 `audit.cjs` journeys 通过；D18 再次通过 | 无真实目录、联系或服务响应；权限仅为前端原型 | [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) · [#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33) |
+| D · Showcase | 13 Dec · Tony / James | 作品展示需可被键盘和减少动态设置使用 | 扇形卡片与焦点展开进入 main；无插画资产替换 | #32 报告 axe 0、无控制台错误、iPhone 宽度无横溢；D18 全站再扫无命中 | 卡片内容是否真正体现互惠仍由 #34 补足；真实内容授权待定 | [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) |
+| E · 构建与部署 | 13 Dec · Claude / Codex | 合并顺序必须先 motion、后堆叠的 WCAG 分支，并保留旧站 | `5ebf917` → `cda9ca3`；`b80e36a` 更新根站，旧版在 `/pre-final/` | Claude 记录 build、lint、26/26 与 journeys；部署树检查 26/26。D18 不复用这些数字，另跑最终 main | GitHub Pages 公网本轮未由容器直接打开；须在答辩设备目视一次 | [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32) · [#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33) · `b80e36a` |
+| F · 答辩叙事 | 13 Dec · Tony / Codex / Claude | Evaluation 必须从已修复障碍讲到证据边界，不把“无已知失败”说成“完全合规” | D14 先选 Preview A；#33 后统一到 version B，并把 13/13 无名称 → 0/13 与 55 条记录放入 Slide 19 | 讲稿与记录逐句核对；本轮修正 2.5.3 应由语音控制验证，不只写读屏 | 与 Jiaying 现场交接及整段计时仍需真实彩排 | [#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) · [#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33) |
+
+## D16 · 2026-12-13 · #34 互惠闭环与最终根站
+
+[#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) 的产品提交 `88e569a` 增加 “What comes back, and the next workshop”，先由 `6e0430f` 部署到 `/preview-final/`，再以 `33e676f` 合并进 main；`e7d5f0d` 把它部署到根站，上一根站保留在 `/pre-p2/`。Claude 的未合并 [#36](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/36) 头部 `3b62ad2` 只补最终日志、离线包和原始验证文件，不改站点。
+
+| 工作 | 日期与负责人 | 设计依据 | 实际改动 | 验证方法与结果 | 遗留项 | PR / SHA |
+|---|---|---|---|---|---|---|
+| A · 无障碍 | 13 Dec · Claude | 新增互惠区不能破坏 #33 已建立的名称、焦点、重排与 reduced-motion 基线 | 新 section、footer link 和 partner dialog link 使用现有语义结构；未改 #33 的无障碍机制 | #34 报告 build、oxlint、`audit.cjs` 26/26、journeys 通过；D18 对最终 main 独立复跑结果相同 | 真实 AT 与 lived-experience 检查仍待验证 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) · `88e569a` |
+| B · 信息架构与命名 | 13 Dec · Tony / Claude | “Solutions Library” 与讲稿、导航中的 Toolkit 不一致 | README 最后一处命名改为 Toolkit；站内命名沿用 #32 | 对代码与文案检索；构建通过 | 历史 handoff 文档保留旧词，作为设计史不回写 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) |
+| C · 跨地适配闭环 | 13 Dec · Tony / Claude | 平台不能只收集 needs；还要说明贡献如何经过评审回到社区 | Showcase 明确 members/carers、makers、local partners 的 give/get，以及由 Toolkit 001 反馈形成的 proposed next workshop | `1f9a685` 的 slide-11 walk：完整路径约 9 秒、每次点击低于 60 ms、无页面错误；D18 journeys 再通过 | 工作坊未安排；本地材料替代、评审和许可仍为情境而非实证 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) · `1f9a685` |
+| D · Showcase 与 reciprocity | 13 Dec · Tony / Claude | belonging 需要看见“我能贡献什么”和反馈去了哪里，而非只陈列需求 | 新增 give/get 三方结构、下一场工作坊、页脚入口及 partner dialog 深链 | 1280/390/320 无横溢；Pitch 静帧与根站 src 相同，匹配处像素差 ≤0.6% 仅来自滚动位置 | 内容仍为 fictional prototype data；真实组织承诺与内容治理待定 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) · `88e569a` |
+| E · 最终构建、部署、离线 | 13 Dec · Claude | 现场需根站、离线包和上一版回退，不覆盖历史 | main `33e676f`；gh-pages `e7d5f0d`；旧根站 `/pre-p2/`；#36 重建 `33e676f` 离线包并保留原始 JSONL | #36 记录根站树 26/26、journeys 通过；离线树用兼容 `file://` 的脚本 26/26、两组 journeys 通过。本轮本地 main 再验证，见 D18 | #36 尚未合并；离线 zip 不在 #31，答辩电脑需确认文件实际可取 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) · [#36](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/36) · `33e676f` · `e7d5f0d` · `3b62ad2` |
+| F · 答辩材料 | 13 Dec · Tony / Claude | 讲稿中的“what comes back”必须能在产品里看到，截图必须对应演示版本 | `7292b3a` 刷新 handoff；#36 重新截 5 张 full-page 图并更新到 `33e676f`、`/pre-p2/` 和离线包 | 脚本结论与 WCAG 记录核对；截图相对 main 的 src 无产品差异 | #36 未合并；最终 deck 是否采用更新图仍待 Yichen / Yiran 确认 | [#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34) · [#36](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/36) · `7292b3a` |
+
+## D17 · 2026-12-13 · #35 答辩包、视频与运行表
+
+开放的 [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) 头部为 `de99760`，base 仍指向 `cda9ca3`，但内容位于 `docs/pitch/`，未改站点代码。它包含 43 张带索引的截图、讲稿、PPT 交接、WCAG 记录、GitHub 指南、运行表、无声和配乐视频及字幕。远端本轮从 `8b9f3f6` 再前进到 `de99760`，最终选择 music option A “Morning walk”。
+
+| 工作 | 日期与负责人 | 设计依据 | 实际改动 | 验证方法与结果 | 遗留项 | PR / SHA |
+|---|---|---|---|---|---|---|
+| A · 无障碍证据 | 13 Dec · Tony / Claude | Slide 19 需要完整范围、方法、结果和限制，不能只展示好看的 before/after | WCAG 记录列 55 条、107 page states、40 keyboard walks、237 contrast checks、39 reflow tests；字幕单独提供 SRT | 与 #33 记录核对为 41 met、3 pending AT、11 N/A、0 known fail | 3 条仍需真人 AT；字幕可读性和房间投影仍需现场检查 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `f27136b` · `06ebc70` |
+| B · 视觉证据 | 13 Dec · Tony / Claude | PPT 制作者需能区分当前页、全页、历史风格和修复前后 | 43 张截图分为 slides、full pages、history、before/after，并附 CSV 与 PDF index | 文件索引和 SHA 存在；#36 后续指出当前 src 与截图基线一致，5 张 full-page 已另行刷新 | #35 本身基于较早 base；使用图片前按 index 和 #36 的更新说明核对 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `f27136b` |
+| C · 演示旅程 | 13 Dec · Tony / Claude | 现场 live demo 风险高，需固定一分钟、保留字幕与根站备份 | `06ebc70` 加 1 分钟视频；`3d900cc` 把讲稿改为视频旁白并加入音乐版；最终视频讲完整 grip、适配、找人、私下修改、plain text、Simple View、reciprocity | 本轮 `ffprobe`：H.264 1920×1080 30fps + AAC，62.633 s，11,590,990 bytes；SRT 共 13 段。main 对应旅程由 D18 复跑通过 | 未在最终 PPT、演讲电脑和教室投影上实播；音量、自动播放和字体大小待彩排 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `06ebc70` · `3d900cc` · `de99760` |
+| D · 演示风格 | 13 Dec · Tony / Claude | 配乐应支撑口述，不抢对白；纯黑白文档保持清楚层级 | `8b9f3f6` 先换低通 pad，`de99760` 最终采用 option A “Morning walk”；文档保持黑白、无冗余装饰 | 已核对最终视频编码和时长；未进行听觉可达性或教室声场测试 | 音乐是否过强、字幕对比、无声播放体验待现场判断；必要时用无音乐版 | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `8b9f3f6` · `de99760` |
+| E · 交接与版本控制 | 13 Dec · Claude | 组员需要明确哪个文件、哪条根站、何时切页及 fallback | `b030b45` 增加 run sheet；README、GitHub guide、PPT handoff 写明根站和截图目录 | 逐页表覆盖 Slides 13–21；视频和根站都有备用路径 | #35 未合并；base 落后 main，合并前仍需确认 diff 只含 docs/pitch | [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `b030b45` |
+| F · 讲稿与计时 | 13 Dec · Tony / Claude / Codex | 保持 3:30、2:00、1:30，并让视频落在平台段内部；与 Jiaying 的 operating model 丝滑交接 | Claude v2 用 Maya、Glasgow 取舍、goal ownership、1 分钟视频、reciprocity 和 first workshop 串联；本轮同步进 `Tony-04-06.md` 并补精确切页 | 时间表：Slides 13–16 3:30（视频 1:02.63）、17–18 2:00、19–21 1:30；文本与产品/WCAG 结论交叉核对 | 尚未完成真人全速彩排；若超 15 秒按文档删两句，不删限制和结尾 | [#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) · [#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) · `3d900cc` |
+
+## D18 · 2026-12-13 23:52–23:58 UTC · Codex 独立同步
+
+本轮只修改 `docs/codex/living/`，不改产品、不合并 PR。以远端 #31 头 `b7802a1` 建立工作树；以远端 main `33e676f` 建立独立工作树；执行前再次 fetch 并确认 #35 已前进到 `de99760`。`npm ci`、`npm run build` 通过；`npm run lint` 退出 0，仅有仓库既有 `pixcontrast.cjs` 未使用变量警告。系统 Chromium 不完整，Playwright CDN 又被网络策略拒绝，因此改用 npm 可取得的 `@sparticuz/chromium`；随后原样运行本目录 `audit.cjs`。
+
+| 工作 | 负责人 | 验证方法与结果 | 当前遗留 |
+|---|---|---|---|
+| A | Codex | axe-core 4.11.0、reduced motion、390/1280 × 900、13 路由：26/26 `issues=[]`；无横溢、坏图、pageerror；两组 journeys pass。原始输出见 [`33e676f-audit-20261213.jsonl`](33e676f-audit-20261213.jsonl) | 自动规则覆盖不等于 WCAG 符合；真人 AT 与 EB lived-experience 待验证 |
+| B | Codex | main `33e676f` production build 通过；标题、Toolkit 命名和 Simple View 状态在旅程中可用 | 常规 motion、低性能手机和前庭影响待验证 |
+| C | Codex | grip → 001 → directory 保留 record/version → Back to Adapt → private dialog；收藏、My Space、maker、pseudonym、partner dialog、plain-text story 全通过 | 不触发真实联系；后端、权限和服务响应待验证 |
+| D | Codex | Showcase 路由在两宽度无 axe 命中、横溢或坏图；#34 reciprocity 区已在 main | 真实三方贡献与下一场工作坊仍为 proposed |
+| E | Codex | main `33e676f`、gh-pages `e7d5f0d`、#31 `b7802a1`、#35 `de99760`、#36 `3b62ad2` 均按远端 SHA 核对 | 容器未直接访问 GitHub Pages 公网；答辩电脑需目视根站与视频 |
+| F | Tony / Codex | `Tony-04-06.md` 更新为 Slides 13–21，保留 3:30 / 2:00 / 1:30；明确 Jiaying cue-in、视频 cue-in/out、逐页硬切点、fallback 和 15 秒删减规则 | 需要 Tony + Jiaying 完整计时彩排；答辩后只追加复盘，不覆盖本版历史 |
+
+### 本轮远端状态
+
+- **main**：`33e676f`，新合并 [#32](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/32)、[#33](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/33)、[#34](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/34)。
+- **开放且本轮有增量**：[#35](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/35) `de99760`；[#36](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/36) `3b62ad2`；[#31](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/31) 本次提交后继续作为 Codex 独立文档 PR。
+- **开放但相对上次无新 SHA**：[#24](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/24)、[#25](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/25)、[#26](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/26)、[#28](https://github.com/TZ-StreamPower/EB-Community-and-Toolkit-Website/pull/28)。不重复记录、不产生空提交。
+- **Claude 分支**：`claude/project-thread-dto35u` 的 `b9388bb` 已通过 #33 合并；`claude/project-thread-2qs8bu` 的产品部分到 `7292b3a` 已通过 #34 合并，`3b62ad2` 留在 #36；`claude/project-thread-u7axho` 的 `de99760` 留在 #35。
+
+### 未记录提交 · 按 SHA 去重
+
+| SHA | 日期 UTC | 归属 | 记录位置 |
+|---|---|---|---|
+| `90d02df` | 00:54 | #33 WCAG batch 1 | D15-A |
+| `f99c2c9` | 00:56 | gh-pages Preview A/B | D15-A |
+| `77e828b` | 01:23 | #31 D14 pitch pack | D17-F / 历史文件 |
+| `b9388bb` | 01:36 | #33 WCAG round 2, version B | D15-A |
+| `7b7c80d` | 01:37 | gh-pages Preview B | D15-A |
+| `acb13e0` | 01:39 | #31 monochrome script / handoff | D17-F / 历史文件 |
+| `46c8730` | 02:07 | #31 detailed team handoff | D17-B/E |
+| `f27136b` | 02:23 | #35 pitch pack | D17-A/B |
+| `b7802a1` | 02:25 | #31 diagram appendix restore | D17-B / 历史文件 |
+| `5ebf917` | 04:06 | merge #32 | D15-B–E |
+| `cda9ca3` | 04:06 | merge #33 | D15-A/E |
+| `b80e36a` | 04:07 | deploy #32 + #33 | D15-E |
+| `88e569a` | 07:04 | #34 reciprocity / next workshop | D16-A–D |
+| `6e0430f` | 07:05 | deploy #34 preview | D16 |
+| `1f9a685` | 07:09 | #34 final evidence log | D16-C/E |
+| `7292b3a` | 07:11 | #34 pitch refresh | D16-F |
+| `33e676f` | 12:04 | merge #34 | D16-E |
+| `e7d5f0d` | 12:04 | deploy final main root | D16-E |
+| `3b62ad2` | 12:06 | #36 final docs / offline evidence | D16-E/F |
+| `b030b45` | 21:47 | #35 run sheet | D17-E/F |
+| `06ebc70` | 22:54 | #35 one-minute video + subtitles | D17-A/C |
+| `3d900cc` | 23:16 | #35 script v2 + music video | D17-C/F |
+| `8b9f3f6` | 23:19 | #35 low-passed pad version | D17-D |
+| `de99760` | 23:49 | #35 final music option A | D17-C/D |
+
+以上每个 SHA 只列一次；同一提交同时支撑多个 A–F 工作时，通过“记录位置”交叉引用，不重复计数。`b44b9e6` 已在 D13，故不再列入。
